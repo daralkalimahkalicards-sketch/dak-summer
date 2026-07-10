@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐱 Arabe — Nina & Aziz</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8B0000">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Fredoka One",cursive;background:#1a0a00;color:#FFF8F0;min-height:100vh;overflow-x:hidden;padding-bottom:70px}
+body::before{content:"🌙 ⭐ 🪔 ⭐ 🌙 ⭐ 🪔 ⭐ 🌙 ⭐ 🪔";position:fixed;top:0;left:0;width:100%;font-size:1.1rem;letter-spacing:14px;opacity:.08;pointer-events:none;z-index:0;white-space:nowrap;overflow:hidden;line-height:2rem}
+.ar{font-family:"Amiri",serif;direction:rtl;unicode-bidi:isolate;font-size:2.5rem;line-height:1.4;color:#FFD700}
+.ar-sm{font-family:"Amiri",serif;direction:rtl;unicode-bidi:isolate;font-size:1.8rem;line-height:1.4;color:#FFD700}
+.ar-xs{font-family:"Amiri",serif;direction:rtl;unicode-bidi:isolate;font-size:1.4rem;line-height:1.4;color:#FFD700}
+.translit{font-size:.95rem;color:#00897B;font-style:italic;margin-top:2px}
+.traduc{font-size:.9rem;color:#aaa;margin-top:2px}
+
+.top-bar{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(26,10,0,.97);border-bottom:3px solid #8B0000;backdrop-filter:blur(6px)}
+.btn-home{background:linear-gradient(135deg,#5a0000,#8B0000);color:#FFF8F0;border:none;border-radius:12px;padding:9px 16px;font-family:"Fredoka One",cursive;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+.page-title{font-size:1.05rem;color:#FFD700;flex:1;padding:0 8px;text-align:center}
+.btn-lang{background:linear-gradient(135deg,#00897B,#00695C);color:#fff;border:none;border-radius:12px;padding:9px 16px;font-family:"Fredoka One",cursive;font-size:1rem;cursor:pointer}
+
+.week-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:12px;position:relative;z-index:1}
+.week-btn{background:rgba(255,255,255,.06);border:2px solid rgba(139,0,0,.4);border-radius:12px;padding:10px 14px;font-family:"Fredoka One",cursive;font-size:1rem;color:#aaa;cursor:pointer;transition:all .25s;min-width:52px}
+.week-btn.active{background:linear-gradient(135deg,#5a0000,#8B0000);color:#FFD700;border-color:#8B0000;box-shadow:0 0 16px #8B000050}
+.week-btn.done{border-color:#FFD700;color:#FFD700}
+
+.content{max-width:800px;margin:0 auto;padding:10px 14px;position:relative;z-index:1}
+
+.week-header{background:linear-gradient(135deg,rgba(139,0,0,.3),rgba(255,215,0,.1));border:2px solid rgba(139,0,0,.5);border-radius:18px;padding:18px;margin-bottom:14px;text-align:center}
+.week-header h2{font-size:1.5rem;color:#FFD700;margin-bottom:4px}
+.week-header p{font-size:.95rem;color:#aaa}
+
+.lesson-tabs{display:flex;gap:8px;margin-bottom:14px}
+.lesson-tab{flex:1;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 6px;font-family:"Fredoka One",cursive;font-size:.85rem;color:#aaa;cursor:pointer;text-align:center;transition:all .25s}
+.lesson-tab.active{background:linear-gradient(135deg,#5a0000,rgba(255,215,0,.2));color:#FFD700;border-color:#8B0000}
+.lesson-tab.done{border-color:#FFD700;color:#FFD700}
+.lesson-panel{display:none}
+.lesson-panel.active{display:block}
+
+/* Nina bubble */
+.nina-bubble{display:flex;align-items:flex-start;gap:12px;background:rgba(139,0,0,.12);border:2px solid rgba(139,0,0,.4);border-radius:20px;padding:16px;margin-bottom:14px}
+.nina-avatar{font-size:2.6rem;flex-shrink:0}
+.nina-text{font-size:1.08rem;color:#FFF8F0;line-height:1.5}
+.nina-name{font-size:.8rem;color:#FFD700;margin-bottom:3px}
+
+/* Letter cards */
+.letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
+.letter-card{background:rgba(139,0,0,.12);border:2px solid rgba(139,0,0,.35);border-radius:16px;padding:16px 10px;text-align:center;cursor:pointer;transition:all .25s}
+.letter-card:hover{background:rgba(139,0,0,.25);border-color:#8B0000;transform:translateY(-2px)}
+.letter-main{font-family:"Amiri",serif;font-size:3.5rem;color:#FFD700;display:block;line-height:1.2}
+.letter-name{font-size:1rem;color:#FFF8F0;margin-top:4px}
+.letter-sound{font-size:.9rem;color:#00897B;font-style:italic}
+.letter-forms{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;font-size:.75rem;color:#aaa}
+.letter-forms span{background:rgba(255,255,255,.05);border-radius:6px;padding:4px 2px;text-align:center}
+.letter-forms .form-ar{font-family:"Amiri",serif;font-size:1.3rem;direction:rtl;unicode-bidi:isolate;color:#FFD700}
+
+/* Word cards */
+.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:12px 0}
+.word-card{background:rgba(255,215,0,.06);border:2px solid rgba(255,215,0,.2);border-radius:16px;padding:16px 10px;text-align:center;transition:all .25s;cursor:pointer}
+.word-card:hover{background:rgba(255,215,0,.12);border-color:#FFD700}
+.word-emoji{font-size:2rem;margin-bottom:6px;display:block}
+.word-ar{font-family:"Amiri",serif;font-size:2.2rem;direction:rtl;unicode-bidi:isolate;color:#FFD700;display:block;line-height:1.3}
+.word-translit{font-size:.9rem;color:#00897B;font-style:italic;margin-top:2px}
+.word-trans{font-size:.9rem;color:#aaa}
+
+/* Canvas */
+.canvas-box{background:rgba(255,255,255,.04);border:2px solid rgba(139,0,0,.3);border-radius:16px;padding:16px;margin:12px 0;text-align:center}
+.canvas-letter{font-family:"Amiri",serif;font-size:5rem;color:rgba(255,215,0,.15);margin-bottom:8px;direction:rtl}
+canvas#draw-canvas{border:2px dashed rgba(255,215,0,.3);border-radius:10px;background:rgba(0,0,0,.3);cursor:crosshair;touch-action:none}
+.canvas-btns{display:flex;gap:8px;justify-content:center;margin-top:8px}
+
+/* Quiz */
+.quiz-prog{font-size:.95rem;color:#aaa;margin-bottom:10px;text-align:center}
+.quiz-q-box{background:rgba(139,0,0,.1);border:2px solid rgba(139,0,0,.3);border-radius:16px;padding:16px;margin-bottom:12px;text-align:center}
+.quiz-q-text{font-size:1.15rem;color:#FFF8F0;margin-bottom:12px;line-height:1.5}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quiz-opt{background:rgba(255,255,255,.06);border:2px solid rgba(139,0,0,.3);border-radius:12px;padding:13px 8px;font-family:"Fredoka One",cursive;font-size:1rem;cursor:pointer;color:#FFF8F0;transition:all .2s;text-align:center}
+.quiz-opt:hover{background:rgba(139,0,0,.2);border-color:#8B0000}
+.quiz-opt.correct{background:rgba(0,137,123,.25);border-color:#00897B;animation:flashG .4s}
+.quiz-opt.wrong{background:rgba(139,0,0,.3);border-color:#8B0000;animation:shakeX .4s}
+.quiz-opt .ar-xs{font-size:1.5rem}
+
+.feedback{font-size:1.05rem;padding:10px;border-radius:12px;margin:10px 0;display:none;text-align:center;line-height:1.4}
+.feedback.good{background:rgba(0,137,123,.2);color:#4DB6AC;border:2px solid #00897B;display:block;animation:flashG .4s}
+.feedback.bad{background:rgba(139,0,0,.2);color:#ff9090;border:2px solid #8B0000;display:block;animation:shakeX .4s}
+
+@keyframes flashG{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+.section-title{font-size:1.2rem;color:#FFD700;margin:14px 0 10px;display:flex;align-items:center;gap:8px}
+.btn-primary{display:inline-block;background:linear-gradient(135deg,#8B0000,#FFD700);color:#1a0a00;border:none;border-radius:12px;padding:11px 20px;font-family:"Fredoka One",cursive;font-size:1.05rem;cursor:pointer;margin:8px 4px;transition:all .25s;font-weight:bold}
+.btn-primary:hover{transform:scale(1.04);box-shadow:0 4px 18px rgba(139,0,0,.4)}
+.btn-secondary{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);color:#FFF8F0;border-radius:12px;padding:9px 16px;font-family:"Fredoka One",cursive;font-size:.95rem;cursor:pointer;transition:all .2s}
+.btn-done{display:block;width:100%;background:linear-gradient(135deg,#5a0000,#8B0000);color:#FFD700;border:none;border-radius:14px;padding:14px;font-family:"Fredoka One",cursive;font-size:1.2rem;cursor:pointer;margin-top:18px;transition:all .3s}
+.btn-done.checked{background:linear-gradient(135deg,#1a4a2a,#2e7d32);color:#fff}
+
+.bonus-box{background:linear-gradient(135deg,rgba(255,215,0,.08),rgba(0,137,123,.06));border:2px solid #FFD700;border-radius:16px;padding:16px;margin-top:14px;display:none}
+.bonus-box.visible{display:block}
+
+/* Flashcard S8 */
+.flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
+.flash-card{background:rgba(139,0,0,.12);border:2px solid rgba(139,0,0,.3);border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;transition:all .25s;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.flash-card:hover{background:rgba(139,0,0,.25);border-color:#8B0000}
+.flash-ar{font-family:"Amiri",serif;direction:rtl;unicode-bidi:isolate;font-size:2rem;color:#FFD700}
+.flash-back{display:none;font-size:.85rem;color:#aaa}
+.flash-card.flipped .flash-back{display:block}
+.flash-card.flipped .flash-ar{font-size:1.3rem;color:#aaa}
+
+/* Story text */
+.story-line{display:flex;flex-direction:column;gap:4px;padding:10px 14px;border-left:3px solid #8B0000;margin-bottom:10px;background:rgba(139,0,0,.06);border-radius:0 12px 12px 0}
+.story-ar{font-family:"Amiri",serif;direction:rtl;unicode-bidi:isolate;font-size:2rem;color:#FFD700;text-align:right}
+.story-translit{font-size:.9rem;color:#00897B;font-style:italic}
+.story-tr{font-size:.9rem;color:#aaa}
+
+.cert-inner{background:rgba(255,255,255,.04);border:3px solid #FFD700;border-radius:18px;padding:24px;margin:14px 0;box-shadow:0 0 30px rgba(255,215,0,.2)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.active{display:flex}
+.modal-box{background:linear-gradient(135deg,#1a0a00,#2a1000);border:3px solid #8B0000;border-radius:22px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:12px;right:16px;background:none;border:none;color:#aaa;font-size:1.6rem;cursor:pointer}
+.confetti-p{position:fixed;pointer-events:none;z-index:9999;border-radius:2px;animation:cffall 3.2s ease-in forwards}
+@keyframes cffall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:480px){.quiz-opts{grid-template-columns:1fr}.letter-grid{grid-template-columns:repeat(2,1fr)}.word-grid{grid-template-columns:repeat(2,1fr)}}
+.btn-speak{background:none;border:none;cursor:pointer;font-size:1rem;padding:2px 6px;color:#00897B;transition:all .2s;border-radius:6px;vertical-align:middle}
+.btn-speak:hover{background:rgba(0,137,123,.18)}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html" class="btn-home">🏠 Accueil</a>
+  <div class="page-title" id="page-title">🐱 ARABE — NINA & AZIZ</div>
+  <button class="btn-lang" id="lang-btn" onclick="toggleLang()">🇫🇷 FR</button>
+</div>
+
+<div class="week-nav" id="week-nav"></div>
+<div class="content" id="content-area"></div>
+
+<div class="modal-overlay" id="cert-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('cert-modal')">✕</button>
+    <div id="cert-inner"></div>
+  </div>
+</div>
+
+<script>
+// ── LANG ──────────────────────────────────────────────────────────────────
+var LANG = localStorage.getItem("aziz-lang") || "fr";
+function toggleLang() {
+  LANG = LANG === "fr" ? "es" : "fr";
+  localStorage.setItem("aziz-lang", LANG);
+  document.getElementById("lang-btn").textContent = LANG === "fr" ? "🇫🇷 FR" : "🇪🇸 ES";
+  renderCurrentWeek();
+}
+function t(fr, es) { return LANG === "es" ? es : fr; }
+
+// ── STORAGE ───────────────────────────────────────────────────────────────
+function getChecked(id) { return !!localStorage.getItem("aziz-" + id); }
+function setChecked(id) { localStorage.setItem("aziz-" + id, "1"); }
+function getBonusUnlocked(wk, ln) { return !!localStorage.getItem("aziz-arabe-bonus-w" + wk + "l" + ln); }
+function setBonusUnlocked(wk, ln) { localStorage.setItem("aziz-arabe-bonus-w" + wk + "l" + ln, "1"); }
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+var currentWeek = 0, currentLesson = 0;
+var quizState = { qs:[], idx:0, correct:0, wk:0, ln:0, isFinal:false };
+
+// ── DATA ──────────────────────────────────────────────────────────────────
+var LETTERS_1 = [
+  {ar:"أ",name:"Alif",sound:"a",iso:"أ",beg:"أَ",mid:"ـأ",end:"ـأ"},
+  {ar:"ب",name:"Ba",sound:"b",iso:"ب",beg:"بـ",mid:"ـبـ",end:"ـب"},
+  {ar:"ت",name:"Ta",sound:"t",iso:"ت",beg:"تـ",mid:"ـتـ",end:"ـت"},
+  {ar:"ث",name:"Tha",sound:"th",iso:"ث",beg:"ثـ",mid:"ـثـ",end:"ـث"},
+  {ar:"ج",name:"Jim",sound:"dj",iso:"ج",beg:"جـ",mid:"ـجـ",end:"ـج"},
+  {ar:"ح",name:"Ha",sound:"h (fort)",iso:"ح",beg:"حـ",mid:"ـحـ",end:"ـح"},
+  {ar:"خ",name:"Kha",sound:"kh",iso:"خ",beg:"خـ",mid:"ـخـ",end:"ـخ"}
+];
+var WORDS_1 = [
+  {ar:"أَب",translit:"ab",fr:"père",es:"padre",emoji:"👨"},
+  {ar:"أُم",translit:"oum",fr:"mère",es:"madre",emoji:"👩"},
+  {ar:"بَيت",translit:"bayt",fr:"maison",es:"casa",emoji:"🏠"},
+  {ar:"باب",translit:"bab",fr:"porte",es:"puerta",emoji:"🚪"},
+  {ar:"تُفَّاح",translit:"touffah",fr:"pomme",es:"manzana",emoji:"🍎"}
+];
+
+var LETTERS_2 = [
+  {ar:"د",name:"Dal",sound:"d",iso:"د",beg:"د",mid:"ـد",end:"ـد"},
+  {ar:"ذ",name:"Dhal",sound:"dh",iso:"ذ",beg:"ذ",mid:"ـذ",end:"ـذ"},
+  {ar:"ر",name:"Ra",sound:"r",iso:"ر",beg:"ر",mid:"ـر",end:"ـر"},
+  {ar:"ز",name:"Zayn",sound:"z",iso:"ز",beg:"ز",mid:"ـز",end:"ـز"},
+  {ar:"س",name:"Sin",sound:"s",iso:"س",beg:"سـ",mid:"ـسـ",end:"ـس"},
+  {ar:"ش",name:"Chin",sound:"ch",iso:"ش",beg:"شـ",mid:"ـشـ",end:"ـش"},
+  {ar:"ص",name:"Sad",sound:"s (fort)",iso:"ص",beg:"صـ",mid:"ـصـ",end:"ـص"},
+  {ar:"ض",name:"Dad",sound:"d (fort)",iso:"ض",beg:"ضـ",mid:"ـضـ",end:"ـض"}
+];
+var WORDS_2 = [
+  {ar:"دار",translit:"dar",fr:"maison/école",es:"casa/escuela",emoji:"🏫"},
+  {ar:"ذَهَب",translit:"dahab",fr:"or",es:"oro",emoji:"✨"},
+  {ar:"رَأس",translit:"ras",fr:"tête",es:"cabeza",emoji:"🗣️"},
+  {ar:"سَمَك",translit:"samak",fr:"poisson",es:"pescado",emoji:"🐟"},
+  {ar:"شَمس",translit:"chams",fr:"soleil",es:"sol",emoji:"☀️"}
+];
+
+var LETTERS_3 = [
+  {ar:"ط",name:"Ta (fort)",sound:"t (fort)",iso:"ط",beg:"طـ",mid:"ـطـ",end:"ـط"},
+  {ar:"ظ",name:"Dha (fort)",sound:"dh (fort)",iso:"ظ",beg:"ظـ",mid:"ـظـ",end:"ـظ"},
+  {ar:"ع",name:"Aïn",sound:"' (gorge)",iso:"ع",beg:"عـ",mid:"ـعـ",end:"ـع"},
+  {ar:"غ",name:"Ghayn",sound:"gh",iso:"غ",beg:"غـ",mid:"ـغـ",end:"ـغ"},
+  {ar:"ف",name:"Fa",sound:"f",iso:"ف",beg:"فـ",mid:"ـفـ",end:"ـف"},
+  {ar:"ق",name:"Qaf",sound:"q (profond)",iso:"ق",beg:"قـ",mid:"ـقـ",end:"ـق"},
+  {ar:"ك",name:"Kaf",sound:"k",iso:"ك",beg:"كـ",mid:"ـكـ",end:"ـك"},
+  {ar:"ل",name:"Lam",sound:"l",iso:"ل",beg:"لـ",mid:"ـلـ",end:"ـل"},
+  {ar:"م",name:"Mim",sound:"m",iso:"م",beg:"مـ",mid:"ـمـ",end:"ـم"},
+  {ar:"ن",name:"Noun",sound:"n",iso:"ن",beg:"نـ",mid:"ـنـ",end:"ـن"},
+  {ar:"ه",name:"Ha (doux)",sound:"h",iso:"ه",beg:"هـ",mid:"ـهـ",end:"ـه"},
+  {ar:"و",name:"Waw",sound:"w/ou",iso:"و",beg:"و",mid:"ـو",end:"ـو"},
+  {ar:"ي",name:"Ya",sound:"y/i",iso:"ي",beg:"يـ",mid:"ـيـ",end:"ـي"}
+];
+
+var SYLLABLES = [
+  {ar:"بَا",translit:"ba"},{ar:"بِي",translit:"bi"},{ar:"بُو",translit:"bou"},
+  {ar:"تَا",translit:"ta"},{ar:"تِي",translit:"ti"},{ar:"تُو",translit:"tou"},
+  {ar:"سَا",translit:"sa"},{ar:"سِي",translit:"si"},{ar:"سُو",translit:"sou"},
+  {ar:"مَا",translit:"ma"},{ar:"مِي",translit:"mi"},{ar:"مُو",translit:"mou"}
+];
+
+var WORDS_4 = [
+  {ar:"بَيت",translit:"bayt",fr:"maison",es:"casa",emoji:"🏠"},
+  {ar:"غُرفة",translit:"ghourfa",fr:"chambre",es:"habitación",emoji:"🛏️"},
+  {ar:"مَطبَخ",translit:"matbakh",fr:"cuisine",es:"cocina",emoji:"🍳"},
+  {ar:"حَمَّام",translit:"hammam",fr:"salle de bain",es:"baño",emoji:"🛁"},
+  {ar:"بَاب",translit:"bab",fr:"porte",es:"puerta",emoji:"🚪"},
+  {ar:"نَافِذة",translit:"nafidha",fr:"fenêtre",es:"ventana",emoji:"🪟"},
+  {ar:"طَاوِلة",translit:"tawila",fr:"table",es:"mesa",emoji:"🪑"},
+  {ar:"كُرسِي",translit:"koursi",fr:"chaise",es:"silla",emoji:"💺"},
+  {ar:"سَرير",translit:"sarir",fr:"lit",es:"cama",emoji:"🛏️"},
+  {ar:"مِصبَاح",translit:"misbah",fr:"lampe",es:"lámpara",emoji:"💡"},
+  {ar:"تِلفِزيون",translit:"tilivizyon",fr:"télé",es:"televisión",emoji:"📺"},
+  {ar:"كِتَاب",translit:"kitab",fr:"livre",es:"libro",emoji:"📚"},
+  {ar:"قَلَم",translit:"qalam",fr:"stylo",es:"bolígrafo",emoji:"✏️"},
+  {ar:"مَاء",translit:"ma",fr:"eau",es:"agua",emoji:"💧"},
+  {ar:"خُبز",translit:"khobz",fr:"pain",es:"pan",emoji:"🍞"}
+];
+
+var WORDS_5 = [
+  {ar:"أَب",translit:"ab",fr:"père",es:"padre",emoji:"👨"},
+  {ar:"أُم",translit:"oum",fr:"mère",es:"madre",emoji:"👩"},
+  {ar:"أَخ",translit:"akh",fr:"frère",es:"hermano",emoji:"👦"},
+  {ar:"أُخت",translit:"oukhte",fr:"sœur",es:"hermana",emoji:"👧"},
+  {ar:"جَد",translit:"djad",fr:"grand-père",es:"abuelo",emoji:"👴"},
+  {ar:"جَدَّة",translit:"djadda",fr:"grand-mère",es:"abuela",emoji:"👵"},
+  {ar:"سَعِيد",translit:"saïd",fr:"heureux",es:"feliz",emoji:"😊"},
+  {ar:"حَزِين",translit:"hazin",fr:"triste",es:"triste",emoji:"😢"},
+  {ar:"غَاضِب",translit:"ghAdib",fr:"en colère",es:"enfadado",emoji:"😠"},
+  {ar:"خَائِف",translit:"khAïf",fr:"effrayé",es:"asustado",emoji:"😨"},
+  {ar:"مُتعَب",translit:"moutaab",fr:"fatigué",es:"cansado",emoji:"😴"},
+  {ar:"جَائِع",translit:"djAï",fr:"affamé",es:"hambriento",emoji:"🤤"},
+  {ar:"عَطشَان",translit:"atchAn",fr:"assoiffé",es:"sediento",emoji:"🥤"},
+  {ar:"مَرِيض",translit:"marid",fr:"malade",es:"enfermo",emoji:"🤒"},
+  {ar:"مُتَفَاجِئ",translit:"moutafaji",fr:"surpris",es:"sorprendido",emoji:"😲"}
+];
+
+var PHRASES_6 = [
+  {ar:"هَذَا بَيتِي",translit:"hatha bayti",fr:"voici ma maison",es:"esta es mi casa"},
+  {ar:"أَنَا سَعِيد",translit:"ana saïd",fr:"je suis heureux",es:"estoy feliz"},
+  {ar:"النِّينَا قِطَّة",translit:"Nina qitta",fr:"Nina est une chatte",es:"Nina es una gata"},
+  {ar:"أُحِبُّ أُمِّي",translit:"ouhibbou ommi",fr:"j'aime ma maman",es:"quiero a mi mamá"},
+  {ar:"الشَّمسُ جَمِيلة",translit:"al-chamsu djamila",fr:"le soleil est beau",es:"el sol es hermoso"},
+  {ar:"البَيتُ كَبِير",translit:"al-baytu kabir",fr:"la maison est grande",es:"la casa es grande"},
+  {ar:"هَذَا كِتَابِي",translit:"hatha kitabi",fr:"voici mon livre",es:"este es mi libro"},
+  {ar:"أَنَا طَالِب",translit:"ana talib",fr:"je suis élève",es:"soy alumno"}
+];
+
+var PRONOUNS_7 = [
+  {ar:"أَنَا",translit:"ana",fr:"je",es:"yo"},
+  {ar:"أَنتَ",translit:"anta",fr:"tu (masc.)",es:"tú (masc.)"},
+  {ar:"أَنتِ",translit:"anti",fr:"tu (fém.)",es:"tú (fem.)"},
+  {ar:"هُو",translit:"houwa",fr:"il",es:"él"},
+  {ar:"هِي",translit:"hiya",fr:"elle",es:"ella"},
+  {ar:"نَحنُ",translit:"nahnou",fr:"nous",es:"nosotros"}
+];
+
+var SENTENCES_7 = [
+  {ar:"أَنَا طَالِب",translit:"ana talib",fr:"je suis élève",es:"soy alumno"},
+  {ar:"أَنتَ ذَكِي",translit:"anta dhaki",fr:"tu es intelligent",es:"eres inteligente"},
+  {ar:"هِي جَمِيلة",translit:"hiya djamila",fr:"elle est belle",es:"ella es bonita"},
+  {ar:"هُو كَبِير",translit:"houwa kabir",fr:"il est grand",es:"él es grande"},
+  {ar:"نَحنُ أَصدِقَاء",translit:"nahnou asdiqA",fr:"nous sommes amis",es:"somos amigos"},
+  {ar:"أَنَا سَعِيد",translit:"ana saïd",fr:"je suis heureux",es:"estoy feliz"}
+];
+
+var STORY_8 = [
+  {ar:"نِينَا قِطَّة بَيضَاء",translit:"Nina qitta bayda",fr:"Nina est une chatte blanche",es:"Nina es una gata blanca"},
+  {ar:"هِي تَسكُنُ مَعَ عَزِيز",translit:"hiya taskounou maa Aziz",fr:"elle vit avec Aziz",es:"vive con Aziz"},
+  {ar:"عَزِيز يَسكُنُ فِي بَالمَا",translit:"Aziz yaskounou fi Palma",fr:"Aziz habite à Palma",es:"Aziz vive en Palma"},
+  {ar:"بَالمَا مَدِينَة جَمِيلة",translit:"Palma madina djamila",fr:"Palma est une belle ville",es:"Palma es una ciudad bonita"},
+  {ar:"نِينَا تُحِبُّ الشَّمسَ",translit:"Nina touhibbou al-chamsa",fr:"Nina aime le soleil",es:"Nina ama el sol"},
+  {ar:"هِي تَنَامُ عَلَى السَّرِير",translit:"hiya tanAmou ala al-sarir",fr:"elle dort sur le lit",es:"ella duerme en la cama"},
+  {ar:"عَزِيز يُحِبُّ نِينَا كَثِيرًا",translit:"Aziz youhibbou Nina kathiran",fr:"Aziz aime beaucoup Nina",es:"Aziz quiere mucho a Nina"},
+  {ar:"نِينَا تَقُول مِيَاو",translit:"Nina taqoul miyaw",fr:"Nina dit miaou",es:"Nina dice miau"},
+  {ar:"أَنَا فَخُورة بِعَزِيز",translit:"ana fakhOura bi-Aziz",fr:"je suis fière d'Aziz",es:"estoy orgullosa de Aziz"},
+  {ar:"عَزِيز بَطَلُ العَرَبِيَّة",translit:"Aziz batalo al-arabiyya",fr:"Aziz est le champion d'arabe",es:"Aziz es el campeón de árabe"}
+];
+
+var ALL_FLASH_WORDS = [
+  {ar:"أَب",translit:"ab",tr:"père|padre"},{ar:"أُم",translit:"oum",tr:"mère|madre"},
+  {ar:"بَيت",translit:"bayt",tr:"maison|casa"},{ar:"باب",translit:"bab",tr:"porte|puerta"},
+  {ar:"تُفَّاح",translit:"touffah",tr:"pomme|manzana"},{ar:"شَمس",translit:"chams",tr:"soleil|sol"},
+  {ar:"سَمَك",translit:"samak",tr:"poisson|pescado"},{ar:"غُرفة",translit:"ghourfa",tr:"chambre|habitación"},
+  {ar:"مَطبَخ",translit:"matbakh",tr:"cuisine|cocina"},{ar:"كِتَاب",translit:"kitab",tr:"livre|libro"},
+  {ar:"قَلَم",translit:"qalam",tr:"stylo|bolígrafo"},{ar:"مَاء",translit:"ma",tr:"eau|agua"},
+  {ar:"سَعِيد",translit:"saïd",tr:"heureux|feliz"},{ar:"حَزِين",translit:"hazin",tr:"triste|triste"},
+  {ar:"أَخ",translit:"akh",tr:"frère|hermano"},{ar:"أُخت",translit:"oukhte",tr:"sœur|hermana"},
+  {ar:"جَد",translit:"djad",tr:"grand-père|abuelo"},{ar:"جَدَّة",translit:"djadda",tr:"grand-mère|abuela"},
+  {ar:"سَرير",translit:"sarir",tr:"lit|cama"},{ar:"طَاوِلة",translit:"tawila",tr:"table|mesa"},
+  {ar:"أَنَا",translit:"ana",tr:"je|yo"},{ar:"أَنتَ",translit:"anta",tr:"tu|tú"},
+  {ar:"هُو",translit:"houwa",tr:"il|él"},{ar:"هِي",translit:"hiya",tr:"elle|ella"},
+  {ar:"نَحنُ",translit:"nahnou",tr:"nous|nosotros"},{ar:"ذَكِي",translit:"dhaki",tr:"intelligent|inteligente"},
+  {ar:"جَمِيلة",translit:"djamila",tr:"belle|bonita"},{ar:"كَبِير",translit:"kabir",tr:"grand|grande"},
+  {ar:"خُبز",translit:"khobz",tr:"pain|pan"},{ar:"هَذَا",translit:"hatha",tr:"voici|este"},
+  {ar:"النِّينَا",translit:"al-Nina",tr:"Nina|Nina"},{ar:"قِطَّة",translit:"qitta",tr:"chatte|gata"},
+  {ar:"مُتعَب",translit:"moutaab",tr:"fatigué|cansado"},{ar:"جَائِع",translit:"djAï",tr:"affamé|hambriento"},
+  {ar:"مِصبَاح",translit:"misbah",tr:"lampe|lámpara"},{ar:"نَافِذة",translit:"nafidha",tr:"fenêtre|ventana"},
+  {ar:"تِلفِزيون",translit:"tilivizyon",tr:"télé|televisión"},{ar:"بَالمَا",translit:"Palma",tr:"Palma|Palma"},
+  {ar:"عَزِيز",translit:"Aziz",tr:"Aziz|Aziz"},{ar:"بَطَل",translit:"batal",tr:"champion|campeón"},
+  {ar:"حَمَّام",translit:"hammam",tr:"salle de bain|baño"},{ar:"كُرسِي",translit:"koursi",tr:"chaise|silla"},
+  {ar:"ذَهَب",translit:"dahab",tr:"or|oro"},{ar:"رَأس",translit:"ras",tr:"tête|cabeza"},
+  {ar:"دار",translit:"dar",tr:"maison|casa"},{ar:"مَرِيض",translit:"marid",tr:"malade|enfermo"},
+  {ar:"غَاضِب",translit:"ghAdib",tr:"en colère|enfadado"},{ar:"عَطشَان",translit:"atchAn",tr:"assoiffé|sediento"},
+  {ar:"أُحِبُّ",translit:"ouhibbou",tr:"j'aime|quiero"},{ar:"فَخُورة",translit:"fakhOura",tr:"fière|orgullosa"}
+];
+
+// ── QUIZ DATA ─────────────────────────────────────────────────────────────
+var QUIZ_DATA = {
+  s1: [
+    {type:"letter",q:t("Quelle lettre est-ce ?|¿Qué letra es esta?","¿Qué letra es esta?"),ar:"أ",opts:["Alif","Ba","Ta","Jim"],ans:0},
+    {type:"letter",q:t("Quelle lettre est-ce ?","¿Qué letra es esta?"),ar:"ب",opts:["Alif","Ba","Tha","Kha"],ans:1},
+    {type:"letter",q:t("Quelle lettre est-ce ?","¿Qué letra es esta?"),ar:"ج",opts:["Ha","Kha","Jim","Ba"],ans:2},
+    {type:"letter",q:t("Quelle lettre est-ce ?","¿Qué letra es esta?"),ar:"ح",opts:["Jim","Ha","Kha","Ta"],ans:1},
+    {type:"letter",q:t("Quelle lettre est-ce ?","¿Qué letra es esta?"),ar:"ت",opts:["Alif","Ba","Ta","Tha"],ans:2},
+    {type:"word",q:t("'أَب' signifie ?","¿Qué significa 'أَب'?"),opts:["père|padre","mère|madre","maison|casa","porte|puerta"],ans:0},
+    {type:"word",q:t("'بَيت' signifie ?","¿Qué significa 'بَيت'?"),opts:["pomme|manzana","porte|puerta","maison|casa","père|padre"],ans:2},
+    {type:"word",q:t("'أُم' signifie ?","¿Qué significa 'أُم'?"),opts:["père|padre","mère|madre","porte|puerta","pomme|manzana"],ans:1},
+    {type:"letter",q:t("Quel son fait 'خ' ?","¿Qué sonido hace 'خ'?"),opts:["k","h","kh","dj"],ans:2},
+    {type:"word",q:t("'تُفَّاح' signifie ?","¿Qué significa 'تُفَّاح'?"),opts:["maison|casa","pomme|manzana","père|padre","porte|puerta"],ans:1},
+    {type:"word",q:t("'باب' signifie ?","¿Qué significa 'باب'?"),opts:["livre|libro","porte|puerta","table|mesa","eau|agua"],ans:1},
+    {type:"letter",q:t("Quel son fait 'ث' ?","¿Qué sonido hace 'ث'?"),opts:["t","b","th","dj"],ans:2},
+    {type:"letter",q:t("Quelle lettre fait le son 'b' ?","¿Qué letra hace el sonido 'b'?"),ar:"",opts:["أ","ب","ت","ج"],ans:1},
+    {type:"letter",q:t("Quelle lettre fait le son 'dj' ?","¿Qué letra hace el sonido 'dj'?"),ar:"",opts:["ح","خ","ج","ث"],ans:2},
+    {type:"word",q:t("Comment dit-on 'maison' en arabe ?","¿Cómo se dice 'casa' en árabe?"),ar:"",opts:["باب","أَب","بَيت","أُم"],ans:2}
+  ],
+  s2: [
+    {type:"letter",q:t("Quelle lettre est-ce ?","¿Qué letra es esta?"),ar:"د",opts:["Dal","Ra","Sin","Shin"],ans:0},
+    {type:"letter",q:t("Quelle lettre est-ce ?","¿Qué letra es esta?"),ar:"ش",opts:["Sin","Shin","Sad","Dad"],ans:1},
+    {type:"letter",q:t("Quel son fait 'ر' ?","¿Qué sonido hace 'ر'?"),opts:["d","z","r","s"],ans:2},
+    {type:"word",q:t("'شَمس' signifie ?","¿Qué significa 'شَمس'?"),opts:["lune|luna","soleil|sol","étoile|estrella","ciel|cielo"],ans:1},
+    {type:"word",q:t("'سَمَك' signifie ?","¿Qué significa 'سَمَك'?"),opts:["chat|gato","poisson|pescado","chien|perro","oiseau|pájaro"],ans:1},
+    {type:"letter",q:t("Quel son fait 'ذ' ?","¿Qué sonido hace 'ذ'?"),opts:["d","z","dh","s"],ans:2},
+    {type:"word",q:t("'دار' signifie ?","¿Qué significa 'دار'?"),opts:["or|oro","maison|casa","tête|cabeza","soleil|sol"],ans:1},
+    {type:"word",q:t("'ذَهَب' signifie ?","¿Qué significa 'ذَهَب'?"),opts:["or|oro","soleil|sol","eau|agua","maison|casa"],ans:0},
+    {type:"letter",q:t("Quelle lettre est-ce ?","¿Qué letra es esta?"),ar:"ص",opts:["Sin","Shin","Sad","Zayn"],ans:2},
+    {type:"word",q:t("'رَأس' signifie ?","¿Qué significa 'رَأس'?"),opts:["main|mano","tête|cabeza","pied|pie","dos|espalda"],ans:1},
+    {type:"letter",q:t("Quel son fait 'ز' ?","¿Qué sonido hace 'ز'?"),opts:["s","dh","z","r"],ans:2},
+    {type:"letter",q:t("Quelle lettre fait 'ch' ?","¿Qué letra hace 'ch'?"),opts:["س","ش","ص","ض"],ans:1},
+    {type:"letter",q:t("Quelle lettre fait 'd fort' ?","¿Qué letra hace 'd fuerte'?"),opts:["د","ذ","ض","ص"],ans:2},
+    {type:"word",q:t("Comment dit-on 'soleil' en arabe ?","¿Cómo se dice 'sol' en árabe?"),opts:["سَمَك","شَمس","دار","ذَهَب"],ans:1},
+    {type:"letter",q:t("Quelle lettre fait 's' normal ?","¿Qué letra hace la 's' normal?"),opts:["ش","ص","ض","س"],ans:3}
+  ],
+  s3: [
+    {type:"letter",q:t("Quel son fait 'ع' ?","¿Qué sonido hace 'ع'?"),opts:["k","gh","' (gorge)","f"],ans:2},
+    {type:"letter",q:t("Quel son fait 'غ' ?","¿Qué sonido hace 'غ'?"),opts:["gh","k","f","q"],ans:0},
+    {type:"letter",q:t("Quelle lettre est-ce ?","¿Qué letra es esta?"),ar:"ق",opts:["Ka","Qaf","Fa","Lam"],ans:1},
+    {type:"letter",q:t("Quel son fait 'ط' ?","¿Qué sonido hace 'ط'?"),opts:["t normal","t fort","d","s"],ans:1},
+    {type:"syllable",q:t("Comment se lit 'بَا' ?","¿Cómo se lee 'بَا'?"),opts:["ba","bi","bou","ab"],ans:0},
+    {type:"syllable",q:t("Comment se lit 'مِي' ?","¿Cómo se lee 'مِي'?"),opts:["ma","mou","mi","am"],ans:2},
+    {type:"syllable",q:t("Comment se lit 'سُو' ?","¿Cómo se lee 'سُو'?"),opts:["sa","si","as","sou"],ans:3},
+    {type:"letter",q:t("Quelle lettre fait 'l' ?","¿Qué letra hace 'l'?"),opts:["م","ن","ل","ه"],ans:2},
+    {type:"letter",q:t("Quelle lettre fait 'm' ?","¿Qué letra hace 'm'?"),opts:["م","ن","ل","ه"],ans:0},
+    {type:"letter",q:t("Quelle lettre fait 'n' ?","¿Qué letra hace 'n'?"),opts:["م","ن","ل","ه"],ans:1},
+    {type:"letter",q:t("Quel son fait 'و' ?","¿Qué sonido hace 'و'?"),opts:["y/i","w/ou","h","q"],ans:1},
+    {type:"syllable",q:t("Comment se lit 'تَا' ?","¿Cómo se lee 'تَا'?"),opts:["ti","ta","tou","at"],ans:1},
+    {type:"syllable",q:t("Comment se lit 'مُو' ?","¿Cómo se lee 'مُو'?"),opts:["ma","mi","mou","om"],ans:2},
+    {type:"letter",q:t("Quelle lettre fait 'y/i' ?","¿Qué letra hace 'y/i'?"),opts:["و","ي","ه","ن"],ans:1},
+    {type:"letter",q:t("Quel son fait 'ف' ?","¿Qué sonido hace 'ف'?"),opts:["q","k","f","gh"],ans:2}
+  ],
+  s4: [
+    {type:"word",q:t("'غُرفة' signifie ?","¿Qué significa 'غُرفة'?"),opts:["cuisine|cocina","chambre|habitación","salle de bain|baño","salon|salón"],ans:1},
+    {type:"word",q:t("'مَطبَخ' signifie ?","¿Qué significa 'مَطبَخ'?"),opts:["chambre|habitación","cuisine|cocina","porte|puerta","table|mesa"],ans:1},
+    {type:"word",q:t("'سَرير' signifie ?","¿Qué significa 'سَرير'?"),opts:["chaise|silla","table|mesa","lit|cama","lampe|lámpara"],ans:2},
+    {type:"word",q:t("'كِتَاب' signifie ?","¿Qué significa 'كِتَاب'?"),opts:["stylo|bolígrafo","livre|libro","eau|agua","pain|pan"],ans:1},
+    {type:"word",q:t("'قَلَم' signifie ?","¿Qué significa 'قَلَم'?"),opts:["livre|libro","eau|agua","stylo|bolígrafo","pain|pan"],ans:2},
+    {type:"word",q:t("'مَاء' signifie ?","¿Qué significa 'مَاء'?"),opts:["lait|leche","eau|agua","jus|zumo","pain|pan"],ans:1},
+    {type:"word",q:t("'كُرسِي' signifie ?","¿Qué significa 'كُرسِي'?"),opts:["lit|cama","table|mesa","chaise|silla","lampe|lámpara"],ans:2},
+    {type:"word",q:t("'نَافِذة' signifie ?","¿Qué significa 'نَافِذة'?"),opts:["porte|puerta","fenêtre|ventana","mur|pared","sol|suelo"],ans:1},
+    {type:"word",q:t("'تِلفِزيون' signifie ?","¿Qué significa 'تِلفِزيون'?"),opts:["radio|radio","téléphone|teléfono","télé|televisión","ordinateur|ordenador"],ans:2},
+    {type:"word",q:t("'حَمَّام' signifie ?","¿Qué significa 'حَمَّام'?"),opts:["cuisine|cocina","chambre|habitación","salle de bain|baño","salon|salón"],ans:2},
+    {type:"word",q:t("'مِصبَاح' signifie ?","¿Qué significa 'مِصبَاح'?"),opts:["chaise|silla","lampe|lámpara","fenêtre|ventana","porte|puerta"],ans:1},
+    {type:"word",q:t("'خُبز' signifie ?","¿Qué significa 'خُبز'?"),opts:["eau|agua","lait|leche","pain|pan","fruit|fruta"],ans:2},
+    {type:"word",q:t("Comment dit-on 'chambre' en arabe ?","¿Cómo se dice 'habitación' en árabe?"),opts:["بَيت","غُرفة","مَطبَخ","حَمَّام"],ans:1},
+    {type:"word",q:t("Comment dit-on 'table' en arabe ?","¿Cómo se dice 'mesa' en árabe?"),opts:["كُرسِي","سَرير","طَاوِلة","مِصبَاح"],ans:2},
+    {type:"word",q:t("Comment dit-on 'stylo' en arabe ?","¿Cómo se dice 'bolígrafo' en árabe?"),opts:["كِتَاب","قَلَم","مَاء","خُبز"],ans:1}
+  ],
+  s5: [
+    {type:"word",q:t("'سَعِيد' signifie ?","¿Qué significa 'سَعِيد'?"),opts:["triste|triste","heureux|feliz","fatigué|cansado","malade|enfermo"],ans:1},
+    {type:"word",q:t("'حَزِين' signifie ?","¿Qué significa 'حَزِين'?"),opts:["heureux|feliz","triste|triste","surpris|sorprendido","en colère|enfadado"],ans:1},
+    {type:"word",q:t("'جَائِع' signifie ?","¿Qué significa 'جَائِع'?"),opts:["assoiffé|sediento","malade|enfermo","affamé|hambriento","fatigué|cansado"],ans:2},
+    {type:"word",q:t("'أَخ' signifie ?","¿Qué significa 'أَخ'?"),opts:["sœur|hermana","frère|hermano","cousin|primo","ami|amigo"],ans:1},
+    {type:"word",q:t("'جَدَّة' signifie ?","¿Qué significa 'جَدَّة'?"),opts:["grand-père|abuelo","mère|madre","grand-mère|abuela","tante|tía"],ans:2},
+    {type:"word",q:t("'غَاضِب' signifie ?","¿Qué significa 'غَاضِب'?"),opts:["heureux|feliz","triste|triste","en colère|enfadado","fatigué|cansado"],ans:2},
+    {type:"word",q:t("'مُتعَب' signifie ?","¿Qué significa 'مُتعَب'?"),opts:["fatigué|cansado","assoiffé|sediento","affamé|hambriento","malade|enfermo"],ans:0},
+    {type:"word",q:t("'أُخت' signifie ?","¿Qué significa 'أُخت'?"),opts:["frère|hermano","mère|madre","sœur|hermana","cousine|prima"],ans:2},
+    {type:"word",q:t("'مَرِيض' signifie ?","¿Qué significa 'مَرِيض'?"),opts:["malade|enfermo","fatigué|cansado","en colère|enfadado","triste|triste"],ans:0},
+    {type:"word",q:t("'عَطشَان' signifie ?","¿Qué significa 'عَطشَان'?"),opts:["affamé|hambriento","assoiffé|sediento","malade|enfermo","fatigué|cansado"],ans:1},
+    {type:"word",q:t("'جَد' signifie ?","¿Qué significa 'جَد'?"),opts:["père|padre","grand-père|abuelo","oncle|tío","frère|hermano"],ans:1},
+    {type:"word",q:t("Comment dit-on 'heureux' en arabe ?","¿Cómo se dice 'feliz' en árabe?"),opts:["حَزِين","مُتعَب","سَعِيد","خَائِف"],ans:2},
+    {type:"word",q:t("Comment dit-on 'sœur' en arabe ?","¿Cómo se dice 'hermana' en árabe?"),opts:["أَخ","أُخت","جَد","جَدَّة"],ans:1},
+    {type:"word",q:t("'خَائِف' signifie ?","¿Qué significa 'خَائِف'?"),opts:["courageux|valiente","en colère|enfadado","effrayé|asustado","surpris|sorprendido"],ans:2},
+    {type:"word",q:t("Comment dit-on 'malade' en arabe ?","¿Cómo se dice 'enfermo' en árabe?"),opts:["مُتعَب","مَرِيض","حَزِين","خَائِف"],ans:1}
+  ],
+  s6: [
+    {type:"phrase",q:t("'هَذَا بَيتِي' signifie ?","¿Qué significa 'هَذَا بَيتِي'?"),opts:["voici ma maison|esta es mi casa","j'aime ma maison|amo mi casa","la maison est grande|la casa es grande","ma maison est belle|mi casa es bonita"],ans:0},
+    {type:"phrase",q:t("'أَنَا سَعِيد' signifie ?","¿Qué significa 'أَنَا سَعِيد'?"),opts:["tu es heureux|estás feliz","il est heureux|él es feliz","je suis heureux|estoy feliz","nous sommes heureux|somos felices"],ans:2},
+    {type:"phrase",q:t("'النِّينَا قِطَّة' signifie ?","¿Qué significa 'النِّينَا قِطَّة'?"),opts:["j'aime Nina|quiero a Nina","Nina est une chatte|Nina es una gata","Nina est belle|Nina es bonita","Nina dort|Nina duerme"],ans:1},
+    {type:"phrase",q:t("'أُحِبُّ أُمِّي' signifie ?","¿Qué significa 'أُحِبُّ أُمِّي'?"),opts:["ma mère est belle|mi madre es bonita","j'aime ma maman|quiero a mi mamá","ma maman aime|mi mamá quiere","maman vient|mamá viene"],ans:1},
+    {type:"word",q:t("'هَذَا' signifie ?","¿Qué significa 'هَذَا'?"),opts:["voici/ceci|este/esta","là-bas|allá","beaucoup|mucho","toujours|siempre"],ans:0},
+    {type:"phrase",q:t("'البَيتُ كَبِير' signifie ?","¿Qué significa 'البَيتُ كَبِير'?"),opts:["la maison est petite|la casa es pequeña","la maison est grande|la casa es grande","j'ai une maison|tengo una casa","ma maison|mi casa"],ans:1},
+    {type:"word",q:t("'أُحِبُّ' signifie ?","¿Qué significa 'أُحِبُّ'?"),opts:["je vois|veo","je mange|como","j'aime|quiero","je vais|voy"],ans:2},
+    {type:"phrase",q:t("'هَذَا كِتَابِي' signifie ?","¿Qué significa 'هَذَا كِتَابِي'?"),opts:["j'aime les livres|amo los libros","voici mon livre|este es mi libro","c'est un livre|es un libro","je lis|leo"],ans:1},
+    {type:"word",q:t("'جَمِيلة' signifie ?","¿Qué significa 'جَمِيلة'?"),opts:["grande|grande","belle|bonita","petite|pequeña","forte|fuerte"],ans:1},
+    {type:"word",q:t("'كَبِير' signifie ?","¿Qué significa 'كَبِير'?"),opts:["petit|pequeño","beau|bonito","grand|grande","fort|fuerte"],ans:2},
+    {type:"phrase",q:t("'الشَّمسُ جَمِيلة' signifie ?","¿Qué significa 'الشَّمسُ جَمِيلة'?"),opts:["le soleil est chaud|el sol está caliente","le soleil est beau|el sol es hermoso","j'aime le soleil|amo el sol","le soleil brille|el sol brilla"],ans:1},
+    {type:"word",q:t("'قِطَّة' signifie ?","¿Qué significa 'قِطَّة'?"),opts:["chien|perro","chatte|gata","oiseau|pájaro","lapin|conejo"],ans:1},
+    {type:"word",q:t("'أَنَا' signifie ?","¿Qué significa 'أَنَا'?"),opts:["tu|tú","il|él","je|yo","nous|nosotros"],ans:2},
+    {type:"word",q:t("Comment dit-on 'belle' en arabe ?","¿Cómo se dice 'bonita' en árabe?"),opts:["كَبِير","صَغِير","جَمِيلة","سَعِيد"],ans:2},
+    {type:"phrase",q:t("'أَنَا طَالِب' signifie ?","¿Qué significa 'أَنَا طَالِب'?"),opts:["je suis professeur|soy profesor","tu es élève|eres alumno","je suis élève|soy alumno","il est étudiant|él es estudiante"],ans:2}
+  ],
+  s7: [
+    {type:"grammar",q:t("'أَنَا' = ?","¿Qué es 'أَنَا'?"),opts:["je|yo","tu|tú","il|él","elle|ella"],ans:0},
+    {type:"grammar",q:t("'هُو' = ?","¿Qué es 'هُو'?"),opts:["je|yo","tu|tú","il|él","elle|ella"],ans:2},
+    {type:"grammar",q:t("'هِي' = ?","¿Qué es 'هِي'?"),opts:["je|yo","tu|tú","il|él","elle|ella"],ans:3},
+    {type:"grammar",q:t("'نَحنُ' = ?","¿Qué es 'نَحنُ'?"),opts:["vous|vosotros","nous|nosotros","ils|ellos","tu|tú"],ans:1},
+    {type:"phrase",q:t("'أَنَا طَالِب' = ?","¿Qué es 'أَنَا طَالِب'?"),opts:["je suis professeur|soy profesor","je suis élève|soy alumno","tu es élève|eres alumno","il est élève|él es alumno"],ans:1},
+    {type:"phrase",q:t("'أَنتَ ذَكِي' = ?","¿Qué es 'أَنتَ ذَكِي'?"),opts:["je suis intelligent|soy inteligente","il est intelligent|él es inteligente","tu es intelligent|eres inteligente","nous sommes intelligents|somos inteligentes"],ans:2},
+    {type:"phrase",q:t("'هِي جَمِيلة' = ?","¿Qué es 'هِي جَمِيلة'?"),opts:["elle est grande|ella es grande","il est beau|él es guapo","elle est belle|ella es bonita","je suis belle|soy bonita"],ans:2},
+    {type:"word",q:t("'ذَكِي' signifie ?","¿Qué significa 'ذَكِي'?"),opts:["fort|fuerte","grand|grande","intelligent|inteligente","beau|guapo"],ans:2},
+    {type:"grammar",q:t("'أَنتَ' = ?","¿Qué es 'أَنتَ'?"),opts:["je|yo","tu (masc.)|tú (masc.)","il|él","elle|ella"],ans:1},
+    {type:"phrase",q:t("'هُو كَبِير' = ?","¿Qué es 'هُو كَبِير'?"),opts:["je suis grand|soy grande","tu es grand|eres grande","elle est grande|ella es grande","il est grand|él es grande"],ans:3},
+    {type:"phrase",q:t("'نَحنُ أَصدِقَاء' = ?","¿Qué es 'نَحنُ أَصدِقَاء'?"),opts:["vous êtes amis|sois amigos","ils sont amis|ellos son amigos","nous sommes amis|somos amigos","je suis ami|soy amigo"],ans:2},
+    {type:"grammar",q:t("Comment dire 'je suis' en arabe ?","¿Cómo se dice 'yo soy' en árabe?"),opts:["أَنتَ","أَنَا","هُو","نَحنُ"],ans:1},
+    {type:"phrase",q:t("'أَنَا سَعِيد' = ?","¿Qué es 'أَنَا سَعِيد'?"),opts:["tu es heureux|estás feliz","je suis heureux|estoy feliz","il est heureux|él es feliz","nous sommes heureux|somos felices"],ans:1},
+    {type:"word",q:t("'أَصدِقَاء' signifie ?","¿Qué significa 'أَصدِقَاء'?"),opts:["famille|familia","enfants|niños","amis|amigos","élèves|alumnos"],ans:2},
+    {type:"grammar",q:t("Pronom féminin singulier = ?","¿Pronombre femenino singular = ?"),opts:["أَنَا","أَنتَ","هُو","هِي"],ans:3}
+  ],
+  s8: []
+};
+// Build S8 quiz from all previous
+(function(){
+  var all = [];
+  ["s1","s2","s3","s4","s5","s6","s7"].forEach(function(k){ all = all.concat(QUIZ_DATA[k]); });
+  // pick 30 spread evenly
+  var step = Math.floor(all.length / 30);
+  for (var i = 0; i < 30; i++) QUIZ_DATA.s8.push(all[(i*step)%all.length]);
+})();
+
+// ── SPEECH ────────────────────────────────────────────────────────────────
+function speak(txt) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = LANG === "fr" ? "fr-FR" : "es-ES";
+  u.rate = 0.85;
+  u.volume = 1;
+  window.speechSynthesis.speak(u);
+}
+// 🎙️ Sélectionne la meilleure voix arabe disponible : priorité voix "Google" (meilleure qualité), puis ar-SA, puis ar-EG, puis n'importe quelle voix arabe
+function pickArabicVoice() {
+  var voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  var arVoices = voices.filter(function(v){ return v.lang && v.lang.toLowerCase().indexOf('ar') === 0; });
+  var i;
+  for (i = 0; i < arVoices.length; i++) {
+    if (/google/i.test(arVoices[i].name)) return arVoices[i];
+  }
+  for (i = 0; i < arVoices.length; i++) {
+    if (arVoices[i].lang.toLowerCase() === 'ar-sa') return arVoices[i];
+  }
+  for (i = 0; i < arVoices.length; i++) {
+    if (arVoices[i].lang.toLowerCase() === 'ar-eg') return arVoices[i];
+  }
+  return arVoices[0] || null;
+}
+// 🌍 Langue de repli si aucune voix explicite n'est trouvée
+function pickArabicLang(voices) {
+  if (voices.some(function(v){ return v.lang && v.lang.toLowerCase() === 'ar-sa'; })) return 'ar-SA';
+  if (voices.some(function(v){ return v.lang && v.lang.toLowerCase() === 'ar-eg'; })) return 'ar-EG';
+  return 'ar';
+}
+// 🔊 Prononciation arabe : lit le texte arabe réel (translit gardée seulement pour le message de repli)
+function speakAr(arabicText, translit) {
+  if (!window.speechSynthesis) { showArFallback(translit); return; }
+  window.speechSynthesis.cancel();
+  // Vérifie si une voix arabe est disponible
+  var voices = window.speechSynthesis.getVoices();
+  var hasAr = voices.some(function(v){ return v.lang && v.lang.toLowerCase().indexOf('ar') === 0; });
+  var bestVoice = pickArabicVoice();
+  var u = new SpeechSynthesisUtterance(arabicText);
+  u.lang = bestVoice ? bestVoice.lang : pickArabicLang(voices);
+  if (bestVoice) u.voice = bestVoice;
+  u.rate = 0.6;
+  u.pitch = 1.0;
+  u.volume = 1;
+  u.onerror = function(){ showArFallback(translit); };
+  window.speechSynthesis.speak(u);
+  // Si pas de voix arabe connue, affiche le fallback en plus
+  if (!hasAr) showArFallback(translit);
+}
+function showArFallback(translit) {
+  var el = document.getElementById('ar-fallback-msg');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'ar-fallback-msg';
+    el.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#FFD700;border:1px solid #8B0000;border-radius:10px;padding:8px 16px;font-family:Fredoka One,cursive;font-size:.9rem;z-index:9999;pointer-events:none;transition:opacity .3s';
+    document.body.appendChild(el);
+  }
+  el.textContent = '🔊 ' + translit;
+  el.style.opacity = '1';
+  clearTimeout(window._arFallbackTimer);
+  window._arFallbackTimer = setTimeout(function(){ el.style.opacity = '0'; }, 2500);
+}
+// 👁️ Lit la traduction FR/ES
+function speakTrans(idx) { speak(_wordTrs[idx] || _listenLines[idx] || ''); }
+var _listenLines = [];
+var _lineTranslits = [];
+var _lineArabics = [];
+function listenAllLines(idx) {
+  if (!window.speechSynthesis || idx >= _listenLines.length) return;
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(_listenLines[idx]);
+  u.lang = LANG === "fr" ? "fr-FR" : "es-ES";
+  u.rate = 0.85;
+  u.volume = 1;
+  u.onend = function() { listenAllLines(idx + 1); };
+  window.speechSynthesis.speak(u);
+}
+function listenAllLinesAr(idx) {
+  if (!window.speechSynthesis || idx >= _lineArabics.length) return;
+  window.speechSynthesis.cancel();
+  var voices = window.speechSynthesis.getVoices();
+  var bestVoice = pickArabicVoice();
+  var u = new SpeechSynthesisUtterance(_lineArabics[idx]);
+  u.lang = bestVoice ? bestVoice.lang : pickArabicLang(voices);
+  if (bestVoice) u.voice = bestVoice;
+  u.rate = 0.6;
+  u.pitch = 1.0;
+  u.volume = 1;
+  u.onend = function() { listenAllLinesAr(idx + 1); };
+  window.speechSynthesis.speak(u);
+}
+
+// ── CANVAS ────────────────────────────────────────────────────────────────
+var isDrawing = false, lastX = 0, lastY = 0;
+function initCanvas(letter) {
+  setTimeout(function(){
+    var canvas = document.getElementById("draw-canvas");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle = "#FFD700"; ctx.lineWidth = 4; ctx.lineCap = "round";
+    function getPos(e) {
+      var r = canvas.getBoundingClientRect();
+      var src = e.touches ? e.touches[0] : e;
+      return { x: (src.clientX - r.left) * (canvas.width / r.width), y: (src.clientY - r.top) * (canvas.height / r.height) };
+    }
+    function start(e){ e.preventDefault(); isDrawing=true; var p=getPos(e); lastX=p.x; lastY=p.y; }
+    function draw(e){ e.preventDefault(); if(!isDrawing) return; var p=getPos(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke(); lastX=p.x; lastY=p.y; }
+    function stop(){ isDrawing=false; }
+    canvas.onmousedown=start; canvas.onmousemove=draw; canvas.onmouseup=stop; canvas.onmouseleave=stop;
+    canvas.ontouchstart=start; canvas.ontouchmove=draw; canvas.ontouchend=stop;
+    document.getElementById("canvas-clear").onclick=function(){ ctx.clearRect(0,0,canvas.width,canvas.height); };
+  }, 100);
+}
+
+// ── RENDERERS ─────────────────────────────────────────────────────────────
+function renderLetterSection(letters, currentIdx) {
+  if (currentIdx === undefined) currentIdx = 0;
+  var l = letters[currentIdx];
+  var html = "<div style='text-align:center;margin-bottom:12px'>";
+  html += "<div style='display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px'>";
+  letters.forEach(function(lt,i){
+    html += "<button onclick='renderLetterFocus("+i+")' style='font-family:Amiri,serif;font-size:1.6rem;direction:rtl;background:"+(i===currentIdx?"rgba(139,0,0,.4)":"rgba(255,255,255,.06)")+";border:2px solid "+(i===currentIdx?"#FFD700":"rgba(139,0,0,.3)")+";border-radius:10px;padding:6px 12px;cursor:pointer;color:#FFD700'>"+lt.ar+"</button>";
+  });
+  html += "</div>";
+  html += "<div style='font-family:Amiri,serif;font-size:6rem;color:#FFD700;direction:rtl'>"+l.ar+"</div>";
+  html += "<div style='font-size:1.2rem;color:#FFF8F0;margin:4px 0'>"+l.name+"</div>";
+  html += "<div class='translit'>"+t("Son : ","Sonido: ")+l.sound+"</div>";
+  html += "<div class='section-title' style='justify-content:center;margin:10px 0 6px'>"+t("4 formes","4 formas")+"</div>";
+  html += "<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:0 auto;text-align:center'>";
+  ["Isolée|Aislada","Début|Inicio","Milieu|Medio","Fin|Final"].forEach(function(lb,i){
+    var form = [l.iso,l.beg,l.mid,l.end][i];
+    html += "<div style='background:rgba(255,255,255,.05);border:1px solid rgba(255,215,0,.2);border-radius:8px;padding:8px 4px'>";
+    html += "<div style='font-family:Amiri,serif;font-size:2rem;direction:rtl;color:#FFD700'>"+form+"</div>";
+    html += "<div style='font-size:.75rem;color:#aaa'>"+t(lb.split("|")[0],lb.split("|")[1])+"</div></div>";
+  });
+  html += "</div></div>";
+  // Canvas
+  html += "<div class='canvas-box'><div style='color:#FFD700;font-size:1rem;margin-bottom:8px'>✏️ "+t("Trace la lettre","Traza la letra")+" — "+l.ar+"</div>";
+  html += "<div class='canvas-letter'>"+l.ar+"</div>";
+  html += "<canvas id='draw-canvas' width='300' height='150'></canvas>";
+  html += "<div class='canvas-btns'><button class='btn-secondary' id='canvas-clear'>🗑️ "+t("Effacer","Borrar")+"</button></div></div>";
+  html += "<script>renderLetterFocusFn=function(idx){currentLetterIdx=idx;var el=document.getElementById('letter-section');if(el)el.outerHTML=renderLetterSectionHTML(LETTERS_CURRENT,idx);};<\/script>";
+  initCanvas(l.ar);
+  return html;
+}
+
+var LETTERS_CURRENT = [];
+var currentLetterIdx = 0;
+function renderLetterFocus(idx) {
+  currentLetterIdx = idx;
+  var el = document.getElementById("letter-section");
+  if (el) { el.innerHTML = renderLetterSection(LETTERS_CURRENT, idx); }
+}
+
+var _wordTrs = [];
+var _wordTranslits = [];
+var _wordArabics = [];
+function renderWordSection(words) {
+  _wordTrs = words.map(function(w){ return LANG==="fr"?w.fr:w.es; });
+  _wordTranslits = words.map(function(w){ return w.translit; });
+  _wordArabics = words.map(function(w){ return w.ar; });
+  var html = "<div class='word-grid'>";
+  words.forEach(function(w, i){
+    var tr = _wordTrs[i];
+    html += "<div class='word-card'><span class='word-emoji'>"+w.emoji+"</span><span class='word-ar'>"+w.ar+"</span><div class='word-translit'>"+w.translit+"</div>";
+    html += "<div style='display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px'>";
+    html += "<button onclick='event.stopPropagation();speakAr(_wordArabics["+i+"],_wordTranslits["+i+"])' title='"+t("Écouter en arabe","Escuchar en árabe")+"' style='background:rgba(139,0,0,.2);border:1px solid rgba(139,0,0,.5);border-radius:8px;padding:4px 8px;font-size:1rem;cursor:pointer;color:#FFD700'>🔊</button>";
+    html += "<button onclick='event.stopPropagation();speak(_wordTrs["+i+"])' title='"+t("Écouter la traduction","Escuchar traducción")+"' style='background:rgba(0,137,123,.15);border:1px solid rgba(0,137,123,.4);border-radius:8px;padding:4px 8px;font-size:1rem;cursor:pointer;color:#aaa'>👁️ <span style=\"font-size:.8rem\">"+tr+"</span></button>";
+    html += "</div></div>";
+  });
+  html += "</div>";
+  return html;
+}
+
+function renderSyllables() {
+  var html = "<div class='word-grid'>";
+  SYLLABLES.forEach(function(s){
+    html += "<div class='word-card'><span class='word-ar'>"+s.ar+"</span><div class='word-translit'>"+s.translit+"</div></div>";
+  });
+  html += "</div>";
+  return html;
+}
+
+function renderFlashcards() {
+  var html = "<div class='flash-grid'>";
+  ALL_FLASH_WORDS.forEach(function(w){
+    var trs = w.tr.split("|"); var tr = LANG==="fr"?trs[0]:trs[1];
+    html += "<div class='flash-card' onclick='this.classList.toggle(\"flipped\")'><div class='flash-ar'>"+w.ar+"</div><div class='translit' style='font-size:.8rem'>"+w.translit+"</div><div class='flash-back'>"+tr+"</div></div>";
+  });
+  html += "</div>";
+  return html;
+}
+
+function renderStory() {
+  _listenLines = STORY_8.map(function(l){ return LANG==="fr"?l.fr:l.es; });
+  _lineTranslits = STORY_8.map(function(l){ return l.translit; });
+  _lineArabics = STORY_8.map(function(l){ return l.ar; });
+  var html = "<button class='btn-secondary' onclick='window.speechSynthesis&&window.speechSynthesis.cancel();listenAllLinesAr(0)' style='margin-bottom:12px;display:inline-flex;align-items:center;gap:6px'>🔊 "+t("ÉCOUTER EN ARABE","ESCUCHAR EN ÁRABE")+"</button>";
+  STORY_8.forEach(function(line, i){
+    var tr = _listenLines[i];
+    html += "<div class='story-line'><div class='story-ar'>"+line.ar+"</div><div class='story-translit'>"+line.translit+"</div>";
+    html += "<div class='story-tr' style='display:flex;align-items:center;gap:8px;flex-wrap:wrap'>";
+    html += "<button onclick='speakAr(_lineArabics["+i+"],_lineTranslits["+i+"])' title='"+t("Écouter en arabe","Escuchar en árabe")+"' style='background:rgba(139,0,0,.2);border:1px solid rgba(139,0,0,.5);border-radius:8px;padding:3px 8px;font-size:.95rem;cursor:pointer;color:#FFD700;flex-shrink:0'>🔊</button>";
+    html += "<button onclick='speak(_listenLines["+i+"])' title='"+t("Écouter la traduction","Escuchar traducción")+"' style='background:rgba(0,137,123,.15);border:1px solid rgba(0,137,123,.4);border-radius:8px;padding:3px 8px;font-size:.85rem;cursor:pointer;color:#aaa;flex-shrink:0'>👁️ "+tr+"</button>";
+    html += "</div></div>";
+  });
+  return html;
+}
+
+function renderPhrases(phrases) {
+  _listenLines = phrases.map(function(p){ return LANG==="fr"?p.fr:p.es; });
+  _lineTranslits = phrases.map(function(p){ return p.translit; });
+  _lineArabics = phrases.map(function(p){ return p.ar; });
+  var html = "<button class='btn-secondary' onclick='window.speechSynthesis&&window.speechSynthesis.cancel();listenAllLinesAr(0)' style='margin-bottom:12px;display:inline-flex;align-items:center;gap:6px'>🔊 "+t("ÉCOUTER EN ARABE","ESCUCHAR EN ÁRABE")+"</button>";
+  phrases.forEach(function(p, i){
+    var tr = _listenLines[i];
+    html += "<div class='story-line'><div class='story-ar'>"+p.ar+"</div><div class='story-translit'>"+p.translit+"</div>";
+    html += "<div class='story-tr' style='display:flex;align-items:center;gap:8px;flex-wrap:wrap'>";
+    html += "<button onclick='speakAr(_lineArabics["+i+"],_lineTranslits["+i+"])' title='"+t("Écouter en arabe","Escuchar en árabe")+"' style='background:rgba(139,0,0,.2);border:1px solid rgba(139,0,0,.5);border-radius:8px;padding:3px 8px;font-size:.95rem;cursor:pointer;color:#FFD700;flex-shrink:0'>🔊</button>";
+    html += "<button onclick='speak(_listenLines["+i+"])' title='"+t("Écouter la traduction","Escuchar traducción")+"' style='background:rgba(0,137,123,.15);border:1px solid rgba(0,137,123,.4);border-radius:8px;padding:3px 8px;font-size:.85rem;cursor:pointer;color:#aaa;flex-shrink:0'>👁️ "+tr+"</button>";
+    html += "</div></div>";
+  });
+  return html;
+}
+
+function renderPronouns() {
+  _wordTrs = PRONOUNS_7.map(function(p){ return LANG==="fr"?p.fr:p.es; });
+  _wordTranslits = PRONOUNS_7.map(function(p){ return p.translit; });
+  _wordArabics = PRONOUNS_7.map(function(p){ return p.ar; });
+  var html = "<div class='word-grid'>";
+  PRONOUNS_7.forEach(function(p, i){
+    var tr = _wordTrs[i];
+    html += "<div class='word-card'><span class='word-ar'>"+p.ar+"</span><div class='word-translit'>"+p.translit+"</div>";
+    html += "<div style='display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px'>";
+    html += "<button onclick='event.stopPropagation();speakAr(_wordArabics["+i+"],_wordTranslits["+i+"])' title='"+t("Écouter en arabe","Escuchar en árabe")+"' style='background:rgba(139,0,0,.2);border:1px solid rgba(139,0,0,.5);border-radius:8px;padding:4px 8px;font-size:1rem;cursor:pointer;color:#FFD700'>🔊</button>";
+    html += "<button onclick='event.stopPropagation();speak(_wordTrs["+i+"])' title='"+t("Écouter la traduction","Escuchar traducción")+"' style='background:rgba(0,137,123,.15);border:1px solid rgba(0,137,123,.4);border-radius:8px;padding:4px 8px;font-size:.85rem;cursor:pointer;color:#aaa'>👁️ <span style=\"font-size:.8rem\">"+tr+"</span></button>";
+    html += "</div></div>";
+  });
+  html += "</div>";
+  return html;
+}
+
+// ── QUIZ ENGINE ───────────────────────────────────────────────────────────
+function startQuiz(wk, ln, qKey) {
+  var qs = QUIZ_DATA[qKey] || [];
+  quizState = { qs:qs, idx:0, correct:0, wk:wk, ln:ln, isFinal:qKey==="s8" };
+  renderQuizQ();
+}
+
+function renderQuizQ() {
+  var wrap = document.getElementById("quiz-wrap");
+  if (!wrap) return;
+  if (quizState.idx >= quizState.qs.length) { finishQuiz(); return; }
+  var q = quizState.qs[quizState.idx];
+  var qtext = typeof q.q === "string" ? q.q : t(q.q[0], q.q[1]);
+  // Fisher-Yates shuffle
+  var indices = [];
+  for (var k = 0; k < q.opts.length; k++) indices.push(k);
+  for (var k = indices.length-1; k > 0; k--) {
+    var j = Math.floor(Math.random()*(k+1));
+    var tmp = indices[k]; indices[k] = indices[j]; indices[j] = tmp;
+  }
+  quizState.shuffledOpts = indices;
+  var html = "<div class='quiz-prog'>"+t("Question","Pregunta")+" "+(quizState.idx+1)+"/"+quizState.qs.length+" &nbsp;✅ "+quizState.correct+"</div>";
+  html += "<div class='quiz-q-box'>";
+  if (q.ar) html += "<div style='font-family:Amiri,serif;font-size:3.5rem;direction:rtl;unicode-bidi:isolate;color:#FFD700;text-align:center;margin-bottom:8px'>"+q.ar+"</div>";
+  html += "<div class='quiz-q-text'>"+qtext+"</div>";
+  html += "<div class='quiz-opts'>";
+  indices.forEach(function(origIdx, displayPos) {
+    var oparts = q.opts[origIdx].split("|"); var ot = LANG==="fr"?oparts[0]:(oparts[1]||oparts[0]);
+    html += "<button class='quiz-opt' onclick='answerQ("+displayPos+")'>"+ot+"</button>";
+  });
+  html += "</div></div><div class='feedback' id='q-fb'></div>";
+  wrap.innerHTML = html;
+}
+
+function answerQ(displayPos) {
+  var origIdx = quizState.shuffledOpts[displayPos];
+  var q = quizState.qs[quizState.idx];
+  var correct = origIdx === q.ans;
+  var correctDisplayPos = quizState.shuffledOpts.indexOf(q.ans);
+  var fb = document.getElementById("q-fb");
+  document.querySelectorAll(".quiz-opt").forEach(function(o,i){ o.disabled=true; if(i===correctDisplayPos) o.classList.add("correct"); else if(i===displayPos) o.classList.add("wrong"); });
+  if (correct) {
+    quizState.correct++;
+    if(fb){ fb.className="feedback good"; fb.textContent="🐱 Nina : "+t(["Miaou ! Parfait !","Miaou ! Excellent !","Miaou ! Bravo Aziz !","Miaou ! Super !"][quizState.idx%4],["¡Miau! ¡Perfecto!","¡Miau! ¡Excelente!","¡Miau! ¡Bravo Aziz!","¡Miau! ¡Súper!"][quizState.idx%4])+" ✅"; }
+  } else {
+    var correctOpt = q.opts[q.ans].split("|"); var co = LANG==="fr"?correctOpt[0]:(correctOpt[1]||correctOpt[0]);
+    if(fb){ fb.className="feedback bad"; fb.textContent=t("Presque Aziz ! Nina t'encourage ! La bonne réponse est : ","¡Casi Aziz! ¡Nina te anima! La respuesta es: ")+co; }
+  }
+  setTimeout(function(){ quizState.idx++; renderQuizQ(); }, 2000);
+}
+
+function finishQuiz() {
+  var wrap = document.getElementById("quiz-wrap");
+  if (!wrap) return;
+  var s=quizState.correct, tot=quizState.qs.length, pct=Math.round(s/tot*100);
+  var wi=quizState.wk+1, li=quizState.ln+1;
+  if(pct>=80) setBonusUnlocked(wi,li);
+  var medal = pct>=80?"🏆":pct>=60?"⭐⭐":"⭐";
+  var html="<div style='text-align:center;padding:16px'><div style='font-size:3rem'>"+medal+"</div>";
+  html+="<div style='font-size:1.8rem;color:#FFD700;margin:10px 0'>"+s+" / "+tot+" ("+pct+"%)</div>";
+  if (quizState.isFinal) {
+    if (s>=27) {
+      launchConfetti();
+      html+="<div style='background:rgba(139,0,0,.2);border:2px solid #8B0000;border-radius:12px;padding:12px;margin:10px 0'>";
+      html+="<div style='font-family:Amiri,serif;font-size:2.5rem;direction:rtl;color:#FFD700'>بَطَل العَرَبِيَّة</div>";
+      html+="<div style='font-size:1rem;color:#FFF8F0'>🏆 "+t("CHAMPION D'ARABE !","¡CAMPEÓN DE ÁRABE!")+"</div></div>";
+      html+="<button class='btn-primary' onclick='showCertificate()'>🎓 "+t("Mon certificat","Mi certificado")+"</button>";
+    } else if (s>=20) {
+      html+="<div style='background:rgba(0,137,123,.1);border:2px solid #00897B;border-radius:12px;padding:12px;margin:10px 0'>";
+      html+="<div style='font-family:Amiri,serif;font-size:2rem;direction:rtl;color:#FFD700'>مُمتَاز</div>";
+      html+="<div style='font-size:1rem;color:#FFF8F0'>⭐⭐⭐ "+t("EXCELLENT !","¡EXCELENTE!")+"</div></div>";
+    } else {
+      html+="<div style='color:#aaa;font-size:1rem;margin:10px 0'>🐱 Nina : "+t("Presque ! Revois les semaines avec le moins de ✅ et retente !","¡Casi! Repasa las semanas con menos ✅ e inténtalo de nuevo.")+"</div>";
+    }
+  } else if (pct>=80) {
+    html+="<div style='background:rgba(255,215,0,.06);border:2px solid #FFD700;border-radius:14px;padding:14px;margin:12px 0'><div style='color:#FFD700;margin-bottom:6px'>🔓 BONUS "+t("DÉBLOQUÉ","DESBLOQUEADO")+" !</div><div style='font-size:.95rem;color:#FFF8F0;line-height:1.6'>"+getBonusText(quizState.wk,quizState.ln)+"</div></div>";
+  } else {
+    html+="<div style='color:#aaa;font-size:1rem'>🐱 Nina : "+t("Miaou ! Encore un peu Aziz ! Tu peux faire 80% !","¡Miau! ¡Un poco más Aziz! ¡Puedes llegar al 80%!")+"</div>";
+  }
+  html+="<div style='margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap'>";
+  html+="<button class='btn-primary' onclick='startQuizAgain()'>🔄 "+t("Recommencer","Reintentar")+"</button>";
+  html+="<button class='btn-primary' onclick='renderCurrentWeek()'>← "+t("Retour","Volver")+"</button>";
+  html+="</div></div>";
+  wrap.innerHTML = html;
+}
+
+var lastQuizKey = "";
+function startQuizAgain() { startQuiz(quizState.wk, quizState.ln, lastQuizKey); }
+
+function getBonusText(wk, ln) {
+  var b=[
+    [t("Écrire les 7 premières lettres de mémoire dans le canvas !","¡Escribe las 7 primeras letras de memoria en el canvas!"),
+     t("Trouver 5 autres mots commençant par أ, ب ou ت","Encontrar 5 palabras más con أ, ب o ت"),
+     t("Écrire une petite phrase de 3 mots en arabe","Escribe una frase corta de 3 palabras en árabe")],
+    [t("Écrire les lettres د à ض sans aide","Escribe las letras د a ض sin ayuda"),
+     t("Chercher 3 mots arabes que tu connais avec ces lettres","Busca 3 palabras árabes que conoces con estas letras"),
+     t("Lire شَمس et دار à voix haute 5 fois","Lee شَمس y دار en voz alta 5 veces")],
+    [t("Écrire toutes les 28 lettres arabes de mémoire !","¡Escribe las 28 letras árabes de memoria!"),
+     t("Lire 6 syllabes différentes sans aide","Lee 6 sílabas diferentes sin ayuda"),
+     t("Composer 3 syllabes avec les nouvelles lettres","Componer 3 sílabas con las nuevas letras")],
+    [t("Écrire بَيت, غُرفة, مَطبَخ dans le canvas","Escribe بَيت, غُرفة, مَطبَخ en el canvas"),
+     t("Inventer un dialogue Nina dans la maison en 4 phrases","Inventa un diálogo de Nina en casa con 4 frases"),
+     t("Classer 10 mots maison du plus facile au plus difficile","Clasifica 10 palabras de la casa del más fácil al más difícil")],
+    [t("Écrire 5 émotions et dessiner l'expression du visage","Escribe 5 emociones y dibuja la expresión facial"),
+     t("Créer une carte de ta famille avec les mots arabes","Crea un árbol familiar con las palabras árabes"),
+     t("Écrire une phrase sur chaque membre de ta famille","Escribe una frase sobre cada miembro de tu familia")],
+    [t("Lire les 8 phrases de la leçon à voix haute 3 fois","Lee las 8 frases de la lección en voz alta 3 veces"),
+     t("Écrire 3 nouvelles phrases avec هَذَا et أُحِبُّ","Escribe 3 frases nuevas con هَذَا y أُحِبُّ"),
+     t("Inventer une histoire de 5 phrases avec Nina","Inventa una historia de 5 frases con Nina")],
+    [t("Faire 6 phrases complètes avec أَنَا, أَنتَ, هُو, هِي","Haz 6 frases completas con أَنَا, أَنتَ, هُو, هِي"),
+     t("Décrire Nina en 5 phrases avec des adjectifs","Describe a Nina con 5 frases y adjetivos"),
+     t("Écrire un mini-dialogue de 4 répliques","Escribe un mini-diálogo de 4 réplicas")],
+    [t("Réviser toutes les lettres + écrire son nom en arabe","Repasar todas las letras + escribir su nombre en árabe"),
+     t("Lire l'histoire de Nina une fois sans aide","Leer la historia de Nina una vez sin ayuda"),
+     t("Écrire 5 choses qu'on a apprises cet été en arabe","Escribe 5 cosas aprendidas este verano en árabe")]
+  ];
+  return b[wk] ? (b[wk][ln]||"") : "";
+}
+
+// ── WEEK RENDERER ─────────────────────────────────────────────────────────
+var NINA_MSGS = [
+  ["Miaou ! Je veux apprendre les lettres arabes avec toi Aziz ! Montre-moi comment elles s'écrivent !",
+   "¡Miau! ¡Quiero aprender las letras árabes contigo Aziz! ¡Enséñame cómo se escriben!"],
+  ["Miaou ! J'ai trouvé des mots avec ces nouvelles lettres ! Dal, Ra, Sin… comme Soleil !",
+   "¡Miau! ¡He encontrado palabras con estas nuevas letras! Dal, Ra, Sin… ¡como el Sol!"],
+  ["Miaou ! Maintenant tu connais TOUTES les lettres ! Tu es un vrai champion Aziz !",
+   "¡Miau! ¡Ahora conoces TODAS las letras! ¡Eres un verdadero campeón Aziz!"],
+  ["Miaou ! Je dors dans le سَرير d'Aziz ! C'est mon lit préféré ! 😸",
+   "¡Miau! ¡Duermo en el سَرير de Aziz! ¡Es mi cama favorita! 😸"],
+  ["Miaou ! Quand j'ai faim je suis جَائِعة ! Tu comprends maintenant Aziz ? 🍽️",
+   "¡Miau! ¡Cuando tengo hambre estoy جَائِعة! ¿Lo entiendes ahora Aziz? 🍽️"],
+  ["Miaou ! Tu peux lire maintenant ! Je suis tellement fière de toi ! 📖",
+   "¡Miau! ¡Ahora puedes leer! ¡Estoy tan orgullosa de ti! 📖"],
+  ["Miaou ! هِي قِطَّة جَمِيلة — elle est une belle chatte ! C'est moi ! 💅",
+   "¡Miau! ¡هِي قِطَّة جَمِيلة — ella es una gata bonita! ¡Soy yo! 💅"],
+  ["Miaou ! أَنَا فَخُورة بِكَ Aziz ! Je suis si fière de toi — بَطَل العَرَبِيَّة !",
+   "¡Miau! ¡أَنَا فَخُورة بِكَ Aziz! ¡Estoy tan orgullosa de ti — بَطَل العَرَبِيَّة!"]
+];
+
+function renderCurrentWeek() {
+  renderWeekNav();
+  document.getElementById("lang-btn").textContent = LANG==="fr"?"🇫🇷 FR":"🇪🇸 ES";
+  var wi = currentWeek + 1;
+  var area = document.getElementById("content-area");
+  var themes = [
+    ["Lettres : أ ب ت ث ج ح خ","Letras: أ ب ت ث ج ح خ"],
+    ["Lettres : د ذ ر ز س ش ص ض","Letras: د ذ ر ز س ش ص ض"],
+    ["Lettres restantes + syllabes","Letras restantes + sílabas"],
+    ["Vocabulaire : La maison","Vocabulario: La casa"],
+    ["Vocabulaire : Famille & émotions","Vocabulario: Familia y emociones"],
+    ["Lecture : Phrases simples","Lectura: Frases simples"],
+    ["Grammaire : Pronoms & phrases","Gramática: Pronombres y frases"],
+    ["Révision générale + Certificat","Revisión general + Certificado"]
+  ];
+  var lessonTitles = [
+    [["Lettres 1-7 + Canvas","Letras 1-7 + Canvas"],["Mots avec ces lettres","Palabras con estas letras"],["Quiz semaine 1","Quiz semana 1"]],
+    [["Lettres 8-15 + Canvas","Letras 8-15 + Canvas"],["Mots + soleil de Palma","Palabras + sol de Palma"],["Quiz semaine 2","Quiz semana 2"]],
+    [["Dernières lettres","Últimas letras"],["Lire des syllabes","Leer sílabas"],["Quiz toutes les lettres","Quiz todas las letras"]],
+    [["15 mots : la maison","15 palabras: la casa"],["Dialogue Nina à la maison","Diálogo Nina en casa"],["Quiz maison","Quiz casa"]],
+    [["Famille & émotions","Familia y emociones"],["Dialogue famille","Diálogo familia"],["Quiz semaine 5","Quiz semana 5"]],
+    [["Phrases simples","Frases simples"],["Mini-histoire Nina","Mini-historia Nina"],["Quiz lecture","Quiz lectura"]],
+    [["Pronoms personnels","Pronombres personales"],["Phrases je suis / tu es","Frases soy / eres"],["Quiz grammaire","Quiz gramática"]],
+    [["50 flashcards révision","50 flashcards repaso"],["Histoire Nina à Palma","Historia Nina en Palma"],["Grand quiz final 30Q","Gran quiz final 30P"]]
+  ];
+  var qKeys = ["s1","s2","s3","s4","s5","s6","s7","s8"];
+
+  var html = "<div class='week-header'><h2>"+t("Semaine "+wi,"Semana "+wi)+" — "+t(themes[currentWeek][0],themes[currentWeek][1])+"</h2><p>3 "+t("leçons","lecciones")+"</p></div>";
+  html += "<div class='lesson-tabs'>";
+  lessonTitles[currentWeek].forEach(function(lt,li){
+    var lid="arabe-s"+wi+"-l"+(li+1);
+    var done=getChecked(lid);
+    html += "<button class='lesson-tab"+(li===currentLesson?" active":"")+(done?" done":"")+"' onclick='switchLesson("+li+")'>"+(done?"✅ ":"")+"L"+(li+1)+" "+t(lt[0],lt[1])+"</button>";
+  });
+  html += "</div>";
+
+  // Render 3 panels
+  for (var li=0; li<3; li++) {
+    var lid = "arabe-s"+wi+"-l"+(li+1);
+    var done = getChecked(lid);
+    var bon = getBonusUnlocked(wi, li+1);
+    html += "<div class='lesson-panel"+(li===currentLesson?" active":"")+"' id='lp-"+li+"'>";
+    // Nina bubble
+    html += "<div class='nina-bubble'><div class='nina-avatar'>🐱</div><div class='nina-text'><div class='nina-name'>Nina</div>"+t(NINA_MSGS[currentWeek][0],NINA_MSGS[currentWeek][1])+"</div></div>";
+    // Lesson body
+    html += "<div id='lesson-body-"+li+"'>";
+    html += renderLessonBody(currentWeek, li, qKeys[currentWeek]);
+    html += "</div>";
+    if (bon) {
+      html += "<div class='bonus-box visible'><div style='color:#FFD700;margin-bottom:6px'>🔓 BONUS "+t("DÉBLOQUÉ","DESBLOQUEADO")+" !</div><div style='font-size:.95rem;line-height:1.6;color:#FFF8F0'>"+getBonusText(currentWeek,li)+"</div></div>";
+    }
+    html += "<button class='btn-done"+(done?" checked":"")+"' onclick='markDone(\""+lid+"\")'>"+(done?"✅ "+t("Leçon faite !","¡Lección hecha!"):"✓ "+t("Marquer comme fait","Marcar como hecho"))+"</button>";
+    html += "</div>";
+  }
+  area.innerHTML = html;
+  area.querySelectorAll(".lesson-panel").forEach(function(p,i){ p.style.display=i===currentLesson?"block":"none"; });
+  // Init canvas if visible
+  if (currentLesson === 0 && (currentWeek === 0 || currentWeek === 1 || currentWeek === 2)) {
+    if (currentWeek === 0) LETTERS_CURRENT = LETTERS_1;
+    else if (currentWeek === 1) LETTERS_CURRENT = LETTERS_2;
+    else LETTERS_CURRENT = LETTERS_3;
+    initCanvas("");
+  }
+}
+
+function renderLessonBody(wk, ln, qKey) {
+  // Weeks 0,1,2 = letters
+  if (wk === 0 || wk === 1 || wk === 2) {
+    var letters = wk===0?LETTERS_1:wk===1?LETTERS_2:LETTERS_3;
+    LETTERS_CURRENT = letters;
+    if (ln === 0) {
+      return "<div class='section-title'>🔤 "+t("Les lettres","Las letras")+"</div><div id='letter-section'>"+renderLetterSection(letters,0)+"</div>";
+    } else if (ln === 1) {
+      var words = wk===0?WORDS_1:wk===1?WORDS_2:SYLLABLES;
+      var title = wk===2 ? t("Lire des syllabes","Leer sílabas") : t("Mots avec ces lettres","Palabras con estas letras");
+      return "<div class='section-title'>📝 "+title+"</div>"+(wk===2?renderSyllables():renderWordSection(words));
+    } else {
+      return "<div id='quiz-wrap'><button class='btn-primary' onclick='lastQuizKey=\""+qKey+"\";startQuiz("+wk+","+ln+",\""+qKey+"\")'>❓ "+t("Commencer le quiz (15 questions)","Empezar quiz (15 preguntas)")+"</button></div>";
+    }
+  }
+  // Weeks 3-7 vocab/dialogue/quiz
+  if (wk === 3) {
+    if (ln===0) return "<div class='section-title'>🏠 "+t("Les 15 mots de la maison","Las 15 palabras de la casa")+"</div>"+renderWordSection(WORDS_4);
+    if (ln===1) return renderDialogue4();
+    return "<div id='quiz-wrap'><button class='btn-primary' onclick='lastQuizKey=\"s4\";startQuiz(3,2,\"s4\")'>❓ "+t("Commencer le quiz (15Q)","Empezar quiz (15P)")+"</button></div>";
+  }
+  if (wk === 4) {
+    if (ln===0) return "<div class='section-title'>👨‍👩‍👧 "+t("Famille & émotions","Familia y emociones")+"</div>"+renderWordSection(WORDS_5);
+    if (ln===1) return renderDialogue5();
+    return "<div id='quiz-wrap'><button class='btn-primary' onclick='lastQuizKey=\"s5\";startQuiz(4,2,\"s5\")'>❓ "+t("Commencer le quiz (15Q)","Empezar quiz (15P)")+"</button></div>";
+  }
+  if (wk === 5) {
+    if (ln===0) return "<div class='section-title'>📖 "+t("Phrases simples","Frases simples")+"</div>"+renderPhrases(PHRASES_6);
+    if (ln===1) return "<div class='section-title'>📖 "+t("Mini-histoire : Nina à Palma","Mini-historia: Nina en Palma")+"</div>"+renderStory();
+    return "<div id='quiz-wrap'><button class='btn-primary' onclick='lastQuizKey=\"s6\";startQuiz(5,2,\"s6\")'>❓ "+t("Commencer le quiz (15Q)","Empezar quiz (15P)")+"</button></div>";
+  }
+  if (wk === 6) {
+    if (ln===0) return "<div class='section-title'>👤 "+t("Pronoms personnels","Pronombres personales")+"</div>"+renderPronouns();
+    if (ln===1) return "<div class='section-title'>✏️ "+t("Phrases avec je suis / tu es...","Frases con soy / eres...")+"</div>"+renderPhrases(SENTENCES_7);
+    return "<div id='quiz-wrap'><button class='btn-primary' onclick='lastQuizKey=\"s7\";startQuiz(6,2,\"s7\")'>❓ "+t("Commencer le quiz (15Q)","Empezar quiz (15P)")+"</button></div>";
+  }
+  if (wk === 7) {
+    if (ln===0) return "<div class='section-title'>⚡ "+t("50 flashcards — cliquer pour retourner","50 flashcards — clic para girar")+"</div>"+renderFlashcards();
+    if (ln===1) return "<div class='section-title'>📖 "+t("Histoire : Nina à Palma","Historia: Nina en Palma")+"</div>"+renderStory();
+    return "<div id='quiz-wrap'><button class='btn-primary' onclick='lastQuizKey=\"s8\";startQuiz(7,2,\"s8\")'>🏆 "+t("Grand Quiz Final (30Q)","Gran Quiz Final (30P)")+"</button></div>";
+  }
+  return "";
+}
+
+function renderDialogue4() {
+  var lines = [
+    {who:"nina",ar:"مِيَاو !",translit:"Miyaw !",fr:"Miaou !",es:"¡Miau!"},
+    {who:"nina",ar:"عَزِيز، أَينَ حَلِيبِي ؟",translit:"Aziz, ayna halibi ?",fr:"Aziz, où est mon lait ?",es:"¡Aziz, dónde está mi leche?"},
+    {who:"aziz",ar:"هُو فِي المَطبَخ يَا نِينَا !",translit:"houwa fi al-matbakh ya Nina !",fr:"Il est dans la cuisine Nina !",es:"¡Está en la cocina Nina!"},
+    {who:"nina",ar:"وَوِسَادَتِي ؟",translit:"wa wisadati ?",fr:"Et mon coussin ?",es:"¿Y mi cojín?"},
+    {who:"aziz",ar:"هِي عَلَى الكُرسِي !",translit:"hiya ala al-koursi !",fr:"Il est sur la chaise !",es:"¡Está en la silla!"},
+    {who:"nina",ar:"شُكرًا يَا عَزِيز !",translit:"choukran ya Aziz !",fr:"Merci Aziz !",es:"¡Gracias Aziz!"},
+    {who:"aziz",ar:"عَفوًا يَا نِينَا ! أَنتِ قِطَّتِي المُفَضَّلة !",translit:"afwan ya Nina ! anti qittati al-moufaddala !",fr:"De rien Nina ! Tu es ma chatte préférée !",es:"¡De nada Nina! ¡Eres mi gata favorita!"}
+  ];
+  return renderDialogueLines(lines);
+}
+
+function renderDialogue5() {
+  var lines = [
+    {who:"nina",ar:"مِيَاو ! عَزِيز، كَيفَ حَالُكَ ؟",translit:"Miyaw ! Aziz, kayfa haluka ?",fr:"Miaou ! Aziz, comment vas-tu ?",es:"¡Miau! Aziz, ¿cómo estás?"},
+    {who:"aziz",ar:"أَنَا سَعِيد وَ مُرتَاح !",translit:"ana saïd wa mourtah !",fr:"Je suis heureux et reposé !",es:"¡Estoy feliz y descansado!"},
+    {who:"nina",ar:"مَن هَؤُلَاء ؟",translit:"man haoula ?",fr:"Qui sont ces gens ?",es:"¿Quiénes son?"},
+    {who:"aziz",ar:"هَذَا أَبِي وَهَذِهِ أُمِّي",translit:"hatha abi wa hathihi ommi",fr:"C'est mon père et voici ma mère",es:"Este es mi padre y esta es mi madre"},
+    {who:"nina",ar:"وَمَن هَذَا ؟",translit:"wa man hatha ?",fr:"Et qui est-ce ?",es:"¿Y quién es este?"},
+    {who:"aziz",ar:"هَذَا جَدِّي ! هُو سَعِيد جِدًّا !",translit:"hatha djaddi ! houwa saïd djiddan !",fr:"C'est mon grand-père ! Il est très heureux !",es:"¡Es mi abuelo! ¡Está muy feliz!"},
+    {who:"nina",ar:"مِيَاو ! عَائِلَتُكَ جَمِيلة !",translit:"Miyaw ! aïlatouka djamila !",fr:"Miaou ! Ta famille est belle !",es:"¡Miau! ¡Tu familia es bonita!"}
+  ];
+  return renderDialogueLines(lines);
+}
+
+function renderDialogueLines(lines) {
+  _listenLines = lines.map(function(l){ return LANG==="fr"?l.fr:l.es; });
+  _lineTranslits = lines.map(function(l){ return l.translit; });
+  _lineArabics = lines.map(function(l){ return l.ar; });
+  var html = "<div style='background:rgba(0,0,0,.2);border:2px solid rgba(139,0,0,.3);border-radius:18px;padding:14px'>";
+  html += "<button class='btn-secondary' onclick='window.speechSynthesis&&window.speechSynthesis.cancel();listenAllLinesAr(0)' style='margin-bottom:14px;display:inline-flex;align-items:center;gap:6px'>🔊 "+t("ÉCOUTER EN ARABE","ESCUCHAR EN ÁRABE")+"</button>";
+  lines.forEach(function(l, i){
+    var tr = _listenLines[i];
+    var isNina = l.who==="nina";
+    html += "<div style='margin-bottom:12px;border-radius:12px;padding:10px 14px;border-left:4px solid "+(isNina?"#8B0000":"#00897B")+";background:rgba("+(isNina?"139,0,0":"0,137,123")+",.08)'>";
+    html += "<div style='font-size:.8rem;color:#FFD700;margin-bottom:4px'>"+(isNina?"🐱 Nina":"🧒 Aziz")+"</div>";
+    html += "<div style='font-family:Amiri,serif;font-size:1.8rem;direction:rtl;unicode-bidi:isolate;color:#FFD700;text-align:right;margin-bottom:4px'>"+l.ar+"</div>";
+    html += "<div style='font-size:.85rem;color:#00897B;font-style:italic;margin-bottom:2px'>"+l.translit+"</div>";
+    html += "<div style='display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px'>";
+    html += "<button onclick='speakAr(_lineArabics["+i+"],_lineTranslits["+i+"])' title='"+t("Écouter en arabe","Escuchar en árabe")+"' style='background:rgba(139,0,0,.2);border:1px solid rgba(139,0,0,.5);border-radius:8px;padding:3px 8px;font-size:.95rem;cursor:pointer;color:#FFD700;flex-shrink:0'>🔊</button>";
+    html += "<button onclick='speak(_listenLines["+i+"])' title='"+t("Écouter la traduction","Escuchar traducción")+"' style='background:rgba(0,137,123,.15);border:1px solid rgba(0,137,123,.4);border-radius:8px;padding:3px 8px;font-size:.8rem;cursor:pointer;color:#aaa;flex-shrink:0'>👁️ "+tr+"</button>";
+    html += "</div></div>";
+  });
+  html += "</div>";
+  return html;
+}
+
+// ── CERTIFICATE ───────────────────────────────────────────────────────────
+function showCertificate() {
+  var html="<div style='text-align:center'><div style='font-size:3rem'>🏆</div>";
+  html+="<div style='font-family:Amiri,serif;font-size:2.5rem;direction:rtl;color:#FFD700;margin:10px 0'>بَطَل العَرَبِيَّة</div>";
+  html+="<div class='cert-inner'>";
+  html+="<div style='color:#aaa;font-size:.9rem'>"+t("Ce certificat est décerné à","Este certificado se otorga a")+"</div>";
+  html+="<div style='font-size:2rem;color:#8B0000;margin:10px 0'>⭐ AZIZ ⭐</div>";
+  html+="<div style='font-family:Amiri,serif;font-size:1.6rem;direction:rtl;color:#FFD700'>بَطَل العَرَبِيَّة</div>";
+  html+="<div style='color:#FFF8F0;font-size:1rem;margin:6px 0'>DAK Summer à Palma — Été 2026</div>";
+  html+="<div style='color:#aaa;font-size:.85rem;margin-top:10px'>🐱 Nina : "+t("Miaou ! Je suis si fière de toi !","¡Miau! ¡Estoy tan orgullosa de ti!")+"</div>";
+  html+="</div>";
+  html+="<button class='btn-primary' style='margin-top:14px' onclick='closeModal(\"cert-modal\")'>"+t("Super !","¡Genial!")+"</button></div>";
+  document.getElementById("cert-inner").innerHTML = html;
+  document.getElementById("cert-modal").classList.add("active");
+  launchConfetti();
+}
+
+// ── NAV ───────────────────────────────────────────────────────────────────
+function renderWeekNav() {
+  var nav=document.getElementById("week-nav"); nav.innerHTML="";
+  for(var i=0;i<8;i++){
+    var done=getChecked("arabe-s"+(i+1)+"-l1")&&getChecked("arabe-s"+(i+1)+"-l2")&&getChecked("arabe-s"+(i+1)+"-l3");
+    var btn=document.createElement("button");
+    btn.className="week-btn"+(i===currentWeek?" active":"")+(done?" done":"");
+    btn.textContent=(done?"✅ ":"")+"S"+(i+1);
+    btn.onclick=(function(idx){return function(){currentWeek=idx;currentLesson=0;renderCurrentWeek();};})(i);
+    nav.appendChild(btn);
+  }
+}
+
+function switchLesson(l){ currentLesson=l; renderCurrentWeek(); }
+function markDone(id){ setChecked(id); showToast("⭐ "+t("Leçon terminée ! Bravo Aziz !","¡Lección terminada! ¡Bravo Aziz!")); renderCurrentWeek(); }
+function closeModal(id){ document.getElementById(id).classList.remove("active"); }
+
+function showToast(msg){
+  var el=document.createElement("div");
+  el.style.cssText="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#8B0000,#FFD700);color:#1a0a00;padding:12px 22px;border-radius:14px;font-family:'Fredoka One',cursive;font-size:1.1rem;z-index:9998;box-shadow:0 4px 20px rgba(0,0,0,.5);text-align:center;max-width:90vw;font-weight:bold";
+  el.textContent=msg; document.body.appendChild(el);
+  setTimeout(function(){el.remove();},3000);
+}
+
+function launchConfetti(){
+  var c=["#8B0000","#FFD700","#00897B","#FFF8F0","#C0392B","#F4A261"];
+  for(var i=0;i<80;i++){
+    (function(j){setTimeout(function(){
+      var el=document.createElement("div"); el.className="confetti-p";
+      el.style.cssText="left:"+(Math.random()*100)+"vw;top:-20px;background:"+c[j%c.length]+";width:"+(5+Math.random()*9)+"px;height:"+(5+Math.random()*9)+"px;border-radius:"+(Math.random()>.5?"50%":"2px")+";animation-duration:"+(2.5+Math.random()*2)+"s";
+      document.body.appendChild(el); setTimeout(function(){el.remove();},5000);
+    },j*35);})(i);
+  }
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────────
+document.getElementById("lang-btn").textContent=LANG==="fr"?"🇫🇷 FR":"🇪🇸 ES";
+renderCurrentWeek();
+</script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js");</script>
+</body>
+</html>
