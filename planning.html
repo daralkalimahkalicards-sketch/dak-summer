@@ -1,0 +1,686 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📅 Planning — DAK Summer à Palma</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0077B6">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Fredoka One','Nunito',sans-serif;background:linear-gradient(160deg,#0077B6 0%,#00B4D8 40%,#F4A261 100%);min-height:100vh;color:#fff;}
+#plan-header{background:linear-gradient(135deg,#023e8a,#0077B6,#00B4D8);padding:14px 16px;text-align:center;position:sticky;top:0;z-index:100;border-bottom:4px solid #000;box-shadow:0 6px 0 rgba(0,0,0,.4);}
+#plan-header h1{font-family:'Press Start 2P',cursive;font-size:clamp(.6rem,2.8vw,1rem);color:#FFD700;text-shadow:3px 3px 0 #000;margin-bottom:10px;}
+.header-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.back-btn{background:#FFD700;color:#000;border:3px solid #000;border-radius:8px;padding:8px 14px;font-family:'Fredoka One',sans-serif;font-size:1rem;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 #000;display:inline-block;}
+.lang-toggle{display:flex;gap:6px;}
+.lang-btn{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:8px;padding:7px 13px;font-family:'Fredoka One',sans-serif;font-size:.9rem;cursor:pointer;transition:all .2s;}
+.lang-btn.active{background:#FFD700;color:#000;border-color:#000;box-shadow:2px 2px 0 #000;}
+#streak-banner{background:linear-gradient(135deg,#FFD700,#FF8F00);border:4px solid #000;border-radius:14px;margin:12px;padding:12px 16px;text-align:center;box-shadow:0 5px 0 #7a4400;position:relative;overflow:hidden;}
+#streak-banner::before{content:'⭐';position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:2rem;}
+#streak-banner::after{content:'⭐';position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:2rem;}
+.streak-fire{font-size:1.8rem;animation:bob 1s ease-in-out infinite alternate;display:inline-block;}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 10px rgba(255,215,0,.4),0 4px 0 rgba(0,0,0,.3)}50%{box-shadow:0 0 24px rgba(255,215,0,.8),0 4px 0 rgba(0,0,0,.3)}}
+.streak-num{font-family:'Press Start 2P',cursive;font-size:clamp(.7rem,3vw,1rem);color:#1a1a2e;display:block;margin:4px 0;}
+.streak-sub{font-family:'Fredoka One',sans-serif;font-size:.95rem;color:#1a1a2e;}
+.badges-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+.badge-earned{background:#1a1a2e;color:#FFD700;border:2px solid #FFD700;border-radius:20px;padding:4px 12px;font-size:.85rem;}
+.day-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;scrollbar-width:none;}
+.day-tabs::-webkit-scrollbar{display:none;}
+.day-tab{flex:0 0 auto;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;padding:9px 14px;font-family:'Fredoka One',sans-serif;font-size:.95rem;cursor:pointer;transition:all .2s;box-shadow:0 3px 0 rgba(0,0,0,.25);text-align:center;min-width:76px;}
+.day-tab.active{background:#FFD700;border-color:#000;color:#000;box-shadow:0 4px 0 #7a4400;transform:translateY(-2px);}
+.tab-emoji{font-size:1.2rem;display:block;}
+.today-badge{display:inline-block;background:#FF8F00;color:#fff;border:2px solid #000;border-radius:6px;padding:1px 6px;font-size:.65rem;margin-left:4px;vertical-align:middle;}
+.day-section{display:none;padding:0 12px 16px;}
+.day-section.active{display:block;}
+.day-progress-wrap{background:rgba(0,0,0,.3);border:3px solid rgba(0,0,0,.4);border-radius:10px;padding:10px 14px;margin:10px 0;}
+.day-prog-label{font-family:'Fredoka One',sans-serif;font-size:1rem;color:#FFD700;margin-bottom:6px;}
+.day-bar{height:20px;background:rgba(0,0,0,.4);border:2px solid #000;border-radius:999px;overflow:hidden;}
+.day-bar-fill{height:100%;background:linear-gradient(90deg,#56C02B,#8BC34A);border-radius:999px;transition:width .4s;position:relative;}
+.day-bar-fill::after{content:'';position:absolute;top:3px;left:5px;right:5px;height:4px;background:rgba(255,255,255,.35);border-radius:999px;}
+.act-block{background:rgba(255,255,255,.13);border:3px solid rgba(255,255,255,.25);border-radius:14px;padding:11px 12px;margin:7px 0;display:flex;align-items:flex-start;gap:10px;transition:background .2s,border-color .2s;}
+.act-block.done{background:rgba(86,192,43,.22);border-color:#56C02B;}
+.act-left{flex:0 0 auto;text-align:center;min-width:52px;}
+.act-time{font-family:'Press Start 2P',cursive;font-size:.5rem;color:#FFD700;display:block;margin-bottom:3px;}
+.act-emoji{font-size:1.7rem;display:block;}
+.act-body{flex:1;min-width:0;}
+.act-title{font-family:'Fredoka One',sans-serif;font-size:1.05rem;color:#fff;margin-bottom:2px;}
+.act-desc{font-size:.85rem;color:rgba(255,255,255,.82);line-height:1.4;}
+.act-link{display:inline-block;margin-top:5px;background:#0077B6;color:#fff;border:2px solid #000;border-radius:7px;padding:4px 11px;font-family:'Fredoka One',sans-serif;font-size:.82rem;text-decoration:none;box-shadow:2px 2px 0 #000;}
+.act-right{flex:0 0 auto;display:flex;align-items:center;}
+.fait-btn{background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.45);color:#fff;border-radius:10px;width:50px;height:50px;font-size:1.5rem;cursor:pointer;transition:all .15s;box-shadow:0 3px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',sans-serif;}
+.fait-btn.checked{background:#56C02B;border-color:#2e7d32;box-shadow:0 3px 0 #1b5e20;color:#fff;}
+.fait-btn:active{transform:translateY(2px);box-shadow:none;}
+.act-block.fajr-block{background:linear-gradient(135deg,rgba(255,215,0,.18),rgba(255,143,0,.18));border:3px solid #FFD700;animation:glow 3s ease-in-out infinite;}
+.act-block.fajr-block .act-title{color:#FFD700;}
+.act-block.fajr-block .fait-btn{background:linear-gradient(135deg,#FFD700,#FF8F00);border-color:#000;color:#000;box-shadow:0 3px 0 #7a4400;}
+.act-block.fajr-block .fait-btn.checked{background:linear-gradient(135deg,#56C02B,#2e7d32);border-color:#000;color:#fff;box-shadow:0 3px 0 #1b5e20;}
+.act-block.prayer-block{background:rgba(26,26,46,.45);border-color:rgba(147,112,219,.55);}
+.act-block.prayer-block .act-title{color:#c9a9f0;}
+.act-block.plage-block{background:linear-gradient(135deg,rgba(0,119,182,.2),rgba(0,180,216,.18));border-color:#00B4D8;}
+.act-block.plage-block .act-title{color:#7ee8ff;}
+.act-block.aikido-block{background:linear-gradient(135deg,rgba(244,162,97,.2),rgba(255,143,0,.18));border-color:#FF8F00;}
+.act-block.aikido-block .act-title{color:#F4A261;}
+.perfect-toast{background:linear-gradient(135deg,#56C02B,#2e7d32);border:3px solid #FFD700;border-radius:12px;padding:12px 16px;text-align:center;margin:8px 0;font-family:'Fredoka One',sans-serif;font-size:1.05rem;color:#FFD700;display:none;box-shadow:0 4px 0 #1b5e20;animation:bob .8s ease-in-out infinite alternate;}
+#fajr-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:999;align-items:center;justify-content:center;}
+#fajr-modal.show{display:flex;}
+.modal-card{background:linear-gradient(135deg,#1a1a2e,#16213e);border:4px solid #FFD700;border-radius:20px;padding:26px 22px;text-align:center;max-width:340px;width:90%;box-shadow:0 0 30px rgba(255,215,0,.5);animation:slideUp .4s ease;}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-char{font-size:3.5rem;animation:bob 1s infinite alternate;display:block;margin-bottom:8px;}
+.modal-msg{font-family:'Fredoka One',sans-serif;font-size:1.2rem;color:#FFD700;line-height:1.4;margin:8px 0;}
+.modal-streak{font-family:'Press Start 2P',cursive;font-size:.75rem;color:#fff;margin:8px 0;}
+.modal-badge{background:#FFD700;color:#1a1a2e;border-radius:10px;padding:8px 14px;font-family:'Fredoka One',sans-serif;font-size:1rem;margin:8px 0;display:none;}
+.modal-close{background:#FFD700;border:3px solid #000;border-radius:10px;padding:11px 22px;font-family:'Fredoka One',sans-serif;font-size:1.05rem;cursor:pointer;margin-top:12px;box-shadow:0 4px 0 #7a4400;}
+.modal-close:active{transform:translateY(2px);box-shadow:none;}
+</style>
+</head>
+<body>
+
+<header id="plan-header">
+  <h1>📅 PLANNING ÉTÉ — AZIZ 🌞</h1>
+  <div class="header-row">
+    <a class="back-btn" href="index.html">🏠 <span id="lbl-home">Accueil</span></a>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="fr">🇫🇷 Français</button>
+      <button class="lang-btn" data-lang="es">🇪🇸 Español</button>
+    </div>
+  </div>
+</header>
+
+<div id="streak-banner">
+  <span class="streak-fire">🔥</span>
+  <span class="streak-num" id="streak-num">0 JOUR</span>
+  <span class="streak-sub" id="streak-sub">Commence ta série Fajr aujourd'hui !</span>
+  <div class="badges-row" id="badges-row"></div>
+</div>
+
+<div class="day-tabs" id="day-tabs"></div>
+<div id="toast-container"></div>
+<main id="days-container"></main>
+
+<div id="fajr-modal">
+  <div class="modal-card">
+    <span class="modal-char" id="modal-char">🍥</span>
+    <div class="modal-msg" id="modal-msg"></div>
+    <div class="modal-streak" id="modal-streak"></div>
+    <div class="modal-badge" id="modal-badge"></div>
+    <button class="modal-close" id="modal-close-btn" onclick="closeFajrModal()">ALLAHU AKBAR ! 🌅</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const LANG={
+  fr:{home:'Accueil',today:"AUJOURD'HUI",progress:'activités faites',open:'Ouvrir la leçon',
+    streak0:"Commence ta série Fajr aujourd'hui !",streakN:'🔥 {n} jours de suite !',
+    b7:'🌅 Ninja du Fajr',b30:'⭐ Champion du Fajr',
+    fajr_msg:"Le vrai ninja commence sa journée avec Allah ! Allahu Akbar Aziz !",
+    fajr_d7:"🌅 BADGE NINJA DU FAJR débloqué ! MashAllah Aziz !",
+    fajr_d30:"⭐ BADGE CHAMPION DU FAJR ! Tu es une légende !",
+    perfect:"🌟 Journée parfaite ! MashAllah Aziz ! Les 5 prières complètes !",
+    modal_close:"ALLAHU AKBAR ! 🌅",jour:['JOUR','JOURS']},
+  es:{home:'Inicio',today:'HOY',progress:'actividades hechas',open:'Abrir lección',
+    streak0:"¡Empieza tu racha de Fajr hoy!",streakN:'🔥 ¡{n} días seguidos!',
+    b7:'🌅 Ninja del Fajr',b30:'⭐ Campeón del Fajr',
+    fajr_msg:"¡El verdadero ninja empieza el día con Allah! ¡Allahu Akbar Aziz!",
+    fajr_d7:"🌅 ¡BADGE NINJA DEL FAJR desbloqueado! ¡MashAllah!",
+    fajr_d30:"⭐ ¡BADGE CAMPEÓN DEL FAJR! ¡Eres una leyenda!",
+    perfect:"🌟 ¡Día perfecto! ¡MashAllah Aziz! ¡Las 5 oraciones completas!",
+    modal_close:"¡ALLAHU AKBAR! 🌅",jour:['DÍA','DÍAS']}
+};
+
+const DAYS=[
+{key:'lun',em:'🕹️',fr:'LUNDI',es:'LUNES',acts:[
+  {id:'plan-lun-fajr',t:'07h00',e:'🕌',fajr:1,prayer:1,pk:'fajr',
+   fr:{ti:'Fajr ★ STREAK',de:"Woudhou + 2 rak'a sunna + 2 rak'a fard. La journée du ninja commence avec Allah !"},
+   es:{ti:'Fajr ★ RACHA',de:"Wudhu + 2 rak'a. ¡El día del ninja empieza con Allah!"}},
+  {id:'plan-lun-coran',t:'07h15',e:'📖',
+   fr:{ti:'Coran du matin',de:"Révision de la sourate + 2 nouveaux versets, répétition ×3."},
+   es:{ti:'Corán de la mañana',de:"Repaso + 2 nuevos versículos, repetición ×3."}},
+  {id:'plan-lun-dej1',t:'07h30',e:'🥐',
+   fr:{ti:'Petit déjeuner en anglais !',de:"Good morning! I want milk! The bread is hot! Tout en anglais !"},
+   es:{ti:'¡Desayuno en inglés!',de:"Good morning! I want milk! The bread is hot! ¡Todo en inglés!"}},
+  {id:'plan-lun-anglais',t:'08h00',e:'🕷️',lk:'anglais.html',
+   fr:{ti:'Leçon Anglais — Spiderman',de:"Peter Parker doit apprendre 10 mots secrets. Mission ninja ! (25 min)"},
+   es:{ti:'Lección Inglés — Spiderman',de:"¡Peter Parker necesita 10 palabras secretas! (25 min)"}},
+  {id:'plan-lun-plage',t:'08h30',e:'🏖️',plage:1,
+   fr:{ti:'Plage / Piscine matinale',de:"Profite avant la chaleur de Palma ! Meilleur moment de la journée. (90 min)"},
+   es:{ti:'Playa / Piscina matinal',de:"¡Aprovecha antes del calor de Palma! (90 min)"}},
+  {id:'plan-lun-snack',t:'10h00',e:'🍊',
+   fr:{ti:'Snack + Rentrée à la maison',de:"Le cerveau ninja recharge ! Rentre au frais."},
+   es:{ti:'Snack + Vuelta a casa',de:"¡El cerebro ninja recarga!"}},
+  {id:'plan-lun-maths',t:'10h15',e:'🧱',lk:'maths.html',
+   fr:{ti:'Leçon Maths — Steve construit',de:"Steve calcule ses blocs ! Tables, divisions, niveau marocain. (25 min)"},
+   es:{ti:'Lección Mates — Steve construye',de:"¡Steve calcula bloques! Tablas, divisiones, nivel marroquí. (25 min)"}},
+  {id:'plan-lun-brain',t:'10h45',e:'🏃',
+   fr:{ti:'Brain Break !',de:"10 sauts + Naruto run (bras en arrière) 30 secondes. Go ninja !"},
+   es:{ti:'¡Brain Break!',de:"10 saltos + Naruto run (brazos atrás) 30 segundos. ¡Go ninja!"}},
+  {id:'plan-lun-robot',t:'11h00',e:'🤖',lk:'robotique.html',
+   fr:{ti:'Leçon Robotique — Agent Steve',de:"L'Agent Minecraft fait exactement tes ordres ! (30 min)"},
+   es:{ti:'Lección Robótica — Agente Steve',de:"¡El Agente Minecraft hace lo que le dices! (30 min)"}},
+  {id:'plan-lun-jeu1',t:'11h30',e:'🎮',
+   fr:{ti:'Jeu libre — Lego / Minecraft intérieur',de:"Minecraft, Lego Ninjago, construction... Il choisit ! (90 min)"},
+   es:{ti:'Juego libre — Lego / Minecraft',de:"¡Minecraft, Lego Ninjago, construcción — él elige! (90 min)"}},
+  {id:'plan-lun-dhuhr',t:'13h47',e:'🕌',prayer:1,pk:'dhuhr',
+   fr:{ti:'Dhuhr صلاة الظهر',de:"Woudhou. 4 rak'a. Pause totale — Allah avant tout."},
+   es:{ti:'Dhuhr صلاة الظهر',de:"Wudhu. 4 rak'a. Pausa total — Allah primero."}},
+  {id:'plan-lun-dej2',t:'14h00',e:'🍽️',
+   fr:{ti:'Déjeuner en famille',de:"Repas. Repos. Activités intérieures — trop chaud dehors !"},
+   es:{ti:'Almuerzo en familia',de:"Comida. Descanso. ¡Demasiado calor fuera!"}},
+  {id:'plan-lun-arabe',t:'15h00',e:'🌙',lk:'arabe.html',
+   fr:{ti:'Leçon Arabe — Naruto & les Jutsu',de:"Les Jutsu les plus puissants sont écrits en arabe ! (25 min)"},
+   es:{ti:'Lección Árabe — Naruto y los Jutsu',de:"¡Los Jutsu más poderosos están en árabe! (25 min)"}},
+  {id:'plan-lun-catalan',t:'15h30',e:'🌊',lk:'catalan.html',
+   fr:{ti:'Leçon Catalan — La Ciutat de Lego',de:"Construis une ville Lego et nomme-la en catalan ! (20 min)"},
+   es:{ti:'Lección Catalán — La Ciutat de Lego',de:"¡Construye una ciudad Lego en catalán! (20 min)"}},
+  {id:'plan-lun-dessin',t:'16h00',e:'🎨',lk:'dessin.html',
+   fr:{ti:'Leçon Dessin — Mon Héros !',de:"Crée TON personnage de film aujourd'hui ! (30 min)"},
+   es:{ti:'Lección Dibujo — ¡Mi Héroe!',de:"¡Crea TU personaje de película hoy! (30 min)"}},
+  {id:'plan-lun-repos',t:'16h35',e:'😴',
+   fr:{ti:'Repos / Jeu calme intérieur',de:"Économise ton énergie pour l'Aïkido ! Sieste, Lego..."},
+   es:{ti:'Descanso / Juego tranquilo',de:"¡Ahorra energía para el Aikido! Siesta, Lego..."}},
+  {id:'plan-lun-asr',t:'17h37',e:'🕌',prayer:1,pk:'asr',
+   fr:{ti:'Asr صلاة العصر',de:"Woudhou. 4 rak'a. On s'arrête où qu'on soit."},
+   es:{ti:'Asr صلاة العصر',de:"Wudhu. 4 rak'a. Paramos donde sea."}},
+  {id:'plan-lun-jeu2',t:'18h00',e:'🎮',
+   fr:{ti:'Jeu libre',de:"Dernier moment avant l'Aïkido !"},
+   es:{ti:'Juego libre',de:"¡Último momento antes del Aikido!"}},
+  {id:'plan-lun-aikido1',t:'19h15',e:'🥋',aikido:1,
+   fr:{ti:'AÏKIDO — Départ !',de:"Le dojo appelle ! Équipement prêt ? En avant Aziz ! 🥋"},
+   es:{ti:'¡AIKIDO — Salida!',de:"¡El dojo llama! ¿Equipo listo? ¡Vamos Aziz! 🥋"}},
+  {id:'plan-lun-aikido2',t:'20h30',e:'🥋',aikido:1,
+   fr:{ti:'Retour Aïkido — Super ninja !',de:"Bravo ! Tu as entraîné ton corps et ton esprit !"},
+   es:{ti:'Vuelta del Aikido — ¡Super ninja!',de:"¡Bravo! Has entrenado cuerpo y mente."}},
+  {id:'plan-lun-maghrib',t:'20h40',e:'🕌',prayer:1,pk:'maghrib',
+   fr:{ti:'Maghrib + Coran du soir',de:"3 rak'a. Le soleil se couche sur Palma. Récite ta sourate."},
+   es:{ti:'Maghrib + Corán de noche',de:"3 rak'a. El sol se pone sobre Palma."}},
+  {id:'plan-lun-icha',t:'21h10',e:'🕌',prayer:1,pk:'icha',
+   fr:{ti:'Icha صلاة العشاء',de:"4 rak'a. Doua en famille."},
+   es:{ti:'Icha صلاة العشاء',de:"4 rak'a. Dua en familia."}},
+  {id:'plan-lun-dodo',t:'21h30',e:'🌙',
+   fr:{ti:'Dodo — Sunnah du coucher',de:"Ayat Al-Kursi + Al-Ikhlas ×3 + Al-Falaq + An-Nas. Bonne nuit !"},
+   es:{ti:'Dormir — Sunnah',de:"Ayat Al-Kursi + Al-Ikhlas ×3 + Al-Falaq + An-Nas. ¡Buenas noches!"}},
+]},
+{key:'mar',em:'🎨',fr:'MARDI',es:'MARTES',acts:[
+  {id:'plan-mar-fajr',t:'07h00',e:'🕌',fajr:1,prayer:1,pk:'fajr',
+   fr:{ti:'Fajr ★ STREAK',de:"Woudhou + prière. La journée du ninja commence avec Allah !"},
+   es:{ti:'Fajr ★ RACHA',de:"Wudhu + oración. ¡El día del ninja empieza con Allah!"}},
+  {id:'plan-mar-coran',t:'07h15',e:'📖',
+   fr:{ti:'Coran du matin',de:"Révision + nouveaux versets. Répète 3 fois à voix haute."},
+   es:{ti:'Corán de la mañana',de:"Repaso + nuevos versículos. Repite 3 veces en voz alta."}},
+  {id:'plan-mar-dej',t:'07h30',e:'🥣',
+   fr:{ti:'Petit déjeuner en catalan !',de:"Bon dia! Vull llet. El pa és bo! Tout en catalan !"},
+   es:{ti:'¡Desayuno en catalán!',de:"Bon dia! Vull llet. El pa és bo! ¡Todo en catalán!"}},
+  {id:'plan-mar-plage',t:'08h00',e:'🏖️',plage:1,
+   fr:{ti:'Plage / Piscine matinale',de:"Profite avant la chaleur ! (90 min)"},
+   es:{ti:'Playa / Piscina matinal',de:"¡Aprovecha antes del calor! (90 min)"}},
+  {id:'plan-mar-arabe',t:'10h00',e:'🌙',lk:'arabe.html',
+   fr:{ti:'Leçon Arabe',de:"Naruto et les lettres-jutsu ! (30 min)"},
+   es:{ti:'Lección Árabe',de:"¡Naruto y las letras-jutsu! (30 min)"}},
+  {id:'plan-mar-snack',t:'10h35',e:'🍊',
+   fr:{ti:'Pause snack',de:"Eau + fruits. Le ninja reste hydraté !"},
+   es:{ti:'Pausa snack',de:"Agua + fruta. ¡El ninja se hidrata!"}},
+  {id:'plan-mar-catalan',t:'10h50',e:'🌊',lk:'catalan.html',
+   fr:{ti:'Leçon Catalan',de:"Mestre Constructor de Lego ! (20 min)"},
+   es:{ti:'Lección Catalán',de:"¡Mestre Constructor de Lego! (20 min)"}},
+  {id:'plan-mar-dessin',t:'11h15',e:'🎨',lk:'dessin.html',
+   fr:{ti:'Leçon Dessin',de:"Flipbook — ton film avance page par page ! (35 min)"},
+   es:{ti:'Lección Dibujo',de:"¡Flipbook — tu película avanza! (35 min)"}},
+  {id:'plan-mar-jeu',t:'12h00',e:'🎮',
+   fr:{ti:'Jeu libre',de:"Minecraft, Lego, construction intérieur..."},
+   es:{ti:'Juego libre',de:"Minecraft, Lego, construcción interior..."}},
+  {id:'plan-mar-dhuhr',t:'13h47',e:'🕌',prayer:1,pk:'dhuhr',
+   fr:{ti:'Dhuhr',de:"4 rak'a."},
+   es:{ti:'Dhuhr',de:"4 rak'a."}},
+  {id:'plan-mar-dej2',t:'14h00',e:'🍽️',
+   fr:{ti:'Déjeuner',de:"Repas + repos. Chaleur maximale — on reste dedans."},
+   es:{ti:'Almuerzo',de:"Comida + descanso. Calor máximo — dentro."}},
+  {id:'plan-mar-maths',t:'15h00',e:'🔢',lk:'maths.html',
+   fr:{ti:'Leçon Maths',de:"Tables de multiplication et défis ! (25 min)"},
+   es:{ti:'Lección Mates',de:"¡Tablas de multiplicar y retos! (25 min)"}},
+  {id:'plan-mar-anglais',t:'15h30',e:'🕷️',lk:'anglais.html',
+   fr:{ti:'Leçon Anglais',de:"Mission Spiderman ! (20 min)"},
+   es:{ti:'Lección Inglés',de:"¡Misión Spiderman! (20 min)"}},
+  {id:'plan-mar-repos',t:'16h00',e:'😴',
+   fr:{ti:'Repos / Jeu calme',de:"Heure la plus chaude — activités intérieures uniquement."},
+   es:{ti:'Descanso',de:"La hora más calurosa — solo interior."}},
+  {id:'plan-mar-asr',t:'17h37',e:'🕌',prayer:1,pk:'asr',
+   fr:{ti:'Asr',de:"4 rak'a."},
+   es:{ti:'Asr',de:"4 rak'a."}},
+  {id:'plan-mar-jeu2',t:'18h00',e:'🎮',
+   fr:{ti:'Jeu libre soirée',de:"Sortie possible si moins chaud. Balade, parc, amis..."},
+   es:{ti:'Juego libre tarde',de:"Salida posible si menos calor. Paseo, parque, amigos..."}},
+  {id:'plan-mar-maghrib',t:'20h40',e:'🕌',prayer:1,pk:'maghrib',
+   fr:{ti:'Maghrib + Coran du soir',de:"3 rak'a."},
+   es:{ti:'Maghrib + Corán',de:"3 rak'a."}},
+  {id:'plan-mar-icha',t:'21h10',e:'🕌',prayer:1,pk:'icha',
+   fr:{ti:'Icha',de:"4 rak'a."},
+   es:{ti:'Icha',de:"4 rak'a."}},
+  {id:'plan-mar-dodo',t:'21h30',e:'🌙',
+   fr:{ti:'Dodo',de:"Ayat Al-Kursi. Bonne nuit !"},
+   es:{ti:'Dormir',de:"Ayat Al-Kursi. ¡Buenas noches!"}},
+]},
+{key:'mer',em:'🤖',fr:'MERCREDI',es:'MIÉRCOLES',acts:[
+  {id:'plan-mer-fajr',t:'07h00',e:'🕌',fajr:1,prayer:1,pk:'fajr',
+   fr:{ti:'Fajr ★ STREAK',de:"Woudhou + prière. Test mémorisation Coran après !"},
+   es:{ti:'Fajr ★ RACHA',de:"Wudhu + oración. ¡Test memorización Corán después!"}},
+  {id:'plan-mer-coran',t:'07h15',e:'📖',
+   fr:{ti:'Coran — test mémorisation',de:"Récite la sourate sans regarder ! Combien de versets tu connais ?"},
+   es:{ti:'Corán — test memorización',de:"¡Recita la sura sin mirar! ¿Cuántos versículos sabes?"}},
+  {id:'plan-mer-dej',t:'07h30',e:'🥐',
+   fr:{ti:'Petit déjeuner en anglais',de:"I'm hungry! I want toast please! Good morning!"},
+   es:{ti:'Desayuno en inglés',de:"I'm hungry! I want toast please! Good morning!"}},
+  {id:'plan-mer-plage',t:'08h00',e:'🏖️',plage:1,
+   fr:{ti:'Plage / Piscine matinale',de:"VITE avant la chaleur ! Palma brûle après 10h. (90 min)"},
+   es:{ti:'Playa / Piscina matinal',de:"¡RÁPIDO antes del calor! Palma quema después de las 10h. (90 min)"}},
+  {id:'plan-mer-anglais',t:'10h00',e:'🕷️',lk:'anglais.html',
+   fr:{ti:'Leçon Anglais',de:"Mission Spiderman continue ! (25 min)"},
+   es:{ti:'Lección Inglés',de:"¡La misión Spiderman continúa! (25 min)"}},
+  {id:'plan-mer-pause',t:'10h30',e:'🍊',
+   fr:{ti:'Pause snack',de:"Hydratation ninja indispensable !"},
+   es:{ti:'Pausa snack',de:"¡Hidratación ninja indispensable!"}},
+  {id:'plan-mer-maths',t:'10h45',e:'🔢',lk:'maths.html',
+   fr:{ti:'Leçon Maths',de:"Niveau marocain — Steve calcule ses blocs ! (25 min)"},
+   es:{ti:'Lección Mates',de:"¡Nivel marroquí — Steve calcula bloques! (25 min)"}},
+  {id:'plan-mer-robot',t:'11h15',e:'🤖',lk:'robotique.html',
+   fr:{ti:'Leçon Robotique',de:"Défi Scratch — crée ton projet ! (35 min)"},
+   es:{ti:'Lección Robótica',de:"¡Reto Scratch — crea tu proyecto! (35 min)"}},
+  {id:'plan-mer-jeu',t:'12h00',e:'🎮',
+   fr:{ti:'Jeu libre',de:"Lego, Minecraft, dessin intérieur..."},
+   es:{ti:'Juego libre',de:"Lego, Minecraft, dibujo interior..."}},
+  {id:'plan-mer-dhuhr',t:'13h47',e:'🕌',prayer:1,pk:'dhuhr',
+   fr:{ti:'Dhuhr',de:"4 rak'a."},
+   es:{ti:'Dhuhr',de:"4 rak'a."}},
+  {id:'plan-mer-dej2',t:'14h00',e:'🍽️',
+   fr:{ti:'Déjeuner',de:"Repas + repos. Chaleur de Palma — on reste dedans."},
+   es:{ti:'Almuerzo',de:"Comida. Calor de Palma — dentro."}},
+  {id:'plan-mer-arabe',t:'15h00',e:'🌙',lk:'arabe.html',
+   fr:{ti:'Leçon Arabe',de:"Naruto et ses Jutsu en arabe ! (25 min)"},
+   es:{ti:'Lección Árabe',de:"¡Naruto y sus Jutsu en árabe! (25 min)"}},
+  {id:'plan-mer-dessin',t:'15h30',e:'🎨',lk:'dessin.html',
+   fr:{ti:'Leçon Dessin',de:"Page flipbook — ton film avance ! (30 min)"},
+   es:{ti:'Lección Dibujo',de:"¡Página flipbook — tu película avanza! (30 min)"}},
+  {id:'plan-mer-repos',t:'16h00',e:'😴',
+   fr:{ti:'Repos',de:"Économise ton énergie pour l'Aïkido ce soir !"},
+   es:{ti:'Descanso',de:"¡Ahorra energía para el Aikido esta noche!"}},
+  {id:'plan-mer-asr',t:'17h37',e:'🕌',prayer:1,pk:'asr',
+   fr:{ti:'Asr',de:"4 rak'a."},
+   es:{ti:'Asr',de:"4 rak'a."}},
+  {id:'plan-mer-jeu2',t:'18h00',e:'🎮',
+   fr:{ti:'Jeu libre',de:"Dernière récré avant le dojo !"},
+   es:{ti:'Juego libre',de:"¡Último recreo antes del dojo!"}},
+  {id:'plan-mer-aikido1',t:'19h15',e:'🥋',aikido:1,
+   fr:{ti:'AÏKIDO — Départ !',de:"Le dojo appelle ! En avant Aziz ! 🥋"},
+   es:{ti:'¡AIKIDO — Salida!',de:"¡El dojo llama! ¡Adelante Aziz! 🥋"}},
+  {id:'plan-mer-aikido2',t:'20h30',e:'🥋',aikido:1,
+   fr:{ti:'Retour Aïkido',de:"Super entraînement ! Tu grandis chaque fois."},
+   es:{ti:'Vuelta del Aikido',de:"¡Super entrenamiento! Creces cada vez."}},
+  {id:'plan-mer-maghrib',t:'20h40',e:'🕌',prayer:1,pk:'maghrib',
+   fr:{ti:'Maghrib + Coran du soir',de:"3 rak'a. Récite ta sourate préférée."},
+   es:{ti:'Maghrib + Corán',de:"3 rak'a."}},
+  {id:'plan-mer-icha',t:'21h10',e:'🕌',prayer:1,pk:'icha',
+   fr:{ti:'Icha',de:"4 rak'a. Doua en famille."},
+   es:{ti:'Icha',de:"4 rak'a."}},
+  {id:'plan-mer-dodo',t:'21h30',e:'🌙',
+   fr:{ti:'Dodo',de:"Ayat Al-Kursi. Bonne nuit ninja !"},
+   es:{ti:'Dormir',de:"Ayat Al-Kursi. ¡Buenas noches ninja!"}},
+]},
+{key:'jeu',em:'🧩',fr:'JEUDI',es:'JUEVES',acts:[
+  {id:'plan-jeu-fajr',t:'07h00',e:'🕌',fajr:1,prayer:1,pk:'fajr',
+   fr:{ti:'Fajr ★ STREAK',de:"Woudhou + prière. Le ninja de Allah se lève tôt !"},
+   es:{ti:'Fajr ★ RACHA',de:"Wudhu + oración. ¡El ninja de Allah madruga!"}},
+  {id:'plan-jeu-coran',t:'07h15',e:'📖',
+   fr:{ti:'Coran du matin',de:"Nouveau verset + révision. Répète 3 fois."},
+   es:{ti:'Corán de la mañana',de:"Nuevo versículo + repaso. Repite 3 veces."}},
+  {id:'plan-jeu-dej',t:'07h30',e:'🥣',
+   fr:{ti:'Petit déjeuner',de:"Mange bien pour la matinée plage !"},
+   es:{ti:'Desayuno',de:"¡Come bien para la mañana de playa!"}},
+  {id:'plan-jeu-plage',t:'08h00',e:'🏖️',plage:1,
+   fr:{ti:'Plage / Piscine matinale',de:"Nage, joue, profite ! Rentre avant 10h. (90 min)"},
+   es:{ti:'Playa / Piscina matinal',de:"¡Nada, juega, disfruta! (90 min)"}},
+  {id:'plan-jeu-maths',t:'10h00',e:'🔢',lk:'maths.html',
+   fr:{ti:'Leçon Maths',de:"Division et géométrie niveau marocain ! (25 min)"},
+   es:{ti:'Lección Mates',de:"¡División y geometría nivel marroquí! (25 min)"}},
+  {id:'plan-jeu-pause',t:'10h30',e:'🍊',
+   fr:{ti:'Pause snack',de:"Eau froide. Le ninja recharge."},
+   es:{ti:'Pausa snack',de:"Agua fría. El ninja recarga."}},
+  {id:'plan-jeu-catalan',t:'10h45',e:'🌊',lk:'catalan.html',
+   fr:{ti:'Leçon Catalan',de:"Ninjago parle catalan ce matin ! (20 min)"},
+   es:{ti:'Lección Catalán',de:"¡Ninjago habla catalán esta mañana! (20 min)"}},
+  {id:'plan-jeu-arabe',t:'11h10',e:'🌙',lk:'arabe.html',
+   fr:{ti:'Leçon Arabe',de:"Jutsu en arabe — lettre par lettre ! (25 min)"},
+   es:{ti:'Lección Árabe',de:"¡Jutsu en árabe — letra a letra! (25 min)"}},
+  {id:'plan-jeu-dessin',t:'11h40',e:'🎨',lk:'dessin.html',
+   fr:{ti:'Leçon Dessin',de:"Page flipbook ! Ton film grandit. (30 min)"},
+   es:{ti:'Lección Dibujo',de:"¡Página flipbook! Tu película crece. (30 min)"}},
+  {id:'plan-jeu-jeu',t:'12h15',e:'🎮',
+   fr:{ti:'Jeu libre',de:"Minecraft, construction, imagination !"},
+   es:{ti:'Juego libre',de:"¡Minecraft, construcción, imaginación!"}},
+  {id:'plan-jeu-dhuhr',t:'13h47',e:'🕌',prayer:1,pk:'dhuhr',
+   fr:{ti:'Dhuhr',de:"4 rak'a."},
+   es:{ti:'Dhuhr',de:"4 rak'a."}},
+  {id:'plan-jeu-dej2',t:'14h00',e:'🍽️',
+   fr:{ti:'Déjeuner',de:"Repas + repos. Chaleur de Palma — intérieur !"},
+   es:{ti:'Almuerzo',de:"Comida + descanso. ¡Calor — interior!"}},
+  {id:'plan-jeu-robot',t:'15h00',e:'🤖',lk:'robotique.html',
+   fr:{ti:'Leçon Robotique',de:"Défi code.org ! L'agent Steve t'attend. (30 min)"},
+   es:{ti:'Lección Robótica',de:"¡Reto code.org! El agente Steve te espera. (30 min)"}},
+  {id:'plan-jeu-anglais',t:'15h35',e:'🕷️',lk:'anglais.html',
+   fr:{ti:'Leçon Anglais',de:"Quiz Spiderman ! (20 min)"},
+   es:{ti:'Lección Inglés',de:"¡Quiz Spiderman! (20 min)"}},
+  {id:'plan-jeu-repos',t:'16h00',e:'😴',
+   fr:{ti:'Repos / Jeu calme',de:"Trop chaud dehors. Jeu tranquille, sieste..."},
+   es:{ti:'Descanso',de:"Demasiado calor fuera. Juego tranquilo, siesta..."}},
+  {id:'plan-jeu-asr',t:'17h37',e:'🕌',prayer:1,pk:'asr',
+   fr:{ti:'Asr',de:"4 rak'a."},
+   es:{ti:'Asr',de:"4 rak'a."}},
+  {id:'plan-jeu-jeu2',t:'18h00',e:'🎮',
+   fr:{ti:'Jeu libre soirée',de:"Sortie famille, parc, balade à Palma..."},
+   es:{ti:'Juego libre tarde',de:"Salida familia, parque, paseo por Palma..."}},
+  {id:'plan-jeu-maghrib',t:'20h40',e:'🕌',prayer:1,pk:'maghrib',
+   fr:{ti:'Maghrib + Coran du soir',de:"3 rak'a."},
+   es:{ti:'Maghrib + Corán',de:"3 rak'a."}},
+  {id:'plan-jeu-icha',t:'21h10',e:'🕌',prayer:1,pk:'icha',
+   fr:{ti:'Icha',de:"4 rak'a."},
+   es:{ti:'Icha',de:"4 rak'a."}},
+  {id:'plan-jeu-dodo',t:'21h30',e:'🌙',
+   fr:{ti:'Dodo',de:"Ayat Al-Kursi. Bonne nuit !"},
+   es:{ti:'Dormir',de:"Ayat Al-Kursi. ¡Buenas noches!"}},
+]},
+{key:'ven',em:'✨',fr:'VENDREDI',es:'VIERNES',acts:[
+  {id:'plan-ven-fajr',t:'07h00',e:'🕌',fajr:1,prayer:1,pk:'fajr',
+   fr:{ti:'Fajr ★ STREAK — Vendredi béni !',de:"Le meilleur Fajr de la semaine ! Le vendredi est le jour des rois."},
+   es:{ti:'Fajr ★ RACHA — ¡Viernes bendito!',de:"¡El mejor Fajr de la semana! El viernes es el día de los reyes."}},
+  {id:'plan-ven-coran',t:'07h15',e:'📖',
+   fr:{ti:'Coran — Al-Kahf 10 premiers versets',de:"Le Prophète ﷺ récitait Al-Kahf le vendredi. Tu suis sa sunnah ! (30 min)"},
+   es:{ti:'Corán — Al-Kahf 10 primeros versículos',de:"¡El Profeta ﷺ recitaba Al-Kahf el viernes! Sigues su sunnah. (30 min)"}},
+  {id:'plan-ven-dej',t:'07h30',e:'🥞',
+   fr:{ti:'Petit déjeuner spécial vendredi !',de:"Pancakes, crêpes, msemen... C'est vendredi, on fête !"},
+   es:{ti:'¡Desayuno especial viernes!',de:"Tortitas, crepes, msemen... ¡Es viernes, celebramos!"}},
+  {id:'plan-ven-plage',t:'08h00',e:'🏖️',plage:1,
+   fr:{ti:'Plage matinale en famille',de:"Vendredi = plage en famille ! Jouez ensemble. (90 min)"},
+   es:{ti:'Playa matinal en familia',de:"¡Viernes = playa en familia! Jugad juntos. (90 min)"}},
+  {id:'plan-ven-rev-ang',t:'10h00',e:'🔄',
+   fr:{ti:'Révision Anglais — Quiz flash',de:"Revois les mots de la semaine ! (20 min)"},
+   es:{ti:'Revisión Inglés — Quiz flash',de:"¡Repasa las palabras de la semana! (20 min)"}},
+  {id:'plan-ven-rev-mat',t:'10h25',e:'🔄',
+   fr:{ti:'Révision Maths — Flash mental',de:"Tables de × en 60 secondes ! Chrono ! (20 min)"},
+   es:{ti:'Revisión Mates — Flash mental',de:"¡Tablas de × en 60 segundos! ¡Crono! (20 min)"}},
+  {id:'plan-ven-defi',t:'10h50',e:'🏆',
+   fr:{ti:'Défi de la semaine — Lego / Scratch',de:"Crée quelque chose d'incroyable ! 40 min de liberté créative."},
+   es:{ti:'Reto de la semana — Lego / Scratch',de:"¡Crea algo increíble! 40 min de libertad creativa."}},
+  {id:'plan-ven-jeu',t:'12h00',e:'🎮',
+   fr:{ti:'Jeu libre',de:"Minecraft, Lego, détente..."},
+   es:{ti:'Juego libre',de:"Minecraft, Lego, relax..."}},
+  {id:'plan-ven-dhuhr',t:'13h47',e:'🕌',prayer:1,pk:'dhuhr',
+   fr:{ti:"Dhuhr Jumu'a spécial ✨",de:"4 rak'a. Prière du vendredi béni !"},
+   es:{ti:"Dhuhr Jumu'a especial ✨",de:"4 rak'a. ¡Oración del viernes bendito!"}},
+  {id:'plan-ven-dej2',t:'14h00',e:'🍽️',
+   fr:{ti:'Déjeuner vendredi en famille',de:"Bon repas du vendredi ! Remercie Allah pour cette belle famille."},
+   es:{ti:'Almuerzo viernes en familia',de:"¡Buena comida del viernes! Agradece a Allah esta bella familia."}},
+  {id:'plan-ven-cinema',t:'15h00',e:'🎬',
+   fr:{ti:'Cinéma du vendredi',de:"Aziz présente son travail de la semaine ! Anglais, maths, dessin..."},
+   es:{ti:'Cine del viernes',de:"¡Aziz presenta su trabajo de la semana! Inglés, mates, dibujo..."}},
+  {id:'plan-ven-repos',t:'16h00',e:'😴',
+   fr:{ti:'Repos',de:"Sieste, lecture, dessin calme..."},
+   es:{ti:'Descanso',de:"Siesta, lectura, dibujo tranquilo..."}},
+  {id:'plan-ven-asr',t:'17h37',e:'🕌',prayer:1,pk:'asr',
+   fr:{ti:"Asr — Doua Vendredi !",de:"L'heure d'exaucement du vendredi ! 4 rak'a."},
+   es:{ti:"Asr — ¡Dua Viernes!",de:"¡La hora de respuesta del viernes! 4 rak'a."}},
+  {id:'plan-ven-sortie',t:'18h00',e:'🌅',
+   fr:{ti:'Sortie soirée famille',de:"Palma le vendredi soir — la plus belle ville du monde !"},
+   es:{ti:'Salida tarde familia',de:"¡Palma el viernes por la noche — la ciudad más bonita del mundo!"}},
+  {id:'plan-ven-maghrib',t:'20h40',e:'🕌',prayer:1,pk:'maghrib',
+   fr:{ti:'Maghrib + Coran bilan semaine',de:"3 rak'a. Récite tout ce que tu as appris cette semaine."},
+   es:{ti:'Maghrib + Corán balance semana',de:"3 rak'a. Recita todo lo aprendido esta semana."}},
+  {id:'plan-ven-icha',t:'21h15',e:'🕌',prayer:1,pk:'icha',
+   fr:{ti:'Icha',de:"4 rak'a."},
+   es:{ti:'Icha',de:"4 rak'a."}},
+  {id:'plan-ven-dodo',t:'21h30',e:'🌙',
+   fr:{ti:'Dodo',de:"Ayat Al-Kursi. Juma Mubarak ! Bonne nuit."},
+   es:{ti:'Dormir',de:"Ayat Al-Kursi. ¡Juma Mubarak! Buenas noches."}},
+]},
+{key:'sam',em:'🏖️',fr:'SAMEDI',es:'SÁBADO',acts:[
+  {id:'plan-sam-fajr',t:'07h00',e:'🕌',fajr:1,prayer:1,pk:'fajr',
+   fr:{ti:'Fajr ★ STREAK',de:"Même le samedi, le ninja se lève avec Allah ! Woudhou + prière."},
+   es:{ti:'Fajr ★ RACHA',de:"¡Hasta el sábado, el ninja se levanta con Allah! Wudhu + oración."}},
+  {id:'plan-sam-coran',t:'07h15',e:'📖',
+   fr:{ti:'Coran — récitation libre',de:"Récite ta sourate préférée. Celle que tu aimes le plus !"},
+   es:{ti:'Corán — recitación libre',de:"¡Recita tu sura favorita!"}},
+  {id:'plan-sam-dej',t:'07h30',e:'🥞',
+   fr:{ti:'Pancakes du samedi !',de:"C'est samedi ! Pancakes, Nutella, fruits... Régale-toi !"},
+   es:{ti:'¡Tortitas del sábado!',de:"¡Es sábado! Tortitas, Nutella, fruta... ¡Disfruta!"}},
+  {id:'plan-sam-plage',t:'08h00',e:'🏖️',plage:1,
+   fr:{ti:'PLAGE EN FAMILLE — Matinée complète !',de:"Le samedi matin c'est SACRÉ à Palma ! Jouez, nagez, profitez. (2h)"},
+   es:{ti:'¡PLAYA EN FAMILIA — Mañana completa!',de:"¡El sábado por la mañana es SAGRADO en Palma! (2h)"}},
+  {id:'plan-sam-lego',t:'10h00',e:'🧱',
+   fr:{ti:'Lego / Minecraft libre intérieur',de:"Construis ce que tu veux ! Pas de règles aujourd'hui."},
+   es:{ti:'Lego / Minecraft libre interior',de:"¡Construye lo que quieras! Hoy no hay reglas."}},
+  {id:'plan-sam-dhuhr',t:'13h47',e:'🕌',prayer:1,pk:'dhuhr',
+   fr:{ti:'Dhuhr',de:"4 rak'a."},
+   es:{ti:'Dhuhr',de:"4 rak'a."}},
+  {id:'plan-sam-dej2',t:'14h00',e:'🍽️',
+   fr:{ti:'Déjeuner',de:"Repas en famille. Chaleur de Palma — on reste dedans."},
+   es:{ti:'Almuerzo',de:"Comida en familia. Calor de Palma — dentro."}},
+  {id:'plan-sam-dessin',t:'15h00',e:'🎨',lk:'dessin.html',
+   fr:{ti:'Dessin Animé — Session flipbook longue !',de:"Aziz dessine autant de pages qu'il veut pour son film ! (45 min+)"},
+   es:{ti:'Animación — ¡Sesión flipbook larga!',de:"¡Aziz dibuja tantas páginas como quiera! (45 min+)"}},
+  {id:'plan-sam-repos',t:'16h00',e:'😴',
+   fr:{ti:'Repos / Jeu calme',de:"Sieste, lecture, Lego tranquille..."},
+   es:{ti:'Descanso',de:"Siesta, lectura, Lego tranquilo..."}},
+  {id:'plan-sam-asr',t:'17h37',e:'🕌',prayer:1,pk:'asr',
+   fr:{ti:'Asr',de:"4 rak'a."},
+   es:{ti:'Asr',de:"4 rak'a."}},
+  {id:'plan-sam-sortie',t:'18h00',e:'🌅',
+   fr:{ti:'Sortie soirée famille',de:"Glaces à Palma ! Marché, promenade, terrasse..."},
+   es:{ti:'Salida tarde familia',de:"¡Helados en Palma! Mercado, paseo, terraza..."}},
+  {id:'plan-sam-maghrib',t:'20h40',e:'🕌',prayer:1,pk:'maghrib',
+   fr:{ti:'Maghrib + Coran du soir',de:"3 rak'a."},
+   es:{ti:'Maghrib + Corán',de:"3 rak'a."}},
+  {id:'plan-sam-icha',t:'21h10',e:'🕌',prayer:1,pk:'icha',
+   fr:{ti:'Icha',de:"4 rak'a."},
+   es:{ti:'Icha',de:"4 rak'a."}},
+  {id:'plan-sam-dodo',t:'21h30',e:'🌙',
+   fr:{ti:'Dodo',de:"Bonne nuit ! Demain plage aussi !"},
+   es:{ti:'Dormir',de:"¡Buenas noches! ¡Mañana también playa!"}},
+]},
+{key:'dim',em:'🌞',fr:'DIMANCHE',es:'DOMINGO',acts:[
+  {id:'plan-dim-fajr',t:'07h00',e:'🕌',fajr:1,prayer:1,pk:'fajr',
+   fr:{ti:'Fajr ★ STREAK',de:"7 jours sur 7 — le vrai champion ! Woudhou + prière."},
+   es:{ti:'Fajr ★ RACHA',de:"7 días de 7 — ¡el verdadero campeón! Wudhu + oración."}},
+  {id:'plan-dim-coran',t:'07h15',e:'📖',
+   fr:{ti:'Coran du matin',de:"Récite avec amour. Allah t'écoute."},
+   es:{ti:'Corán de la mañana',de:"Recita con amor. Allah te escucha."}},
+  {id:'plan-dim-dej',t:'07h30',e:'🥐',
+   fr:{ti:'Petit déjeuner en famille',de:"C'est dimanche ! Tout le monde autour de la table."},
+   es:{ti:'Desayuno en familia',de:"¡Es domingo! Todos alrededor de la mesa."}},
+  {id:'plan-dim-plage',t:'08h00',e:'🏖️',plage:1,
+   fr:{ti:'PLAGE EN FAMILLE — toute la matinée !',de:"Le dimanche c'est plage totale ! 3 heures en famille. (3h)"},
+   es:{ti:'¡PLAYA EN FAMILIA — toda la mañana!',de:"¡El domingo es playa total! 3 horas en familia. (3h)"}},
+  {id:'plan-dim-jeu',t:'11h00',e:'🧱',
+   fr:{ti:'Jeu libre total',de:"Lego, Minecraft, dessin, imaginaire... Total freedom !"},
+   es:{ti:'Juego libre total',de:"Lego, Minecraft, dibujo... ¡Total freedom!"}},
+  {id:'plan-dim-dhuhr',t:'13h47',e:'🕌',prayer:1,pk:'dhuhr',
+   fr:{ti:'Dhuhr',de:"4 rak'a."},
+   es:{ti:'Dhuhr',de:"4 rak'a."}},
+  {id:'plan-dim-dej2',t:'14h00',e:'🍽️',
+   fr:{ti:'Déjeuner famille',de:"Grand repas du dimanche ! Tajine, couscous... Barakallah !"},
+   es:{ti:'Almuerzo familia',de:"¡Gran comida del domingo! Tajine, cuscús... ¡Barakallah!"}},
+  {id:'plan-dim-sieste',t:'15h00',e:'😴',
+   fr:{ti:'Sieste / Repos',de:"Le corps se recharge. Les ninjas se reposent aussi !"},
+   es:{ti:'Siesta / Descanso',de:"El cuerpo recarga. ¡Los ninjas también descansan!"}},
+  {id:'plan-dim-asr',t:'17h37',e:'🕌',prayer:1,pk:'asr',
+   fr:{ti:'Asr',de:"4 rak'a."},
+   es:{ti:'Asr',de:"4 rak'a."}},
+  {id:'plan-dim-sortie',t:'18h00',e:'🌅',
+   fr:{ti:'Sortie famille soirée',de:"Dernière soirée du week-end à Palma. On profite !"},
+   es:{ti:'Salida tarde familia',de:"Última noche del fin de semana en Palma. ¡Disfrutamos!"}},
+  {id:'plan-dim-maghrib',t:'20h40',e:'🕌',prayer:1,pk:'maghrib',
+   fr:{ti:'Maghrib + Coran du soir',de:"3 rak'a."},
+   es:{ti:'Maghrib + Corán',de:"3 rak'a."}},
+  {id:'plan-dim-icha',t:'21h10',e:'🕌',prayer:1,pk:'icha',
+   fr:{ti:'Icha',de:"4 rak'a."},
+   es:{ti:'Icha',de:"4 rak'a."}},
+  {id:'plan-dim-dodo',t:'21h30',e:'🌙',
+   fr:{ti:'Dodo — Bonne semaine demain !',de:"Ayat Al-Kursi. Demain lundi — une nouvelle aventure commence ! 🌟"},
+   es:{ti:'Dormir — ¡Buena semana mañana!',de:"Ayat Al-Kursi. ¡Mañana lunes — empieza una nueva aventura! 🌟"}},
+]},
+];
+
+let lang = localStorage.getItem('aziz-lang')||'fr';
+document.querySelectorAll('.lang-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.lang===lang);
+  b.addEventListener('click',()=>{
+    lang=b.dataset.lang;
+    localStorage.setItem('aziz-lang',lang);
+    document.querySelectorAll('.lang-btn').forEach(x=>x.classList.toggle('active',x.dataset.lang===lang));
+    render();
+  });
+});
+
+function todayKey(){return['dim','lun','mar','mer','jeu','ven','sam'][new Date().getDay()];}
+function isChecked(id){return!!(window.state&&state.checked&&state.checked[id]);}
+function setChecked(id,val){
+  if(window.state&&state.checked!==undefined){
+    state.checked[id]=val;
+    if(typeof saveState==='function')saveState();
+    if(val&&typeof addXP==='function')addXP(10);
+  }
+}
+
+function getStreak(){return parseInt(localStorage.getItem('aziz-fajr-streak')||'0');}
+function getLastDate(){return localStorage.getItem('aziz-fajr-last-date')||'';}
+
+function displayStreak(){
+  const stored=getStreak(),last=getLastDate();
+  const today=new Date().toISOString().slice(0,10);
+  const yest=new Date();yest.setDate(yest.getDate()-1);
+  const ys=yest.toISOString().slice(0,10);
+  const live=(last===today||last===ys)?stored:0;
+  const t=LANG[lang];
+  const ne=document.getElementById('streak-num'),se=document.getElementById('streak-sub');
+  if(live===0){if(ne)ne.textContent='0 '+t.jour[0];if(se)se.textContent=t.streak0;}
+  else{if(ne)ne.textContent='🔥 '+live+' '+(live===1?t.jour[0]:t.jour[1]);if(se)se.textContent=t.streakN.replace('{n}',live);}
+  const br=document.getElementById('badges-row');
+  if(br){br.innerHTML='';if(stored>=7)br.innerHTML+=`<span class="badge-earned">${t.b7}</span>`;if(stored>=30)br.innerHTML+=`<span class="badge-earned">${t.b30}</span>`;}
+}
+
+function onFajrCheck(checked){
+  if(!checked)return;
+  const today=new Date().toISOString().slice(0,10);
+  if(getLastDate()===today)return;
+  const yest=new Date();yest.setDate(yest.getDate()-1);
+  let s=getStreak();
+  s=(getLastDate()===yest.toISOString().slice(0,10))?s+1:1;
+  localStorage.setItem('aziz-fajr-streak',s);
+  localStorage.setItem('aziz-fajr-last-date',today);
+  showFajrModal(s);displayStreak();
+}
+
+function showFajrModal(streak){
+  const chars=['🍥','⚡','🌙','🔥','🌟','🦊'];
+  const t=LANG[lang];
+  document.getElementById('modal-char').textContent=chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById('modal-msg').textContent=t.fajr_msg;
+  const lbl=streak===1?t.jour[0]:t.jour[1];
+  document.getElementById('modal-streak').textContent='🔥 '+streak+' '+lbl+' !';
+  const bd=document.getElementById('modal-badge');
+  bd.style.display='none';
+  if(streak===7){bd.style.display='block';bd.textContent=t.fajr_d7;}
+  if(streak===30){bd.style.display='block';bd.textContent=t.fajr_d30;}
+  document.getElementById('modal-close-btn').textContent=t.modal_close;
+  document.getElementById('fajr-modal').classList.add('show');
+  if(typeof launchConfetti==='function')launchConfetti();
+}
+function closeFajrModal(){document.getElementById('fajr-modal').classList.remove('show');}
+
+function checkPerfect(dayKey){
+  const all=['fajr','dhuhr','asr','maghrib','icha'].every(p=>isChecked('plan-'+dayKey+'-'+p));
+  const el=document.getElementById('perf-'+dayKey);
+  if(el)el.style.display=all?'block':'none';
+  if(all&&typeof launchConfetti==='function')launchConfetti();
+}
+
+function updateProgress(dayKey){
+  const day=DAYS.find(d=>d.key===dayKey);if(!day)return;
+  let done=0;day.acts.forEach(a=>{if(isChecked(a.id))done++;});
+  const pct=Math.round((done/day.acts.length)*100);
+  const f=document.getElementById('bfill-'+dayKey),l=document.getElementById('blabel-'+dayKey);
+  if(f)f.style.width=pct+'%';
+  if(l)l.textContent=done+' / '+day.acts.length+' '+LANG[lang].progress+' ('+pct+'%)';
+}
+
+function renderAct(a){
+  const tx=a[lang];
+  let cls='act-block';
+  if(a.fajr)cls+=' fajr-block';
+  else if(a.prayer)cls+=' prayer-block';
+  else if(a.plage)cls+=' plage-block';
+  else if(a.aikido)cls+=' aikido-block';
+  const done=isChecked(a.id);
+  if(done)cls+=' done';
+  const dayK=a.id.split('-')[1];
+  return `<div class="${cls}">
+  <div class="act-left"><span class="act-time">${a.t}</span><span class="act-emoji">${a.e}</span></div>
+  <div class="act-body">
+    <div class="act-title">${tx.ti}</div>
+    <div class="act-desc">${tx.de}</div>
+    ${a.lk?`<a class="act-link" href="${a.lk}">📚 ${LANG[lang].open} →</a>`:''}
+  </div>
+  <div class="act-right">
+    <button class="fait-btn${done?' checked':''}" data-id="${a.id}" data-fajr="${a.fajr?1:0}" data-pk="${a.pk||''}" data-day="${dayK}">${done?'✓':'○'}</button>
+  </div>
+</div>`;
+}
+
+function render(){
+  const tk=todayKey();
+  document.getElementById('day-tabs').innerHTML=DAYS.map(d=>`
+    <button class="day-tab${d.key===tk?' active':''}" data-key="${d.key}">
+      <span class="tab-emoji">${d.em}</span>${d[lang]}
+      ${d.key===tk?`<span class="today-badge">${LANG[lang].today}</span>`:''}
+    </button>`).join('');
+
+  document.getElementById('days-container').innerHTML=DAYS.map(d=>`
+  <section class="day-section${d.key===tk?' active':''}" id="day-${d.key}">
+    <div class="day-progress-wrap">
+      <div class="day-prog-label" id="blabel-${d.key}">0 / ${d.acts.length} ${LANG[lang].progress}</div>
+      <div class="day-bar"><div class="day-bar-fill" id="bfill-${d.key}" style="width:0%"></div></div>
+    </div>
+    <div class="perfect-toast" id="perf-${d.key}">${LANG[lang].perfect}</div>
+    ${d.acts.map(a=>renderAct(a)).join('')}
+  </section>`).join('');
+
+  document.getElementById('day-tabs').addEventListener('click',e=>{
+    const b=e.target.closest('.day-tab');if(!b)return;
+    document.querySelectorAll('.day-tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.day-section').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('day-'+b.dataset.key).classList.add('active');
+  });
+
+  document.getElementById('days-container').addEventListener('click',e=>{
+    const btn=e.target.closest('.fait-btn');if(!btn)return;
+    const id=btn.dataset.id,newVal=!isChecked(id);
+    setChecked(id,newVal);
+    btn.classList.toggle('checked',newVal);
+    btn.textContent=newVal?'✓':'○';
+    btn.closest('.act-block').classList.toggle('done',newVal);
+    if(btn.dataset.fajr==='1')onFajrCheck(newVal);
+    if(btn.dataset.pk)checkPerfect(btn.dataset.day);
+    updateProgress(btn.dataset.day);
+  });
+
+  DAYS.forEach(d=>{updateProgress(d.key);checkPerfect(d.key);});
+  displayStreak();
+}
+
+render();
+</script>
+</body>
+</html>

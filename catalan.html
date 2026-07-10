@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌊 Català — Aziz & Brahim Díaz</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0077B6">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Fredoka One",cursive;background:#001f3f;color:#fff;min-height:100vh;overflow-x:hidden;padding-bottom:70px}
+
+/* Palma pixel sky */
+body::before{content:"🌊 ☀️ 🌴 🏖️ ⛵ 🌊 ☀️ 🌴 🏖️ ⛵ 🌊 ☀️ 🌴 🏖️ ⛵";position:fixed;top:0;left:0;width:100%;font-size:1.2rem;letter-spacing:12px;opacity:.07;pointer-events:none;z-index:0;white-space:nowrap;overflow:hidden;line-height:2rem}
+
+.top-bar{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(0,31,63,.96);border-bottom:3px solid #0077B6;backdrop-filter:blur(6px)}
+.btn-home{background:linear-gradient(135deg,#005f8a,#0077B6);color:#fff;border:none;border-radius:12px;padding:9px 16px;font-family:"Fredoka One",cursive;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+.page-title{font-size:1.05rem;color:#F4A261;text-shadow:0 0 10px #F4A26160;flex:1;padding:0 8px;text-align:center}
+.btn-lang{background:linear-gradient(135deg,#C0392B,#e74c3c);color:#fff;border:none;border-radius:12px;padding:9px 16px;font-family:"Fredoka One",cursive;font-size:1rem;cursor:pointer}
+
+.week-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:12px;position:relative;z-index:1}
+.week-btn{background:rgba(255,255,255,.07);border:2px solid rgba(0,119,182,.35);border-radius:12px;padding:10px 14px;font-family:"Fredoka One",cursive;font-size:1rem;color:#aaa;cursor:pointer;transition:all .25s;min-width:52px}
+.week-btn.active{background:linear-gradient(135deg,#005f8a,#0077B6);color:#fff;border-color:#0077B6;box-shadow:0 0 16px #0077B650}
+.week-btn.done{border-color:#F4A261;color:#F4A261}
+
+.content{max-width:800px;margin:0 auto;padding:10px 14px;position:relative;z-index:1}
+
+.week-header{background:linear-gradient(135deg,rgba(0,119,182,.35),rgba(244,162,97,.15));border:2px solid rgba(0,119,182,.5);border-radius:18px;padding:18px;margin-bottom:14px;text-align:center;position:relative;overflow:hidden}
+.week-header::after{content:"🌴";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:2rem;opacity:.3}
+.week-header h2{font-size:1.6rem;color:#F4A261;margin-bottom:4px}
+.week-header p{font-size:1rem;color:#aaa}
+
+.lesson-tabs{display:flex;gap:8px;margin-bottom:14px}
+.lesson-tab{flex:1;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);border-radius:12px;padding:11px 6px;font-family:"Fredoka One",cursive;font-size:.88rem;color:#aaa;cursor:pointer;text-align:center;transition:all .25s}
+.lesson-tab.active{background:linear-gradient(135deg,#005f8a,rgba(244,162,97,.3));color:#fff;border-color:#0077B6}
+.lesson-tab.done{border-color:#F4A261;color:#F4A261}
+.lesson-panel{display:none}
+.lesson-panel.active{display:block}
+
+/* Characters */
+.char-bubble{display:flex;align-items:flex-start;gap:12px;border-radius:18px;padding:16px;margin-bottom:14px;border:2px solid}
+.char-bubble.brahim{background:rgba(192,57,43,.1);border-color:#C0392B50}
+.char-bubble.aziz{background:rgba(0,119,182,.12);border-color:#0077B650}
+.char-avatar{font-size:2.4rem;line-height:1;flex-shrink:0}
+.char-text{font-size:1.08rem;color:#fff;line-height:1.5}
+.char-name{font-size:.82rem;color:#F4A261;margin-bottom:3px;font-weight:bold}
+
+/* Vocab */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:12px 0}
+.vocab-card{background:rgba(0,119,182,.12);border:2px solid rgba(0,119,182,.3);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .25s;position:relative}
+.vocab-card:hover{background:rgba(0,119,182,.25);border-color:#0077B6;transform:translateY(-2px)}
+.vocab-cat{font-size:1.4rem;color:#fff;display:block;margin-bottom:4px}
+.vocab-trans{font-size:.9rem;color:#F4A261;margin-top:4px}
+.vocab-speak{position:absolute;top:6px;right:8px;background:none;border:none;font-size:1.1rem;cursor:pointer;color:#0077B6}
+
+/* Grammar box */
+.grammar-box{background:linear-gradient(135deg,rgba(192,57,43,.1),rgba(0,119,182,.08));border:2px solid rgba(192,57,43,.4);border-radius:16px;padding:16px;margin:14px 0}
+.grammar-title{font-size:1.2rem;color:#C0392B;margin-bottom:10px}
+.grammar-table{width:100%;border-collapse:collapse;font-size:1rem}
+.grammar-table td,.grammar-table th{padding:8px 12px;border:1px solid rgba(255,255,255,.1);text-align:left}
+.grammar-table th{background:rgba(0,119,182,.2);color:#F4A261}
+.grammar-table td:first-child{color:#0077B6}
+
+/* Dialogue */
+.dialogue-box{background:rgba(0,0,0,.2);border:2px solid rgba(0,119,182,.3);border-radius:18px;padding:14px;margin:12px 0}
+.dialogue-controls{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.btn-listen-all{background:linear-gradient(135deg,#0077B6,#00B4D8);color:#fff;border:none;border-radius:12px;padding:10px 18px;font-family:"Fredoka One",cursive;font-size:1rem;cursor:pointer}
+.dialogue-line{margin-bottom:10px;border-radius:12px;padding:10px 14px;border-left:4px solid}
+.dialogue-line.brahim-line{background:rgba(192,57,43,.08);border-color:#C0392B}
+.dialogue-line.aziz-line{background:rgba(0,119,182,.1);border-color:#0077B6}
+.dl-speaker{font-size:.8rem;color:#F4A261;margin-bottom:3px}
+.dl-cat{font-size:1.08rem;color:#fff;margin-bottom:3px}
+.dl-trans{font-size:.9rem;color:#aaa;display:none;margin-top:4px;font-style:italic}
+.dl-trans.visible{display:block}
+.dl-btns{display:flex;gap:6px;margin-top:6px}
+.btn-speak{background:rgba(0,119,182,.2);border:1px solid #0077B650;border-radius:8px;padding:4px 10px;color:#00B4D8;font-family:"Fredoka One",cursive;font-size:.9rem;cursor:pointer}
+.btn-trans{background:rgba(244,162,97,.1);border:1px solid #F4A26150;border-radius:8px;padding:4px 10px;color:#F4A261;font-family:"Fredoka One",cursive;font-size:.9rem;cursor:pointer}
+
+/* Quiz */
+.quiz-q{background:rgba(0,119,182,.1);border:2px solid rgba(0,119,182,.3);border-radius:16px;padding:16px;margin-bottom:12px;text-align:center}
+.quiz-text{font-size:1.2rem;color:#fff;margin-bottom:12px}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quiz-opt{background:rgba(255,255,255,.07);border:2px solid rgba(0,119,182,.3);border-radius:12px;padding:12px;font-family:"Fredoka One",cursive;font-size:1.05rem;cursor:pointer;color:#fff;transition:all .2s;text-align:center}
+.quiz-opt:hover{background:rgba(0,119,182,.2);border-color:#0077B6}
+.quiz-opt.correct{background:rgba(0,180,100,.25);border-color:#00B464;animation:flashG .4s}
+.quiz-opt.wrong{background:rgba(192,57,43,.25);border-color:#C0392B;animation:shakeX .4s}
+.quiz-prog{font-size:.95rem;color:#aaa;margin-bottom:10px;text-align:center}
+
+.feedback{font-size:1.1rem;padding:10px;border-radius:12px;margin:10px 0;display:none;text-align:center;line-height:1.4}
+.feedback.good{background:rgba(0,180,100,.2);color:#00C864;border:2px solid #00B464;display:block;animation:flashG .4s}
+.feedback.bad{background:rgba(192,57,43,.15);color:#ff9090;border:2px solid #C0392B;display:block;animation:shakeX .4s}
+
+@keyframes flashG{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+.btn-primary{display:inline-block;background:linear-gradient(135deg,#0077B6,#C0392B);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-family:"Fredoka One",cursive;font-size:1.1rem;cursor:pointer;margin:8px 4px;transition:all .25s}
+.btn-primary:hover{transform:scale(1.04);box-shadow:0 4px 18px rgba(0,119,182,.4)}
+.btn-done{display:block;width:100%;background:linear-gradient(135deg,#005f8a,#0077B6);color:#fff;border:none;border-radius:14px;padding:14px;font-family:"Fredoka One",cursive;font-size:1.2rem;cursor:pointer;margin-top:18px;transition:all .3s}
+.btn-done.checked{background:linear-gradient(135deg,#1a6e3a,#27ae60);cursor:default}
+
+.bonus-box{background:linear-gradient(135deg,rgba(244,162,97,.1),rgba(0,119,182,.08));border:2px solid #F4A261;border-radius:16px;padding:16px;margin-top:14px;display:none}
+.bonus-box.visible{display:block}
+
+.section-title{font-size:1.25rem;color:#F4A261;margin:14px 0 10px;display:flex;align-items:center;gap:8px}
+
+/* Flashcard S8 */
+.flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:10px 0}
+.flash-card{background:rgba(0,119,182,.15);border:2px solid rgba(0,119,182,.3);border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;transition:all .25s;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.flash-card:hover{background:rgba(0,119,182,.3);border-color:#0077B6}
+.flash-cat-word{font-size:1.05rem;color:#fff}
+.flash-trans-word{font-size:.85rem;color:#F4A261;display:none}
+.flash-card.flipped .flash-trans-word{display:block}
+.flash-card.flipped .flash-cat-word{color:#aaa;font-size:.85rem}
+
+.cert-box{text-align:center;padding:10px}
+.cert-inner{background:rgba(255,255,255,.05);border:3px solid #F4A261;border-radius:18px;padding:24px;margin:14px 0;box-shadow:0 0 30px rgba(244,162,97,.25)}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.active{display:flex}
+.modal-box{background:linear-gradient(135deg,#001f3f,#003366);border:3px solid #0077B6;border-radius:22px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:12px;right:16px;background:none;border:none;color:#aaa;font-size:1.6rem;cursor:pointer}
+
+.confetti-p{position:fixed;pointer-events:none;z-index:9999;border-radius:2px;animation:cffall 3.2s ease-in forwards}
+@keyframes cffall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+.palma-deco{text-align:center;font-size:1.4rem;margin:8px 0;opacity:.6;letter-spacing:6px}
+
+@media(max-width:480px){.quiz-opts{grid-template-columns:1fr}.vocab-grid{grid-template-columns:repeat(2,1fr)}.lesson-tab{font-size:.78rem;padding:9px 4px}}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html" class="btn-home">🏠 Accueil</a>
+  <div class="page-title" id="page-title">🌊 CATALÀ — PALMA</div>
+  <button class="btn-lang" id="lang-btn" onclick="toggleLang()">🇫🇷 FR</button>
+</div>
+
+<div class="week-nav" id="week-nav"></div>
+<div class="content" id="content-area"></div>
+
+<div class="modal-overlay" id="cert-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('cert-modal')">✕</button>
+    <div id="cert-inner"></div>
+  </div>
+</div>
+
+<script>
+// ── LANG ──────────────────────────────────────────────────────────────────
+var LANG = localStorage.getItem("aziz-lang") || "fr";
+function toggleLang() {
+  LANG = LANG === "fr" ? "es" : "fr";
+  localStorage.setItem("aziz-lang", LANG);
+  document.getElementById("lang-btn").textContent = LANG === "fr" ? "🇫🇷 FR" : "🇪🇸 ES";
+  renderCurrentWeek();
+}
+function t(fr, es) { return LANG === "es" ? es : fr; }
+
+// ── AUDIO ─────────────────────────────────────────────────────────────────
+var speaking = false;
+function speakCatalan(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  var utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'ca-ES';
+  utterance.rate = 0.85;
+  utterance.volume = 1;
+  window.speechSynthesis.speak(utterance);
+}
+function speak(txt, lang) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = lang || "ca-ES";
+  u.rate = 0.85;
+  u.volume = 1;
+  window.speechSynthesis.speak(u);
+}
+function speakCat(txt) { speakCatalan(txt); }
+function speakTrans(txt) { speak(txt, LANG === "fr" ? "fr-FR" : "es-ES"); }
+
+var listenSeqID = null;
+function listenAll(lines, idx) {
+  if (idx >= lines.length) { speaking = false; return; }
+  speaking = true;
+  var u = new SpeechSynthesisUtterance(lines[idx]);
+  u.lang = "ca-ES"; u.rate = 0.85;
+  u.onend = function() { setTimeout(function(){ listenAll(lines, idx+1); }, 400); };
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+// ── STORAGE ───────────────────────────────────────────────────────────────
+function getChecked(id) { return !!localStorage.getItem("aziz-" + id); }
+function setChecked(id) { localStorage.setItem("aziz-" + id, "1"); }
+function getBonusUnlocked(wk, ln) { return !!localStorage.getItem("aziz-catalan-bonus-w" + wk + "l" + ln); }
+function setBonusUnlocked(wk, ln) { localStorage.setItem("aziz-catalan-bonus-w" + wk + "l" + ln, "1"); }
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+var currentWeek = 0;
+var currentLesson = 0;
+var quizState = { qs:[], idx:0, correct:0, wk:0, ln:0 };
+
+// ── WEEK DATA ─────────────────────────────────────────────────────────────
+var WEEKS = [
+// ── SEMAINE 1 ─────────────────────────────────────────────────────────────
+{
+  theme: ["Salutations et présentations à Palma","Saludos y presentaciones en Palma"],
+  emoji: "👋",
+  lessons: [
+    {
+      title: ["Vocabulaire + Pronoms","Vocabulario + Pronombres"],
+      type: "vocab",
+      vocab: [
+        {cat:"hola",fr:"bonjour",es:"hola"},
+        {cat:"bon dia",fr:"bonne journée",es:"buenos días"},
+        {cat:"bona tarda",fr:"bon après-midi",es:"buenas tardes"},
+        {cat:"bona nit",fr:"bonne nuit",es:"buenas noches"},
+        {cat:"adéu",fr:"au revoir",es:"adiós"},
+        {cat:"gràcies",fr:"merci",es:"gracias"},
+        {cat:"de res",fr:"de rien",es:"de nada"},
+        {cat:"si us plau",fr:"s'il vous plaît",es:"por favor"},
+        {cat:"com et dius",fr:"comment tu t'appelles",es:"cómo te llamas"},
+        {cat:"em dic",fr:"je m'appelle",es:"me llamo"},
+        {cat:"quants anys tens",fr:"quel âge as-tu",es:"cuántos años tienes"},
+        {cat:"tinc",fr:"j'ai",es:"tengo"},
+        {cat:"d'on ets",fr:"d'où es-tu",es:"de dónde eres"},
+        {cat:"soc de",fr:"je suis de",es:"soy de"},
+        {cat:"encantat",fr:"enchanté",es:"encantado"}
+      ],
+      grammar: {
+        title: ["Pronoms personnels","Pronombres personales"],
+        rows: [
+          ["jo","je / yo"],["tu","tu / tú"],["ell/ella","il/elle / él/ella"],
+          ["nosaltres","nous / nosotros"],["vosaltres","vous / vosotros"],["ells/elles","ils/elles / ellos/ellas"]
+        ]
+      }
+    },
+    {
+      title: ["Dialogue — La plage de Palma","Diálogo — La playa de Palma"],
+      type: "dialogue",
+      lines: [
+        {who:"brahim",cat:"Hola ! Com et dius ?",fr:"Salut ! Comment tu t'appelles ?",es:"¡Hola! ¿Cómo te llamas?"},
+        {who:"aziz",cat:"Hola ! Em dic Aziz. I tu ?",fr:"Salut ! Je m'appelle Aziz. Et toi ?",es:"¡Hola! Me llamo Aziz. ¿Y tú?"},
+        {who:"brahim",cat:"Em dic Brahim Díaz. Quants anys tens ?",fr:"Je m'appelle Brahim Díaz. Quel âge as-tu ?",es:"Me llamo Brahim Díaz. ¿Cuántos años tienes?"},
+        {who:"aziz",cat:"Tinc vuit anys. I tu ?",fr:"J'ai huit ans. Et toi ?",es:"Tengo ocho años. ¿Y tú?"},
+        {who:"brahim",cat:"Jo també tinc vuit anys ! D'on ets ?",fr:"Moi aussi j'ai huit ans ! Tu es d'où ?",es:"¡Yo también tengo ocho años! ¿De dónde eres?"},
+        {who:"aziz",cat:"Soc de Palma. I tu ?",fr:"Je suis de Palma. Et toi ?",es:"Soy de Palma. ¿Y tú?"},
+        {who:"brahim",cat:"Jo també soc de Palma ! Vols jugar ?",fr:"Moi aussi je suis de Palma ! Tu veux jouer ?",es:"¡Yo también soy de Palma! ¿Quieres jugar?"},
+        {who:"aziz",cat:"Sí, m'encanta ! Què fem ?",fr:"Oui, j'adore ! Qu'est-ce qu'on fait ?",es:"¡Sí, me encanta! ¿Qué hacemos?"},
+        {who:"brahim",cat:"Anem a la platja !",fr:"On va à la plage !",es:"¡Vamos a la playa!"},
+        {who:"aziz",cat:"Genial ! Anem !",fr:"Super ! Allons-y !",es:"¡Genial! ¡Vamos!"}
+      ]
+    },
+    {
+      title: ["Quiz semaine 1","Quiz semana 1"],
+      type: "quiz",
+      questions: [
+        {q:"Comment dit-on 'bonjour' en catalan ?|¿Cómo se dice 'hola' en catalán?",opts:["hola","adéu","gràcies","de res"],ans:0},
+        {q:"'Em dic' signifie ?|¿Qué significa 'em dic'?",opts:["je m'appelle|me llamo","j'ai|tengo","merci|gracias","au revoir|adiós"],ans:0},
+        {q:"Comment dire 'merci' en catalan ?|¿Cómo se dice 'gracias' en catalán?",opts:["gràcies","hola","adéu","de res"],ans:0},
+        {q:"'Tinc vuit anys' signifie ?|¿Qué significa 'tinc vuit anys'?",opts:["j'ai 8 ans|tengo 8 años","je suis de|soy de","bonjour|hola","au revoir|adiós"],ans:0},
+        {q:"Comment répondre à 'De res' ?|¿Qué responde a 'gràcies'?",opts:["de res","gràcies","hola","adéu"],ans:0},
+        {q:"'D'on ets ?' veut dire ?|¿Qué significa 'd'on ets?'?",opts:["d'où es-tu|de dónde eres","quel âge as-tu|cuántos años tienes","comment t'appelles-tu|cómo te llamas","tu veux jouer|quieres jugar"],ans:0},
+        {q:"Pronom 'jo' en français ?|Pronombre 'jo' en español?",opts:["je|yo","tu|tú","il|él","nous|nosotros"],ans:0},
+        {q:"'Bona nit' signifie ?|¿Qué significa 'bona nit'?",opts:["bonne nuit|buenas noches","bonne journée|buenos días","au revoir|adiós","bonjour|hola"],ans:0},
+        {q:"Comment dire 's'il vous plaît' en catalan ?|¿Cómo se dice 'por favor' en catalán?",opts:["si us plau","de res","gràcies","encantat"],ans:0},
+        {q:"Pronom 'nosaltres' signifie ?|¿Qué significa 'nosaltres'?",opts:["nous|nosotros","vous|vosotros","ils|ellos","je|yo"],ans:0},
+        {q:"'Encantat' veut dire ?|¿Qué significa 'encantat'?",opts:["enchanté|encantado","merci|gracias","bonjour|hola","au revoir|adiós"],ans:0},
+        {q:"Comment dire 'bonne journée' en catalan ?|¿Cómo se dice 'buenos días' en catalán?",opts:["bon dia","bona tarda","bona nit","adéu"],ans:0},
+        {q:"'Vols jugar ?' signifie ?|¿Qué significa 'vols jugar?'?",opts:["tu veux jouer|quieres jugar","on y va|vamos","quel âge|qué edad","d'où|de dónde"],ans:0},
+        {q:"Pronom 'ell' signifie ?|¿Qué significa el pronombre 'ell'?",opts:["il|él","elle|ella","tu|tú","nous|nosotros"],ans:0},
+        {q:"'Anem !' signifie ?|¿Qué significa '¡Anem!'?",opts:["allons-y|vamos","bonjour|hola","merci|gracias","au revoir|adiós"],ans:0}
+      ],
+      bonus: ["Se présenter en 5 phrases complètes : nom, âge, ville, langue, ami.","Preséntate en 5 frases completas: nombre, edad, ciudad, idioma, amigo."]
+    }
+  ]
+},
+// ── SEMAINE 2 ─────────────────────────────────────────────────────────────
+{
+  theme: ["La famille et la maison","La familia y la casa"],
+  emoji: "🏠",
+  lessons: [
+    {
+      title: ["Vocabulaire famille","Vocabulario familia"],
+      type: "vocab",
+      vocab: [
+        {cat:"la mare",fr:"la mère",es:"la madre"},
+        {cat:"el pare",fr:"le père",es:"el padre"},
+        {cat:"el germà",fr:"le frère",es:"el hermano"},
+        {cat:"la germana",fr:"la sœur",es:"la hermana"},
+        {cat:"l'avi",fr:"le grand-père",es:"el abuelo"},
+        {cat:"l'àvia",fr:"la grand-mère",es:"la abuela"},
+        {cat:"el fill",fr:"le fils",es:"el hijo"},
+        {cat:"la filla",fr:"la fille",es:"la hija"},
+        {cat:"fill únic",fr:"enfant unique",es:"hijo único"},
+        {cat:"la meva",fr:"ma (fém.)",es:"mi (fem.)"},
+        {cat:"el meu",fr:"mon (masc.)",es:"mi (masc.)"},
+        {cat:"simpàtic/a",fr:"sympa",es:"simpático/a"},
+        {cat:"gran",fr:"grand/e, aîné/e",es:"grande, mayor"},
+        {cat:"petit/a",fr:"petit/e, cadet/te",es:"pequeño/a"},
+        {cat:"es diu",fr:"il/elle s'appelle",es:"se llama"}
+      ],
+      grammar: {
+        title: ["Adjectifs possessifs","Adjetivos posesivos"],
+        rows: [
+          ["el meu / la meva","mon / ma — mi"],
+          ["el teu / la teva","ton / ta — tu"],
+          ["el seu / la seva","son / sa — su"],
+          ["el nostre / la nostra","notre — nuestro/a"],
+          ["el vostre / la vostra","votre — vuestro/a"]
+        ]
+      }
+    },
+    {
+      title: ["Dialogue — La famille d'Aziz","Diálogo — La familia de Aziz"],
+      type: "dialogue",
+      lines: [
+        {who:"brahim",cat:"Aziz, qui és aquella dona ?",fr:"Aziz, qui est cette dame ?",es:"Aziz, ¿quién es esa señora?"},
+        {who:"aziz",cat:"És la meva mare. Es diu Houda.",fr:"C'est ma mère. Elle s'appelle Houda.",es:"Es mi madre. Se llama Houda."},
+        {who:"brahim",cat:"Tens germans ?",fr:"Tu as des frères et sœurs ?",es:"¿Tienes hermanos?"},
+        {who:"aziz",cat:"No, soc fill únic. I tu ?",fr:"Non, je suis enfant unique. Et toi ?",es:"No, soy hijo único. ¿Y tú?"},
+        {who:"brahim",cat:"Jo tinc una germana. Es diu Laia.",fr:"Moi j'ai une sœur. Elle s'appelle Laia.",es:"Yo tengo una hermana. Se llama Laia."},
+        {who:"aziz",cat:"Quants anys té ?",fr:"Quel âge a-t-elle ?",es:"¿Cuántos años tiene?"},
+        {who:"brahim",cat:"Té deu anys. És més gran que jo.",fr:"Elle a dix ans. Elle est plus grande que moi.",es:"Tiene diez años. Es mayor que yo."},
+        {who:"aziz",cat:"La meva mare és molt simpàtica !",fr:"Ma mère est très sympa !",es:"¡Mi madre es muy simpática!"},
+        {who:"brahim",cat:"Sí, és molt bonica !",fr:"Oui, elle est très belle !",es:"¡Sí, es muy guapa!"}
+      ]
+    },
+    {
+      title: ["Quiz semaine 2","Quiz semana 2"],
+      type: "quiz",
+      questions: [
+        {q:"'La mare' signifie ?|¿Qué significa 'la mare'?",opts:["la mère|la madre","le père|el padre","la sœur|la hermana","le frère|el hermano"],ans:0},
+        {q:"Comment dire 'mon frère' en catalan ?|¿Cómo se dice 'mi hermano' en catalán?",opts:["el meu germà","la meva germana","el meu pare","la meva mare"],ans:0},
+        {q:"'Fill únic' signifie ?|¿Qué significa 'fill únic'?",opts:["enfant unique|hijo único","fils aîné|hijo mayor","frère|hermano","cousin|primo"],ans:0},
+        {q:"'La meva mare' signifie ?|¿Qué significa 'la meva mare'?",opts:["ma mère|mi madre","sa mère|su madre","ta mère|tu madre","notre mère|nuestra madre"],ans:0},
+        {q:"'Simpàtic' veut dire ?|¿Qué significa 'simpàtic'?",opts:["sympa|simpático","grand|grande","petit|pequeño","beau|bonito"],ans:0},
+        {q:"'L'àvia' signifie ?|¿Qué significa 'l'àvia'?",opts:["la grand-mère|la abuela","la grand-père|el abuelo","la sœur|la hermana","la mère|la madre"],ans:0},
+        {q:"'És més gran que jo' signifie ?|¿Qué significa 'és més gran que jo'?",opts:["il/elle est plus grand/e que moi|es mayor que yo","il/elle est petit/e|es pequeño/a","j'ai un frère|tengo un hermano","je suis unique|soy único"],ans:0},
+        {q:"Adjectif possessif pour 'ma sœur' (fém.) ?|¿Adjetivo posesivo para 'mi hermana'?",opts:["la meva","el meu","el teu","la teva"],ans:0},
+        {q:"'Es diu' signifie ?|¿Qué significa 'es diu'?",opts:["il/elle s'appelle|se llama","tu t'appelles|te llamas","je m'appelle|me llamo","vous vous appelez|os llamáis"],ans:0},
+        {q:"'El pare' signifie ?|¿Qué significa 'el pare'?",opts:["le père|el padre","la mère|la madre","le grand-père|el abuelo","le fils|el hijo"],ans:0},
+        {q:"Comment dire 'ma grand-mère' ?|¿Cómo se dice 'mi abuela' en catalán?",opts:["la meva àvia","el meu avi","la meva mare","el meu pare"],ans:0},
+        {q:"'Petit' signifie ?|¿Qué significa 'petit'?",opts:["petit/cadet|pequeño","grand/aîné|mayor","sympa|simpático","beau|bonito"],ans:0},
+        {q:"'El nostre' est pour ?|'El nostre' es para?",opts:["notre (masc.)|nuestro","notre (fém.)|nuestra","mon|mi","ton|tu"],ans:0},
+        {q:"'Té deu anys' signifie ?|¿Qué significa 'té deu anys'?",opts:["il/elle a 10 ans|tiene 10 años","j'ai 10 ans|tengo 10 años","tu as 10 ans|tienes 10 años","nous avons 10 ans|tenemos 10 años"],ans:0},
+        {q:"'La germana' signifie ?|¿Qué significa 'la germana'?",opts:["la sœur|la hermana","le frère|el hermano","la fille|la hija","la cousine|la prima"],ans:0}
+      ],
+      bonus: ["Décris ta famille en 6 phrases avec les possessifs (el meu, la meva…)","Describe tu familia en 6 frases con posesivos (el meu, la meva…)"]
+    }
+  ]
+},
+// ── SEMAINE 3 ─────────────────────────────────────────────────────────────
+{
+  theme: ["La platja i l'estiu","La playa y el verano"],
+  emoji: "🏖️",
+  lessons: [
+    {
+      title: ["Vocabulaire plage + verbes","Vocabulario playa + verbos"],
+      type: "vocab",
+      vocab: [
+        {cat:"la platja",fr:"la plage",es:"la playa"},
+        {cat:"el mar",fr:"la mer",es:"el mar"},
+        {cat:"l'arena",fr:"le sable",es:"la arena"},
+        {cat:"el sol",fr:"le soleil",es:"el sol"},
+        {cat:"l'aigua",fr:"l'eau",es:"el agua"},
+        {cat:"càlid/a",fr:"chaud/e (eau/air)",es:"cálido/a"},
+        {cat:"fred/a",fr:"froid/e",es:"frío/a"},
+        {cat:"la pilota",fr:"le ballon",es:"la pelota"},
+        {cat:"l'entrepà",fr:"le sandwich",es:"el bocadillo"},
+        {cat:"anar",fr:"aller",es:"ir"},
+        {cat:"venir",fr:"venir",es:"venir"},
+        {cat:"fer",fr:"faire",es:"hacer"},
+        {cat:"anem",fr:"on y va / allons",es:"vamos"},
+        {cat:"porto",fr:"j'apporte",es:"traigo"},
+        {cat:"a prop",fr:"près",es:"cerca"}
+      ],
+      grammar: {
+        title: ["Verbes anar/venir/fer au présent","Verbos anar/venir/fer en presente"],
+        rows: [
+          ["jo vaig / vinc / faig","je vais / viens / fais"],
+          ["tu vas / véns / fas","tu vas / viens / fais"],
+          ["ell/ella va / ve / fa","il/elle va / vient / fait"],
+          ["nosaltres anem / venim / fem","nous allons / venons / faisons"],
+          ["vosaltres aneu / veniu / feu","vous allez / venez / faites"]
+        ]
+      }
+    },
+    {
+      title: ["Dialogue — Can Pere Antoni","Diálogo — Can Pere Antoni"],
+      type: "dialogue",
+      lines: [
+        {who:"brahim",cat:"Aziz, avui fa molt de calor !",fr:"Aziz, il fait très chaud aujourd'hui !",es:"¡Aziz, hoy hace mucho calor!"},
+        {who:"aziz",cat:"Sí ! Anem a la platja ?",fr:"Oui ! On va à la plage ?",es:"¡Sí! ¿Vamos a la playa?"},
+        {who:"brahim",cat:"Bona idea ! Quina platja ?",fr:"Bonne idée ! Quelle plage ?",es:"¡Buena idea! ¿Qué playa?"},
+        {who:"aziz",cat:"Anem a Can Pere Antoni. És a prop de casa meva.",fr:"On va à Can Pere Antoni. C'est près de chez moi.",es:"Vamos a Can Pere Antoni. Está cerca de mi casa."},
+        {who:"brahim",cat:"Perfecte ! Porto la pilota ?",fr:"Parfait ! J'apporte le ballon ?",es:"¡Perfecto! ¿Traigo la pelota?"},
+        {who:"aziz",cat:"Sí ! I jo porto els entrepans.",fr:"Oui ! Et moi j'apporte les sandwichs.",es:"¡Sí! Y yo traigo los bocadillos."},
+        {who:"brahim",cat:"L'aigua estarà freda ?",fr:"L'eau sera froide ?",es:"¿El agua estará fría?"},
+        {who:"aziz",cat:"No, a l'estiu l'aigua és molt càlida !",fr:"Non, en été l'eau est très chaude !",es:"¡No, en verano el agua está muy caliente!"},
+        {who:"brahim",cat:"M'encanta Palma a l'estiu !",fr:"J'adore Palma en été !",es:"¡Me encanta Palma en verano!"},
+        {who:"aziz",cat:"Jo també ! És el millor lloc del món !",fr:"Moi aussi ! C'est le meilleur endroit du monde !",es:"¡Yo también! ¡Es el mejor lugar del mundo!"}
+      ]
+    },
+    {
+      title: ["Quiz semaine 3","Quiz semana 3"],
+      type: "quiz",
+      questions: [
+        {q:"'La platja' signifie ?|¿Qué significa 'la platja'?",opts:["la plage|la playa","la mer|el mar","le sable|la arena","l'eau|el agua"],ans:0},
+        {q:"'Fa molt de calor' signifie ?|¿Qué significa 'fa molt de calor'?",opts:["il fait très chaud|hace mucho calor","il fait froid|hace frío","il fait beau|hace buen tiempo","il pleut|llueve"],ans:0},
+        {q:"'Jo vaig' est le verbe ?|'Jo vaig' es el verbo?",opts:["anar (aller|ir)","venir","fer (faire|hacer)","portar"],ans:0},
+        {q:"'A prop' signifie ?|¿Qué significa 'a prop'?",opts:["près|cerca","loin|lejos","à gauche|a la izquierda","en bas|abajo"],ans:0},
+        {q:"'L'agua és molt càlida' signifie ?|¿Qué significa 'l'agua és molt càlida'?",opts:["l'eau est très chaude|el agua está muy caliente","l'eau est froide|el agua está fría","la plage est belle|la playa es bonita","le soleil brille|el sol brilla"],ans:0},
+        {q:"Comment dire 'j'apporte' ?|¿Cómo se dice 'traigo' en catalán?",opts:["porto","vaig","faig","vinc"],ans:0},
+        {q:"'El millor lloc' signifie ?|¿Qué significa 'el millor lloc'?",opts:["le meilleur endroit|el mejor lugar","la meilleure plage|la mejor playa","le soleil|el sol","la mer|el mar"],ans:0},
+        {q:"'Nosaltres anem' = ?|'Nosaltres anem' = ?",opts:["nous allons|vamos","vous allez|váis","ils vont|van","j'y vais|voy"],ans:0},
+        {q:"'L'entrepà' signifie ?|¿Qué significa 'l'entrepà'?",opts:["le sandwich|el bocadillo","la plage|la playa","le ballon|la pelota","l'eau|el agua"],ans:0},
+        {q:"'M'encanta Palma' veut dire ?|¿Qué significa 'M'encanta Palma'?",opts:["j'adore Palma|me encanta Palma","Palma est belle|Palma es bonita","je vais à Palma|voy a Palma","je viens de Palma|soy de Palma"],ans:0},
+        {q:"'Fred/a' signifie ?|¿Qué significa 'fred/a'?",opts:["froid/e|frío/a","chaud/e|caliente","beau/belle|bonito/a","grand/e|grande"],ans:0},
+        {q:"Verbe 'fer' à 'jo' ?|Verbo 'fer' en 'jo'?",opts:["faig","fas","fa","fem"],ans:0},
+        {q:"'Bona idea' signifie ?|¿Qué significa 'bona idea'?",opts:["bonne idée|buena idea","bon jour|buen día","belle plage|bonita playa","beau soleil|buen sol"],ans:0},
+        {q:"'El sol' signifie ?|¿Qué significa 'el sol'?",opts:["le soleil|el sol","la mer|el mar","le sable|la arena","l'eau|el agua"],ans:0},
+        {q:"'Perfecte' signifie ?|¿Qué significa 'perfecte'?",opts:["parfait|perfecto","super|genial","merci|gracias","ok|vale"],ans:0}
+      ],
+      bonus: ["Décris une journée à la plage en catalan : 6 phrases minimum.","Describe un día en la playa en catalán: mínimo 6 frases."]
+    }
+  ]
+},
+// ── SEMAINE 4 ─────────────────────────────────────────────────────────────
+{
+  theme: ["L'escola i els amics","La escuela y los amigos"],
+  emoji: "🎒",
+  lessons: [
+    {
+      title: ["Vocabulaire école + matières","Vocabulario escuela + asignaturas"],
+      type: "vocab",
+      vocab: [
+        {cat:"l'escola",fr:"l'école",es:"la escuela"},
+        {cat:"la classe",fr:"la classe",es:"la clase"},
+        {cat:"el mestre",fr:"le maître",es:"el maestro"},
+        {cat:"els deures",fr:"les devoirs",es:"los deberes"},
+        {cat:"les matemàtiques",fr:"les maths",es:"las matemáticas"},
+        {cat:"el català",fr:"le catalan",es:"el catalán"},
+        {cat:"la música",fr:"la musique",es:"la música"},
+        {cat:"les ciències",fr:"les sciences",es:"las ciencias"},
+        {cat:"l'educació física",fr:"l'EPS",es:"la educación física"},
+        {cat:"m'agrada",fr:"j'aime",es:"me gusta"},
+        {cat:"no m'agrada",fr:"je n'aime pas",es:"no me gusta"},
+        {cat:"molt",fr:"beaucoup",es:"mucho"},
+        {cat:"difícil",fr:"difficile",es:"difícil"},
+        {cat:"fàcil",fr:"facile",es:"fácil"},
+        {cat:"ajudar",fr:"aider",es:"ayudar"}
+      ],
+      grammar: {
+        title: ["Verbes agradar/voler/poder","Verbos agradar/voler/poder"],
+        rows: [
+          ["m'agrada","j'aime / me gusta"],
+          ["t'agrada","tu aimes / te gusta"],
+          ["li agrada","il/elle aime / le gusta"],
+          ["vull","je veux / quiero"],
+          ["vols","tu veux / quieres"],
+          ["puc","je peux / puedo"]
+        ]
+      }
+    },
+    {
+      title: ["Dialogue — L'école","Diálogo — La escuela"],
+      type: "dialogue",
+      lines: [
+        {who:"brahim",cat:"Aziz, quina assignatura t'agrada més ?",fr:"Aziz, quelle matière tu préfères ?",es:"Aziz, ¿qué asignatura te gusta más?"},
+        {who:"aziz",cat:"M'agrada molt les matemàtiques i l'educació física !",fr:"J'aime beaucoup les maths et l'EPS !",es:"¡Me gustan mucho las matemáticas y la educación física!"},
+        {who:"brahim",cat:"A mi m'agrada el català i la música !",fr:"Moi j'aime le catalan et la musique !",es:"¡A mí me gustan el catalán y la música!"},
+        {who:"aziz",cat:"No m'agrada gaire les ciències.",fr:"Je n'aime pas trop les sciences.",es:"No me gustan mucho las ciencias."},
+        {who:"brahim",cat:"Jo tampoc ! Són molt difícils.",fr:"Moi non plus ! Elles sont très difficiles.",es:"¡Yo tampoco! Son muy difíciles."},
+        {who:"aziz",cat:"Tens deures avui ?",fr:"Tu as des devoirs aujourd'hui ?",es:"¿Tienes deberes hoy?"},
+        {who:"brahim",cat:"Sí, tinc deures de matemàtiques.",fr:"Oui, j'ai des devoirs de maths.",es:"Sí, tengo deberes de matemáticas."},
+        {who:"aziz",cat:"Vols que t'ajudi ?",fr:"Tu veux que je t'aide ?",es:"¿Quieres que te ayude?"},
+        {who:"brahim",cat:"Sí, gràcies Aziz ! Ets molt bon amic !",fr:"Oui, merci Aziz ! Tu es un très bon ami !",es:"¡Sí, gracias Aziz! ¡Eres un muy buen amigo!"},
+        {who:"aziz",cat:"De res ! Els amics s'ajuden !",fr:"De rien ! Les amis s'entraident !",es:"¡De nada! ¡Los amigos se ayudan!"}
+      ]
+    },
+    {
+      title: ["Quiz semaine 4","Quiz semana 4"],
+      type: "quiz",
+      questions: [
+        {q:"'M'agrada' signifie ?|¿Qué significa 'm'agrada'?",opts:["j'aime|me gusta","je veux|quiero","je peux|puedo","je vais|voy"],ans:0},
+        {q:"'Els deures' signifie ?|¿Qué significa 'els deures'?",opts:["les devoirs|los deberes","les matières|las asignaturas","les élèves|los alumnos","les cours|las clases"],ans:0},
+        {q:"'Difícil' signifie ?|¿Qué significa 'difícil'?",opts:["difficile|difícil","facile|fácil","beau|bonito","grand|grande"],ans:0},
+        {q:"'Vull' vient du verbe ?|'Vull' viene del verbo?",opts:["voler (vouloir|querer)","poder (pouvoir|poder)","agradar (aimer|gustar)","anar (aller|ir)"],ans:0},
+        {q:"'Jo tampoc' signifie ?|¿Qué significa 'jo tampoc'?",opts:["moi non plus|yo tampoco","moi aussi|yo también","moi oui|yo sí","moi je sais|yo sé"],ans:0},
+        {q:"Comment dire 'les mathématiques' ?|¿Cómo se dice 'las matemáticas'?",opts:["les matemàtiques","la música","les ciències","el català"],ans:0},
+        {q:"'Ajudar' signifie ?|¿Qué significa 'ajudar'?",opts:["aider|ayudar","jouer|jugar","manger|comer","parler|hablar"],ans:0},
+        {q:"'Molt' signifie ?|¿Qué significa 'molt'?",opts:["beaucoup|mucho","peu|poco","jamais|nunca","toujours|siempre"],ans:0},
+        {q:"'Ets molt bon amic' signifie ?|¿Qué significa 'ets molt bon amic'?",opts:["tu es un très bon ami|eres un muy buen amigo","je suis ton ami|soy tu amigo","il est sympa|es simpático","merci ami|gracias amigo"],ans:0},
+        {q:"'L'educació física' c'est ?|¿Qué es 'l'educació física'?",opts:["l'EPS|la educación física","les maths|las matemáticas","la musique|la música","les sciences|las ciencias"],ans:0},
+        {q:"'Puc' vient du verbe ?|'Puc' viene del verbo?",opts:["poder (pouvoir|poder)","voler (vouloir|querer)","anar (aller|ir)","fer (faire|hacer)"],ans:0},
+        {q:"'Quina assignatura' signifie ?|¿Qué significa 'quina assignatura'?",opts:["quelle matière|qué asignatura","quelle école|qué escuela","quel devoir|qué deber","quel professeur|qué profesor"],ans:0},
+        {q:"'El mestre' signifie ?|¿Qué significa 'el mestre'?",opts:["le maître|el maestro","l'élève|el alumno","le livre|el libro","le stylo|el bolígrafo"],ans:0},
+        {q:"'Fàcil' signifie ?|¿Qué significa 'fàcil'?",opts:["facile|fácil","difficile|difícil","beau|bonito","petit|pequeño"],ans:0},
+        {q:"'Els amics s'ajuden' signifie ?|¿Qué significa 'els amics s'ajuden'?",opts:["les amis s'entraident|los amigos se ayudan","les amis jouent|los amigos juegan","les amis mangent|los amigos comen","les amis étudient|los amigos estudian"],ans:0}
+      ],
+      bonus: ["Écris tes 3 matières préférées et 2 matières que tu n'aimes pas — en catalan !","Escribe tus 3 asignaturas favoritas y 2 que no te gustan, ¡en catalán!"]
+    }
+  ]
+},
+// ── SEMAINE 5 ─────────────────────────────────────────────────────────────
+{
+  theme: ["El menjar i el restaurant","La comida y el restaurante"],
+  emoji: "🍕",
+  lessons: [
+    {
+      title: ["Vocabulaire nourriture","Vocabulario comida"],
+      type: "vocab",
+      vocab: [
+        {cat:"el menjar",fr:"la nourriture",es:"la comida"},
+        {cat:"el peix",fr:"le poisson",es:"el pescado"},
+        {cat:"la pizza",fr:"la pizza",es:"la pizza"},
+        {cat:"la pasta",fr:"les pâtes",es:"la pasta"},
+        {cat:"el formatge",fr:"le fromage",es:"el queso"},
+        {cat:"les patates",fr:"les pommes de terre",es:"las patatas"},
+        {cat:"el gelat",fr:"la glace",es:"el helado"},
+        {cat:"la xocolata",fr:"le chocolat",es:"el chocolate"},
+        {cat:"de postres",fr:"comme dessert",es:"de postre"},
+        {cat:"menjar",fr:"manger",es:"comer"},
+        {cat:"beure",fr:"boire",es:"beber"},
+        {cat:"vull",fr:"je veux",es:"quiero"},
+        {cat:"tinc gana",fr:"j'ai faim",es:"tengo hambre"},
+        {cat:"fresc/a",fr:"frais/fraîche",es:"fresco/a"},
+        {cat:"excel·lent",fr:"excellent",es:"excelente"}
+      ],
+      grammar: {
+        title: ["Articles définis et indéfinis","Artículos definidos e indefinidos"],
+        rows: [
+          ["el / la / els / les","le / la / les (défini)"],
+          ["un / una / uns / unes","un / une / des (indéfini)"],
+          ["el peix","le poisson (masc.)"],
+          ["la pizza","la pizza (fém.)"],
+          ["els amics","les amis (masc. plur.)"],
+          ["les patates","les pommes de terre (fém. plur.)"]
+        ]
+      }
+    },
+    {
+      title: ["Dialogue — Au restaurant","Diálogo — En el restaurante"],
+      type: "dialogue",
+      lines: [
+        {who:"brahim",cat:"Aziz, tens gana ?",fr:"Aziz, tu as faim ?",es:"Aziz, ¿tienes hambre?"},
+        {who:"aziz",cat:"Sí, tinc molta gana ! Anem a menjar ?",fr:"Oui, j'ai très faim ! On va manger ?",es:"¡Sí, tengo mucha hambre! ¿Vamos a comer?"},
+        {who:"brahim",cat:"Hi ha un bon restaurant aquí a prop.",fr:"Il y a un bon restaurant tout près.",es:"Hay un buen restaurante aquí cerca."},
+        {who:"aziz",cat:"Què serveixen ?",fr:"Qu'est-ce qu'ils servent ?",es:"¿Qué sirven?"},
+        {who:"brahim",cat:"Pizza, pasta i peix fresc de Mallorca !",fr:"Pizza, pâtes et poisson frais de Majorque !",es:"¡Pizza, pasta y pescado fresco de Mallorca!"},
+        {who:"aziz",cat:"M'agrada molt el peix ! Anem !",fr:"J'aime beaucoup le poisson ! Allons-y !",es:"¡Me gusta mucho el pescado! ¡Vamos!"},
+        {who:"brahim",cat:"Perfecte ! Jo vull pizza de formatge.",fr:"Parfait ! Moi je veux une pizza au fromage.",es:"¡Perfecto! Yo quiero pizza de queso."},
+        {who:"aziz",cat:"Jo vull peix amb patates, si us plau.",fr:"Moi je veux du poisson avec des pommes de terre, s'il vous plaît.",es:"Yo quiero pescado con patatas, por favor."},
+        {who:"brahim",cat:"I de postres ?",fr:"Et comme dessert ?",es:"¿Y de postre?"},
+        {who:"aziz",cat:"Una gelat de xocolata !",fr:"Une glace au chocolat !",es:"¡Un helado de chocolate!"},
+        {who:"brahim",cat:"Excel·lent elecció !",fr:"Excellent choix !",es:"¡Excelente elección!"}
+      ]
+    },
+    {
+      title: ["Quiz semaine 5","Quiz semana 5"],
+      type: "quiz",
+      questions: [
+        {q:"'Tinc gana' signifie ?|¿Qué significa 'tinc gana'?",opts:["j'ai faim|tengo hambre","j'ai soif|tengo sed","je veux manger|quiero comer","j'adore|me encanta"],ans:0},
+        {q:"'El peix' signifie ?|¿Qué significa 'el peix'?",opts:["le poisson|el pescado","la pizza|la pizza","les pâtes|la pasta","le fromage|el queso"],ans:0},
+        {q:"'Jo vull' vient du verbe ?|'Jo vull' viene del verbo?",opts:["voler (vouloir|querer)","poder (pouvoir|poder)","anar (aller|ir)","menjar (manger|comer)"],ans:0},
+        {q:"'De postres' signifie ?|¿Qué significa 'de postres'?",opts:["comme dessert|de postre","comme plat|de plato","comme entrée|de entrada","pour boire|para beber"],ans:0},
+        {q:"Article défini masc. sing. en catalan ?|¿Artículo definido masc. sing. en catalán?",opts:["el","la","els","les"],ans:0},
+        {q:"'El gelat de xocolata' signifie ?|¿Qué significa 'el gelat de xocolata'?",opts:["la glace au chocolat|el helado de chocolate","le gâteau au chocolat|el pastel de chocolate","le lait au chocolat|el chocolate con leche","la boisson froide|la bebida fría"],ans:0},
+        {q:"'Fresc' signifie ?|¿Qué significa 'fresc'?",opts:["frais|fresco","chaud|caliente","bon|bueno","grand|grande"],ans:0},
+        {q:"'Menjar' signifie ?|¿Qué significa 'menjar'?",opts:["manger|comer","boire|beber","vouloir|querer","aller|ir"],ans:0},
+        {q:"'La pizza de formatge' contient ?|'La pizza de formatge' contiene?",opts:["fromage|queso","poisson|pescado","chocolat|chocolate","glace|helado"],ans:0},
+        {q:"Article indéfini fém. sing. en catalan ?|¿Artículo indefinido fem. sing. en catalán?",opts:["una","un","unes","uns"],ans:0},
+        {q:"'Excel·lent' signifie ?|¿Qué significa 'excel·lent'?",opts:["excellent|excelente","parfait|perfecto","super|genial","grand|grande"],ans:0},
+        {q:"'Hi ha' signifie ?|¿Qué significa 'hi ha'?",opts:["il y a|hay","il n'y a pas|no hay","je veux|quiero","on va|vamos"],ans:0},
+        {q:"'Beure' signifie ?|¿Qué significa 'beure'?",opts:["boire|beber","manger|comer","vouloir|querer","faire|hacer"],ans:0},
+        {q:"'Les patates' sont des ?|¿Qué son 'les patates'?",opts:["pommes de terre|patatas","poissons|pescados","pizzas|pizzas","gâteaux|pasteles"],ans:0},
+        {q:"'Peix fresc de Mallorca' = ?|¿Qué es 'peix fresc de Mallorca'?",opts:["poisson frais de Majorque|pescado fresco de Mallorca","pizza froide|pizza fría","glace de Majorque|helado de Mallorca","eau fraîche|agua fresca"],ans:0}
+      ],
+      bonus: ["Écris le menu de ton restaurant préféré en catalan (3 plats + 1 dessert).","Escribe el menú de tu restaurante favorito en catalán (3 platos + 1 postre)."]
+    }
+  ]
+},
+// ── SEMAINE 6 ─────────────────────────────────────────────────────────────
+{
+  theme: ["L'esport i l'Aikido","El deporte y el Aikido"],
+  emoji: "🥋",
+  lessons: [
+    {
+      title: ["Vocabulaire sport","Vocabulario deporte"],
+      type: "vocab",
+      vocab: [
+        {cat:"l'esport",fr:"le sport",es:"el deporte"},
+        {cat:"el futbol",fr:"le football",es:"el fútbol"},
+        {cat:"l'aikido",fr:"l'aïkido",es:"el aikido"},
+        {cat:"l'art marcial",fr:"l'art martial",es:"el arte marcial"},
+        {cat:"el dissabte",fr:"le samedi",es:"el sábado"},
+        {cat:"el dilluns",fr:"le lundi",es:"el lunes"},
+        {cat:"el dimecres",fr:"le mercredi",es:"el miércoles"},
+        {cat:"l'entrenament",fr:"l'entraînement",es:"el entrenamiento"},
+        {cat:"faig",fr:"je fais",es:"hago"},
+        {cat:"guanyar",fr:"gagner",es:"ganar"},
+        {cat:"perdre",fr:"perdre",es:"perder"},
+        {cat:"jugar",fr:"jouer",es:"jugar"},
+        {cat:"al principi",fr:"au début",es:"al principio"},
+        {cat:"a les set i quart",fr:"à sept heures et quart",es:"a las siete y cuarto"},
+        {cat:"el vespre",fr:"le soir",es:"la tarde/noche"}
+      ],
+      grammar: {
+        title: ["Adjectifs — accord masc./fém.","Adjetivos — concordancia masc./fem."],
+        rows: [
+          ["difícil / difícil","même forme (invariable)"],
+          ["bo / bona","bon / bonne"],
+          ["petit / petita","petit / petite"],
+          ["fort / forta","fort / forte"],
+          ["ràpid / ràpida","rapide (masc./fém.)"],
+          ["japonès / japonesa","japonais/e"]
+        ]
+      }
+    },
+    {
+      title: ["Dialogue — L'aïkido","Diálogo — El aikido"],
+      type: "dialogue",
+      lines: [
+        {who:"brahim",cat:"Aziz, fas algun esport ?",fr:"Aziz, tu fais un sport ?",es:"Aziz, ¿practicas algún deporte?"},
+        {who:"aziz",cat:"Sí ! Faig aikido els dilluns i dimecres !",fr:"Oui ! Je fais de l'aïkido le lundi et le mercredi !",es:"¡Sí! ¡Hago aikido los lunes y miércoles!"},
+        {who:"brahim",cat:"Aikido ? Què és això ?",fr:"Aïkido ? Qu'est-ce que c'est ?",es:"¿Aikido? ¿Qué es eso?"},
+        {who:"aziz",cat:"És un art marcial japonès. S'aprèn a defensar-se.",fr:"C'est un art martial japonais. On apprend à se défendre.",es:"Es un arte marcial japonés. Se aprende a defenderse."},
+        {who:"brahim",cat:"És difícil ?",fr:"C'est difficile ?",es:"¿Es difícil?"},
+        {who:"aziz",cat:"Al principi sí, però ara m'encanta !",fr:"Au début oui, mais maintenant j'adore !",es:"¡Al principio sí, pero ahora me encanta!"},
+        {who:"brahim",cat:"A quina hora tens entrenament ?",fr:"À quelle heure tu as l'entraînement ?",es:"¿A qué hora tienes el entrenamiento?"},
+        {who:"aziz",cat:"A les set i quart del vespre.",fr:"À sept heures et quart du soir.",es:"A las siete y cuarto de la tarde."},
+        {who:"brahim",cat:"Jo faig futbol els dissabtes.",fr:"Moi je joue au football le samedi.",es:"Yo hago fútbol los sábados."},
+        {who:"aziz",cat:"Genial ! Un dia vinc a veure't jugar !",fr:"Super ! Un jour je viens te voir jouer !",es:"¡Genial! ¡Un día vengo a verte jugar!"},
+        {who:"brahim",cat:"I jo vinc a veure el teu aikido !",fr:"Et moi je viens voir ton aïkido !",es:"¡Y yo vengo a ver tu aikido!"}
+      ]
+    },
+    {
+      title: ["Quiz semaine 6","Quiz semana 6"],
+      type: "quiz",
+      questions: [
+        {q:"'Faig aikido' signifie ?|¿Qué significa 'faig aikido'?",opts:["je fais de l'aïkido|hago aikido","je joue au football|juego al fútbol","je gagne|gano","je perds|pierdo"],ans:0},
+        {q:"'El dilluns' signifie ?|¿Qué significa 'el dilluns'?",opts:["le lundi|el lunes","le samedi|el sábado","le mercredi|el miércoles","le vendredi|el viernes"],ans:0},
+        {q:"'Al principi' signifie ?|¿Qué significa 'al principi'?",opts:["au début|al principio","à la fin|al final","maintenant|ahora","toujours|siempre"],ans:0},
+        {q:"'Guanyar' signifie ?|¿Qué significa 'guanyar'?",opts:["gagner|ganar","perdre|perder","jouer|jugar","courir|correr"],ans:0},
+        {q:"'L'art marcial japonès' = ?|¿Qué es 'l'art marcial japonès'?",opts:["l'art martial japonais|el arte marcial japonés","le sport japonais|el deporte japonés","le jeu japonais|el juego japonés","la danse japonaise|el baile japonés"],ans:0},
+        {q:"'El dissabte' signifie ?|¿Qué significa 'el dissabte'?",opts:["le samedi|el sábado","le dimanche|el domingo","le lundi|el lunes","le vendredi|el viernes"],ans:0},
+        {q:"Adjectif 'bo' au féminin ?|¿Adjetivo 'bo' en femenino?",opts:["bona","bo","bons","bones"],ans:0},
+        {q:"'A les set i quart' = ?|'A les set i quart' = ?",opts:["7h15|las 7 y cuarto","7h30|las 7 y media","7h00|las 7 en punto","7h45|las 7 y cuarenta y cinco"],ans:0},
+        {q:"'Perdre' signifie ?|¿Qué significa 'perdre'?",opts:["perdre|perder","gagner|ganar","jouer|jugar","défendre|defender"],ans:0},
+        {q:"'Vinc a veure't' signifie ?|¿Qué significa 'vinc a veure't'?",opts:["je viens te voir|vengo a verte","je vais te voir|voy a verte","il vient me voir|viene a verme","on se voit|nos vemos"],ans:0},
+        {q:"'L'entrenament' signifie ?|¿Qué significa 'l'entrenament'?",opts:["l'entraînement|el entrenamiento","le sport|el deporte","le match|el partido","le tournoi|el torneo"],ans:0},
+        {q:"'Fort / forta' accordé au féminin ?|¿'Fort' en femenino?",opts:["forta","fort","forts","forte"],ans:0},
+        {q:"'El futbol' s'accorde comment ?|¿Cómo es 'el futbol' en catalán?",opts:["el futbol (masc.)|el fútbol","la futbol (fém.)","els futbols","les futbols"],ans:0},
+        {q:"'Jugar' signifie ?|¿Qué significa 'jugar'?",opts:["jouer|jugar","gagner|ganar","courir|correr","nager|nadar"],ans:0},
+        {q:"'El vespre' signifie ?|¿Qué significa 'el vespre'?",opts:["le soir|la tarde/noche","le matin|la mañana","le midi|el mediodía","la nuit|la noche"],ans:0}
+      ],
+      bonus: ["Décris ton sport ou activité préférée en catalan : 5 phrases avec les jours et heures.","Describe tu deporte o actividad favorita en catalán: 5 frases con días y horas."]
+    }
+  ]
+},
+// ── SEMAINE 7 ─────────────────────────────────────────────────────────────
+{
+  theme: ["La ciutat de Palma","La ciudad de Palma"],
+  emoji: "⛪",
+  lessons: [
+    {
+      title: ["Vocabulaire ville + directions","Vocabulario ciudad + direcciones"],
+      type: "vocab",
+      vocab: [
+        {cat:"la catedral / la Seu",fr:"la cathédrale",es:"la catedral"},
+        {cat:"el castell",fr:"le château",es:"el castillo"},
+        {cat:"el passeig",fr:"la promenade",es:"el paseo"},
+        {cat:"la plaça",fr:"la place",es:"la plaza"},
+        {cat:"el carrer",fr:"la rue",es:"la calle"},
+        {cat:"antic/a",fr:"ancien/ne",es:"antiguo/a"},
+        {cat:"impressionant",fr:"impressionnant",es:"impresionante"},
+        {cat:"rodó/ona",fr:"rond/e",es:"redondo/a"},
+        {cat:"únic/a",fr:"unique",es:"único/a"},
+        {cat:"set-cents",fr:"sept cents",es:"setecientos"},
+        {cat:"a l'esquerra",fr:"à gauche",es:"a la izquierda"},
+        {cat:"a la dreta",fr:"à droite",es:"a la derecha"},
+        {cat:"tot recte",fr:"tout droit",es:"todo recto"},
+        {cat:"ensenyes",fr:"tu montres",es:"me enseñas"},
+        {cat:"viure",fr:"vivre",es:"vivir"}
+      ],
+      grammar: {
+        title: ["Passé composé — introduction","Pasado compuesto — introducción"],
+        rows: [
+          ["he anat","j'ai été / suis allé(e) — he ido"],
+          ["he fet","j'ai fait — he hecho"],
+          ["he vist","j'ai vu — he visto"],
+          ["hem anat","nous sommes allés — hemos ido"],
+          ["has vist","tu as vu — has visto"],
+          ["ha dit","il/elle a dit — ha dicho"]
+        ]
+      }
+    },
+    {
+      title: ["Dialogue — Visite de Palma","Diálogo — Visita de Palma"],
+      type: "dialogue",
+      lines: [
+        {who:"brahim",cat:"Aziz, m'ensenyes Palma ?",fr:"Aziz, tu me montres Palma ?",es:"Aziz, ¿me enseñas Palma?"},
+        {who:"aziz",cat:"Clar ! Per on comencem ?",fr:"Bien sûr ! Par où on commence ?",es:"¡Claro! ¿Por dónde empezamos?"},
+        {who:"brahim",cat:"Vull veure la catedral !",fr:"Je veux voir la cathédrale !",es:"¡Quiero ver la catedral!"},
+        {who:"aziz",cat:"La Seu és molt impressionant ! És molt antiga.",fr:"La Seu est très impressionnante ! Elle est très ancienne.",es:"¡La Seu es muy impresionante! Es muy antigua."},
+        {who:"brahim",cat:"Quants anys té ?",fr:"Elle a combien d'années ?",es:"¿Cuántos años tiene?"},
+        {who:"aziz",cat:"Més de set-cents anys !",fr:"Plus de sept cents ans !",es:"¡Más de setecientos años!"},
+        {who:"brahim",cat:"Increïble ! I aquell castell ?",fr:"Incroyable ! Et ce château ?",es:"¡Increíble! ¿Y ese castillo?"},
+        {who:"aziz",cat:"És el Castell de Bellver. És rodó, és únic al món !",fr:"C'est le Château de Bellver. Il est rond, c'est unique au monde !",es:"Es el Castillo de Bellver. ¡Es redondo, es único en el mundo!"},
+        {who:"brahim",cat:"Palma és una ciutat molt bonica !",fr:"Palma est une très belle ville !",es:"¡Palma es una ciudad muy bonita!"},
+        {who:"aziz",cat:"Sí ! Estic molt content de viure aquí !",fr:"Oui ! Je suis très content de vivre ici !",es:"¡Sí! ¡Estoy muy contento de vivir aquí!"}
+      ]
+    },
+    {
+      title: ["Quiz semaine 7","Quiz semana 7"],
+      type: "quiz",
+      questions: [
+        {q:"'La Seu' est la ?|¿Qué es 'la Seu'?",opts:["cathédrale de Palma|catedral de Palma","château|castillo","plage|playa","rue|calle"],ans:0},
+        {q:"'Rodó' signifie ?|¿Qué significa 'rodó'?",opts:["rond|redondo","carré|cuadrado","grand|grande","ancien|antiguo"],ans:0},
+        {q:"'He anat' signifie ?|¿Qué significa 'he anat'?",opts:["je suis allé(e)|he ido","j'ai fait|he hecho","j'ai vu|he visto","j'ai dit|he dicho"],ans:0},
+        {q:"'Impressionant' signifie ?|¿Qué significa 'impressionant'?",opts:["impressionnant|impresionante","beau|bonito","ancien|antiguo","unique|único"],ans:0},
+        {q:"'Set-cents' = ?|¿Cuánto es 'set-cents'?",opts:["700","600","800","500"],ans:0},
+        {q:"'A l'esquerra' signifie ?|¿Qué significa 'a l'esquerra'?",opts:["à gauche|a la izquierda","à droite|a la derecha","tout droit|todo recto","en haut|arriba"],ans:0},
+        {q:"'He fet' signifie ?|¿Qué significa 'he fet'?",opts:["j'ai fait|he hecho","je fais|hago","je vais faire|voy a hacer","tu fais|haces"],ans:0},
+        {q:"'Antic/a' signifie ?|¿Qué significa 'antic/a'?",opts:["ancien/ne|antiguo/a","nouveau/elle|nuevo/a","beau/belle|bonito/a","grand/e|grande"],ans:0},
+        {q:"'El Castell de Bellver' est célèbre car il est ?|¿Por qué es famoso el Castell de Bellver?",opts:["rond|redondo","carré|cuadrado","très haut|muy alto","très ancien|muy antiguo"],ans:0},
+        {q:"'Viure' signifie ?|¿Qué significa 'viure'?",opts:["vivre|vivir","voir|ver","vouloir|querer","venir|venir"],ans:0},
+        {q:"'Has vist' signifie ?|¿Qué significa 'has vist'?",opts:["tu as vu|has visto","il a vu|ha visto","j'ai vu|he visto","nous avons vu|hemos visto"],ans:0},
+        {q:"'Tot recte' signifie ?|¿Qué significa 'tot recte'?",opts:["tout droit|todo recto","à gauche|a la izquierda","à droite|a la derecha","en arrière|atrás"],ans:0},
+        {q:"'La plaça' signifie ?|¿Qué significa 'la plaça'?",opts:["la place|la plaza","la rue|la calle","le parc|el parque","la promenade|el paseo"],ans:0},
+        {q:"'Únic al món' signifie ?|¿Qué significa 'únic al món'?",opts:["unique au monde|único en el mundo","beau du monde|bonito del mundo","vieux du monde|viejo del mundo","grand du monde|grande del mundo"],ans:0},
+        {q:"'Estic content de viure aquí' = ?|¿Qué significa 'estic content de viure aquí'?",opts:["je suis content de vivre ici|estoy contento de vivir aquí","j'aime cette ville|me gusta esta ciudad","je vais partir|me voy","c'est beau ici|es bonito aquí"],ans:0}
+      ],
+      bonus: ["Décris un monument de Palma en 5 phrases en catalan (avec passé composé si possible !).","Describe un monumento de Palma en 5 frases en catalán (¡con pasado compuesto si puedes!)."]
+    }
+  ]
+},
+// ── SEMAINE 8 ─────────────────────────────────────────────────────────────
+{
+  theme: ["Révision générale + Certificat","Revisión general + Certificado"],
+  emoji: "🏆",
+  lessons: [
+    {
+      title: ["Révision 50 mots","Revisión 50 palabras"],
+      type: "flashcards",
+      words: [
+        {cat:"hola",trans:"bonjour|hola"},{cat:"gràcies",trans:"merci|gracias"},{cat:"si us plau",trans:"s'il te plaît|por favor"},
+        {cat:"adéu",trans:"au revoir|adiós"},{cat:"em dic",trans:"je m'appelle|me llamo"},{cat:"tinc",trans:"j'ai|tengo"},
+        {cat:"la mare",trans:"la mère|la madre"},{cat:"el pare",trans:"le père|el padre"},{cat:"la germana",trans:"la sœur|la hermana"},
+        {cat:"el germà",trans:"le frère|el hermano"},{cat:"la platja",trans:"la plage|la playa"},{cat:"el mar",trans:"la mer|el mar"},
+        {cat:"l'estiu",trans:"l'été|el verano"},{cat:"anem",trans:"allons-y|vamos"},{cat:"porto",trans:"j'apporte|traigo"},
+        {cat:"l'escola",trans:"l'école|la escuela"},{cat:"els deures",trans:"les devoirs|los deberes"},{cat:"m'agrada",trans:"j'aime|me gusta"},
+        {cat:"difícil",trans:"difficile|difícil"},{cat:"ajudar",trans:"aider|ayudar"},{cat:"el menjar",trans:"la nourriture|la comida"},
+        {cat:"el peix",trans:"le poisson|el pescado"},{cat:"el gelat",trans:"la glace|el helado"},{cat:"tinc gana",trans:"j'ai faim|tengo hambre"},
+        {cat:"l'esport",trans:"le sport|el deporte"},{cat:"faig",trans:"je fais|hago"},{cat:"guanyar",trans:"gagner|ganar"},
+        {cat:"el dilluns",trans:"le lundi|el lunes"},{cat:"el dissabte",trans:"le samedi|el sábado"},{cat:"la catedral",trans:"la cathédrale|la catedral"},
+        {cat:"rodó",trans:"rond|redondo"},{cat:"antic",trans:"ancien|antiguo"},{cat:"he anat",trans:"je suis allé|he ido"},
+        {cat:"he fet",trans:"j'ai fait|he hecho"},{cat:"a l'esquerra",trans:"à gauche|a la izquierda"},{cat:"tot recte",trans:"tout droit|todo recto"},
+        {cat:"bon dia",trans:"bonne journée|buenos días"},{cat:"bona tarda",trans:"bon après-midi|buenas tardes"},{cat:"encantat",trans:"enchanté|encantado"},
+        {cat:"la família",trans:"la famille|la familia"},{cat:"l'amic",trans:"l'ami|el amigo"},{cat:"la ciutat",trans:"la ville|la ciudad"},
+        {cat:"bo/bona",trans:"bon/bonne|bueno/buena"},{cat:"gran",trans:"grand|grande"},{cat:"petit",trans:"petit|pequeño"},
+        {cat:"molt",trans:"beaucoup|mucho"},{cat:"també",trans:"aussi|también"},{cat:"tampoc",trans:"non plus|tampoco"},{cat:"genial",trans:"super|genial"}
+      ]
+    },
+    {
+      title: ["Grand dialogue final","Gran diálogo final"],
+      type: "dialogue",
+      lines: [
+        {who:"brahim",cat:"Aziz, quin estiu tan increïble !",fr:"Aziz, quel été incroyable !",es:"¡Aziz, qué verano tan increíble!"},
+        {who:"aziz",cat:"Sí ! He après moltes coses aquest estiu.",fr:"Oui ! J'ai appris plein de choses cet été.",es:"¡Sí! He aprendido muchas cosas este verano."},
+        {who:"brahim",cat:"Has millorat molt el teu català !",fr:"Tu as beaucoup amélioré ton catalan !",es:"¡Has mejorado mucho tu catalán!"},
+        {who:"aziz",cat:"Gràcies, Brahim Díaz ! Tu m'has ajudat molt.",fr:"Merci, Brahim Díaz ! Tu m'as beaucoup aidé.",es:"¡Gracias, Brahim Díaz! Me has ayudado mucho."},
+        {who:"brahim",cat:"Hem anat a la platja, al restaurant, hem visitat Palma…",fr:"On est allés à la plage, au restaurant, on a visité Palma…",es:"Hemos ido a la playa, al restaurante, hemos visitado Palma…"},
+        {who:"aziz",cat:"I hem parlat en català tot el temps !",fr:"Et on a parlé catalan tout le temps !",es:"¡Y hemos hablado en catalán todo el tiempo!"},
+        {who:"brahim",cat:"Quina ha estat la teva activitat preferida ?",fr:"Quelle a été ton activité préférée ?",es:"¿Cuál ha sido tu actividad favorita?"},
+        {who:"aziz",cat:"M'ha encantat l'aikido i la platja de Can Pere Antoni.",fr:"J'ai adoré l'aïkido et la plage de Can Pere Antoni.",es:"Me ha encantado el aikido y la playa de Can Pere Antoni."},
+        {who:"brahim",cat:"I jo he après que tu ets el millor amic del món !",fr:"Et moi j'ai appris que tu es le meilleur ami du monde !",es:"¡Y yo he aprendido que eres el mejor amigo del mundo!"},
+        {who:"aziz",cat:"Jo també, Brahim Díaz ! Fins l'any que ve !",fr:"Moi aussi, Brahim Díaz ! À l'année prochaine !",es:"¡Yo también, Brahim Díaz! ¡Hasta el año que viene!"},
+        {who:"brahim",cat:"Fins aviat, Aziz ! I segueix parlant català !",fr:"À bientôt, Aziz ! Et continue à parler catalan !",es:"¡Hasta pronto, Aziz! ¡Y sigue hablando catalán!"},
+        {who:"aziz",cat:"Sempre ! Palma és la millor ciutat del món !",fr:"Toujours ! Palma est la meilleure ville du monde !",es:"¡Siempre! ¡Palma es la mejor ciudad del mundo!"}
+      ]
+    },
+    {
+      title: ["Grand Quiz Final 30Q","Gran Quiz Final 30P"],
+      type: "final_quiz",
+      questions: [
+        {q:"'Hola' signifie ?|¿Qué significa 'hola'?",opts:["bonjour|hola","au revoir|adiós","merci|gracias","s'il te plaît|por favor"],ans:0},
+        {q:"'La meva germana' = ?|¿Qué es 'la meva germana'?",opts:["ma sœur|mi hermana","mon frère|mi hermano","ma mère|mi madre","mon père|mi padre"],ans:0},
+        {q:"'Tinc vuit anys' = ?|¿Qué es 'tinc vuit anys'?",opts:["j'ai 8 ans|tengo 8 años","j'ai 8 frères|tengo 8 hermanos","je suis 8|soy 8","8 fois|8 veces"],ans:0},
+        {q:"'Anem a la platja' = ?|¿Qué es 'anem a la platja'?",opts:["on va à la plage|vamos a la playa","on va à l'école|vamos al colegio","on mange|comemos","on joue|jugamos"],ans:0},
+        {q:"'M'agrada molt' = ?|¿Qué es 'm'agrada molt'?",opts:["j'aime beaucoup|me gusta mucho","je veux beaucoup|quiero mucho","je vais souvent|voy mucho","je mange beaucoup|como mucho"],ans:0},
+        {q:"'He anat' est au ?|'He anat' está en?",opts:["passé composé|pasado compuesto","présent|presente","futur|futuro","imparfait|imperfecto"],ans:0},
+        {q:"'La Seu' est à ?|¿Dónde está 'la Seu'?",opts:["Palma","Barcelone|Barcelona","Madrid","Valencia"],ans:0},
+        {q:"'El Castell de Bellver' est unique car il est ?|El Castillo de Bellver es único porque es?",opts:["rodó (rond)|redondo","carré|cuadrado","très haut|muy alto","bleu|azul"],ans:0},
+        {q:"'Faig aikido' = ?|¿Qué es 'faig aikido'?",opts:["je fais de l'aïkido|hago aikido","je joue|juego","je mange|como","je vais|voy"],ans:0},
+        {q:"'Tinc gana' = ?|¿Qué es 'tinc gana'?",opts:["j'ai faim|tengo hambre","j'ai soif|tengo sed","j'ai froid|tengo frío","j'ai chaud|tengo calor"],ans:0},
+        {q:"Pronom 'nosaltres' = ?|¿Qué es 'nosaltres'?",opts:["nous|nosotros","vous|vosotros","ils|ellos","je|yo"],ans:0},
+        {q:"'El dissabte' = ?|¿Qué es 'el dissabte'?",opts:["samedi|sábado","lundi|lunes","mercredi|miércoles","vendredi|viernes"],ans:0},
+        {q:"Article défini masc. sing. = ?|¿Artículo definido masc. sing.?",opts:["el","la","un","una"],ans:0},
+        {q:"'Gràcies' = ?|¿Qué es 'gràcies'?",opts:["merci|gracias","bonjour|hola","au revoir|adiós","s'il te plaît|por favor"],ans:0},
+        {q:"'Fill únic' = ?|¿Qué es 'fill únic'?",opts:["enfant unique|hijo único","fils aîné|hijo mayor","grand fils|hijo grande","beau fils|hijastro"],ans:0},
+        {q:"Passé composé de 'fer' à 'jo' ?|¿Pasado compuesto de 'fer' en 'jo'?",opts:["he fet","vaig fer","faig","feia"],ans:0},
+        {q:"'A l'esquerra' = ?|¿Qué es 'a l'esquerra'?",opts:["à gauche|a la izquierda","à droite|a la derecha","tout droit|todo recto","en haut|arriba"],ans:0},
+        {q:"'Bo / bona' — féminin ?|¿'Bo' en femenino?",opts:["bona","bo","bons","bones"],ans:0},
+        {q:"'Ajudar' = ?|¿Qué es 'ajudar'?",opts:["aider|ayudar","manger|comer","jouer|jugar","aller|ir"],ans:0},
+        {q:"'Fa molt de calor' = ?|¿Qué es 'fa molt de calor'?",opts:["il fait très chaud|hace mucho calor","il fait froid|hace frío","il pleut|llueve","il fait beau|hace buen tiempo"],ans:0},
+        {q:"'Porto els entrepans' = ?|¿Qué es 'porto els entrepans'?",opts:["j'apporte les sandwichs|traigo los bocadillos","je mange les sandwichs|como los bocadillos","j'achète|compro","je prends|cojo"],ans:0},
+        {q:"'L'art marcial japonès' = ?|¿Qué es 'l'art marcial japonès'?",opts:["l'art martial japonais|el arte marcial japonés","le sport japonais|el deporte japonés","le jeu japonais|el juego japonés","la danse|el baile"],ans:0},
+        {q:"'Quants anys tens' = ?|¿Qué es 'quants anys tens'?",opts:["quel âge as-tu|cuántos años tienes","comment tu t'appelles|cómo te llamas","d'où es-tu|de dónde eres","tu veux jouer|quieres jugar"],ans:0},
+        {q:"'Viure' = ?|¿Qué es 'viure'?",opts:["vivre|vivir","voir|ver","venir|venir","vouloir|querer"],ans:0},
+        {q:"'Set-cents' = ?|¿Cuánto es 'set-cents'?",opts:["700","500","600","800"],ans:0},
+        {q:"'Jo tampoc' = ?|¿Qué es 'jo tampoc'?",opts:["moi non plus|yo tampoco","moi aussi|yo también","moi oui|yo sí","moi non|yo no"],ans:0},
+        {q:"'El peix fresc' = ?|¿Qué es 'el peix fresc'?",opts:["le poisson frais|el pescado fresco","la glace froide|el helado frío","l'eau fraîche|el agua fresca","le fromage frais|el queso fresco"],ans:0},
+        {q:"'Has millorat molt' = ?|¿Qué es 'has millorat molt'?",opts:["tu as beaucoup amélioré|has mejorado mucho","tu as beaucoup joué|has jugado mucho","tu as beaucoup mangé|has comido mucho","tu as beaucoup couru|has corrido mucho"],ans:0},
+        {q:"'Fins aviat' = ?|¿Qué es 'fins aviat'?",opts:["à bientôt|hasta pronto","au revoir|adiós","bonne nuit|buenas noches","à l'année prochaine|hasta el año que viene"],ans:0},
+        {q:"'La millor ciutat del món' = ?|¿Qué es 'la millor ciutat del món'?",opts:["la meilleure ville du monde|la mejor ciudad del mundo","la plus grande ville|la ciudad más grande","la plus belle plage|la playa más bonita","le meilleur ami|el mejor amigo"],ans:0}
+      ]
+    }
+  ]
+}
+];
+
+// ── RENDER WEEK ───────────────────────────────────────────────────────────
+function renderCurrentWeek() {
+  renderWeekNav();
+  document.getElementById("lang-btn").textContent = LANG==="fr"?"🇫🇷 FR":"🇪🇸 ES";
+  var wk = WEEKS[currentWeek];
+  var wi = currentWeek + 1;
+  var area = document.getElementById("content-area");
+  var html = "<div class='week-header'><div class='palma-deco'>🌊 ☀️ 🌴</div><h2>" + t("Semaine "+wi,"Semana "+wi) + " " + wk.emoji + " — " + t(wk.theme[0],wk.theme[1]) + "</h2><p>3 " + t("leçons","lecciones") + "</p></div>";
+  html += "<div class='lesson-tabs'>";
+  wk.lessons.forEach(function(les,li){
+    var lid="catalan-s"+wi+"-l"+(li+1);
+    var done=getChecked(lid);
+    html += "<button class='lesson-tab"+(li===currentLesson?" active":"")+(done?" done":"")+"' onclick='switchLesson("+li+")'>"+(done?"✅ ":"")+"L"+(li+1)+" "+t(les.title[0],les.title[1])+"</button>";
+  });
+  html += "</div>";
+  wk.lessons.forEach(function(les,li){
+    var lid="catalan-s"+wi+"-l"+(li+1);
+    var done=getChecked(lid);
+    var bon=getBonusUnlocked(wi,li+1);
+    html += "<div class='lesson-panel"+(li===currentLesson?" active":"")+"' id='lesson-panel-"+li+"'>";
+    html += renderLesson(les, currentWeek, li, done, bon, lid);
+    html += "</div>";
+  });
+  area.innerHTML = html;
+  area.querySelectorAll(".lesson-panel").forEach(function(p,i){ p.style.display=i===currentLesson?"block":"none"; });
+}
+
+function renderLesson(les, wi, li, done, bon, lid) {
+  var html = "";
+  if (les.type === "vocab") html += renderVocab(les, wi, li);
+  else if (les.type === "dialogue") html += renderDialogue(les, wi, li);
+  else if (les.type === "quiz" || les.type === "final_quiz") html += renderQuizStart(les, wi, li);
+  else if (les.type === "flashcards") html += renderFlashcards(les, wi, li);
+  if (bon && les.bonus) {
+    html += "<div class='bonus-box visible'><div style='color:#F4A261;font-size:1.2rem;margin-bottom:8px'>🔓 BONUS " + t("DÉBLOQUÉ","DESBLOQUEADO") + " !</div><div style='font-size:1rem;line-height:1.7;color:#fff'>" + t(les.bonus[0],les.bonus[1]) + "</div></div>";
+  }
+  html += "<button class='btn-done"+(done?" checked":"")+"' onclick='markDone(\""+lid+"\")'>"+(done?"✅ "+t("Leçon faite !","¡Lección hecha!"):"✓ "+t("Marquer comme fait","Marcar como hecho"))+"</button>";
+  return html;
+}
+
+function renderVocab(les, wi, li) {
+  var html = "<div class='section-title'>📚 " + t("Vocabulaire","Vocabulario") + "</div>";
+  html += "<div class='vocab-grid'>";
+  les.vocab.forEach(function(v,i){
+    html += "<div class='vocab-card'><button class='vocab-speak' onclick='speakCat(\""+v.cat+"\")'>🔊</button><div class='vocab-cat'>" + v.cat + "</div><div class='vocab-trans'>" + t(v.fr,v.es) + "</div></div>";
+  });
+  html += "</div>";
+  if (les.grammar) {
+    html += "<div class='grammar-box'><div class='grammar-title'>📖 " + t(les.grammar.title[0],les.grammar.title[1]) + "</div><table class='grammar-table'>";
+    les.grammar.rows.forEach(function(r){
+      html += "<tr><td>" + r[0] + " <button class='vocab-speak' style='font-size:.9rem;vertical-align:middle' onclick='speakCat(\""+r[0].replace(/"/g,"'").replace(/\\/g,"")+"\")'>🔊</button></td><td>" + t(r[1].split("|")[0] || r[1], r[1].split("|")[1] || r[1]) + "</td></tr>";
+    });
+    html += "</table></div>";
+  }
+  return html;
+}
+
+function renderDialogue(les, wi, li) {
+  var catLines = les.lines.map(function(l){ return l.cat; });
+  var html = "<div class='dialogue-box'>";
+  html += "<div class='dialogue-controls'><button class='btn-listen-all' onclick='listenAll("+JSON.stringify(catLines)+",0)'>▶ " + t("ÉCOUTER TOUT","ESCUCHAR TODO") + "</button></div>";
+  les.lines.forEach(function(l,i){
+    var trans = t(l.fr, l.es);
+    var who = l.who === "brahim" ? "Brahim Díaz" : "Aziz";
+    html += "<div class='dialogue-line "+(l.who===brahim?"brahim-line":"aziz-line")+"' id='dl-"+wi+"-"+li+"-"+i+"'>";
+    html += "<div class='dl-speaker'>" + who + "</div>";
+    html += "<div class='dl-cat'>" + l.cat + "</div>";
+    html += "<div class='dl-trans' id='dlt-"+wi+"-"+li+"-"+i+"'>" + trans + "</div>";
+    html += "<div class='dl-btns'><button class='btn-speak' onclick='speakCat(\""+l.cat.replace(/"/g,"'")+"\")'>🔊</button><button class='btn-trans' onclick='toggleTrans(\"dlt-"+wi+"-"+li+"-"+i+"\")'>👁️ "+t("Traduction","Traducción")+"</button></div>";
+    html += "</div>";
+  });
+  html += "</div>";
+  return html;
+}
+
+// Fix: define "brahim" string for class comparison
+var brahim = "brahim";
+function toggleTrans(id) {
+  var el = document.getElementById(id);
+  if (el) el.classList.toggle("visible");
+}
+
+function renderFlashcards(les, wi, li) {
+  var html = "<div class='section-title'>⚡ " + t("50 mots — cliquer pour retourner","50 palabras — hacer clic para girar") + "</div>";
+  html += "<div class='flash-grid'>";
+  les.words.forEach(function(w,i){
+    var tr = w.trans.split("|");
+    var trans = LANG==="fr"?tr[0]:(tr[1]||tr[0]);
+    html += "<div class='flash-card' onclick='this.classList.toggle(\"flipped\");speakCat(\""+w.cat+"\")'><div class='flash-cat-word'>"+w.cat+"</div><button style='background:none;border:none;font-size:1rem;cursor:pointer;margin-top:2px' onclick='event.stopPropagation();speakCat(\""+w.cat+"\")'>🔊</button><div class='flash-trans-word'>"+trans+"</div></div>";
+  });
+  html += "</div>";
+  return html;
+}
+
+// ── QUIZ ENGINE ───────────────────────────────────────────────────────────
+function renderQuizStart(les, wi, li) {
+  var isFinal = les.type === "final_quiz";
+  var html = "<div id='quiz-area-"+li+"'>";
+  html += "<div class='char-bubble brahim'><div class='char-avatar'>⚽</div><div class='char-text'><div class='char-name'>Brahim Díaz</div>";
+  html += t("C'est l'heure du quiz ! Brahim Díaz te challenge — montre ce que tu sais !","¡Es la hora del quiz! ¡Brahim Díaz te reta — demuestra lo que sabes!");
+  html += "</div></div>";
+  html += "<button class='btn-primary' onclick='startQuiz("+wi+","+li+")'>" + (isFinal ? "🏆 " : "❓ ") + t("Commencer le quiz ("+les.questions.length+" questions)","Empezar quiz ("+les.questions.length+" preguntas)") + "</button>";
+  html += "</div>";
+  return html;
+}
+
+function startQuiz(wi, li) {
+  var les = WEEKS[wi].lessons[li];
+  quizState = { qs: les.questions, idx: 0, correct: 0, wk: wi, ln: li, isFinal: les.type === "final_quiz" };
+  renderQuestion();
+}
+
+// ── QUIZ OPT AUDIO ────────────────────────────────────────────────────────
+var _quizOptTexts = [], _quizOptIsCAT = [];
+function speakQuizOpt(i) {
+  if (_quizOptIsCAT[i]) speakCat(_quizOptTexts[i]);
+  else speakTrans(_quizOptTexts[i]);
+}
+
+function renderQuestion() {
+  var area = document.getElementById("quiz-area-"+quizState.ln);
+  if (!area) return;
+  if (quizState.idx >= quizState.qs.length) { finishQuiz(); return; }
+  var q = quizState.qs[quizState.idx];
+  var qtext = q.q.split("|"); var qt = LANG==="fr"?qtext[0]:qtext[1];
+
+  // Fisher-Yates shuffle of option indices
+  var indices = [];
+  for (var k = 0; k < q.opts.length; k++) indices.push(k);
+  for (var k = indices.length - 1; k > 0; k--) {
+    var j = Math.floor(Math.random() * (k + 1));
+    var tmp = indices[k]; indices[k] = indices[j]; indices[j] = tmp;
+  }
+  quizState.shuffledOpts = indices;
+  _quizOptTexts = []; _quizOptIsCAT = [];
+
+  var html = "<div class='quiz-prog'>" + t("Question","Pregunta") + " " + (quizState.idx+1) + "/" + quizState.qs.length + " &nbsp;✅ " + quizState.correct + "</div>";
+  html += "<div class='quiz-q'><div class='quiz-text'>" + qt + "</div>";
+  html += "<div class='quiz-opts'>";
+  indices.forEach(function(origIdx, displayPos) {
+    var o = q.opts[origIdx];
+    var isCat = o.indexOf("|") < 0;
+    var otext = o.split("|"); var ot = LANG==="fr" ? otext[0] : (otext[1] || otext[0]);
+    _quizOptTexts[displayPos] = ot;
+    _quizOptIsCAT[displayPos] = isCat;
+    html += "<button class='quiz-opt' onclick='speakQuizOpt("+displayPos+");answerQuiz("+displayPos+")'>" + ot + "</button>";
+  });
+  html += "</div></div><div class='feedback' id='q-fb'></div>";
+  area.innerHTML = html;
+}
+
+function answerQuiz(displayPos) {
+  var origIdx = quizState.shuffledOpts[displayPos];
+  var q = quizState.qs[quizState.idx];
+  var correct = origIdx === q.ans;
+  var correctDisplayPos = quizState.shuffledOpts.indexOf(q.ans);
+  var fb = document.getElementById("q-fb");
+  var opts = document.querySelectorAll(".quiz-opt");
+  opts.forEach(function(o,i){ o.disabled=true; if(i===correctDisplayPos) o.classList.add("correct"); else if(i===displayPos) o.classList.add("wrong"); });
+  if (correct) {
+    quizState.correct++;
+    speakCat(["Molt bé !","Perfecte !","Excel·lent !","Fantàstic !"][quizState.idx%4]);
+    if(fb){ fb.className="feedback good"; fb.textContent = "⚽ Brahim Díaz : " + t(["Excellent !","Parfait Aziz !","Très bien !","Fantastique !"][quizState.idx%4],["¡Excelente!","¡Perfecto Aziz!","¡Muy bien!","¡Fantástico!"][quizState.idx%4]) + " ✅"; }
+  } else {
+    var correctOpt = q.opts[q.ans].split("|"); var co = LANG==="fr"?correctOpt[0]:(correctOpt[1]||correctOpt[0]);
+    if(fb){ fb.className="feedback bad"; fb.textContent = t("Gairebé Aziz ! La bonne réponse est : ","¡Casi Aziz! La respuesta correcta es: ") + co; }
+  }
+  setTimeout(function(){ quizState.idx++; renderQuestion(); }, 2000);
+}
+
+function finishQuiz() {
+  var area = document.getElementById("quiz-area-"+quizState.ln);
+  if (!area) return;
+  var s=quizState.correct, tot=quizState.qs.length, pct=Math.round(s/tot*100);
+  var wi=quizState.wk+1, li=quizState.ln+1;
+  if(pct>=80) setBonusUnlocked(wi,li);
+  var medal=pct>=80?"🏆":pct>=60?"⭐⭐":"⭐";
+  var html="<div style='text-align:center;padding:16px'><div style='font-size:3rem'>"+medal+"</div>";
+  html+="<div style='font-size:1.8rem;color:#F4A261;margin:10px 0'>"+s+" / "+tot+" ("+pct+"%)</div>";
+  if (quizState.isFinal) {
+    if (s>=27) {
+      launchConfetti();
+      html+="<div style='font-size:1.2rem;color:#F4A261;border:2px solid #F4A261;border-radius:12px;padding:12px;margin:10px 0'>🏆 "+t("CAMPIÓ DE CATALÀ ! Nivel A2 aconseguit !","¡CAMPIÓ DE CATALÀ! ¡Nivel A2 conseguido!")+"</div>";
+      html+="<button class='btn-primary' onclick='showCertificate()'>🎓 "+t("Mon certificat","Mi certificado")+"</button>";
+    } else if (s>=20) {
+      html+="<div style='font-size:1.1rem;color:#0077B6;border:2px solid #0077B6;border-radius:12px;padding:12px;margin:10px 0'>⭐⭐⭐ "+t("EXPERT ! Encore un peu !","¡EXPERTO! ¡Un poco más!")+"</div>";
+    } else {
+      html+="<div style='color:#aaa;font-size:1rem;margin:10px 0'>"+t("Revois les semaines avec le moins de ✅ puis retente !","¡Repasa las semanas con menos ✅ y vuelve a intentarlo!")+"</div>";
+    }
+  } else if (pct>=80) {
+    var les=WEEKS[quizState.wk].lessons[quizState.ln];
+    html+="<div style='background:rgba(244,162,97,.1);border:2px solid #F4A261;border-radius:14px;padding:14px;margin:12px 0;text-align:left'><div style='color:#F4A261;font-size:1.2rem;margin-bottom:8px'>🔓 BONUS "+t("DÉBLOQUÉ","DESBLOQUEADO")+" !</div><div style='font-size:1rem;line-height:1.7;color:#fff'>"+(les.bonus?t(les.bonus[0],les.bonus[1]):"")+"</div></div>";
+  } else {
+    html+="<div style='color:#aaa;font-size:1rem'>⚽ Brahim Díaz : "+t("Gairebé Aziz ! Encore un peu !","¡Casi Aziz! ¡Un poco más!")+"</div>";
+  }
+  html+="<div style='margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap'>";
+  html+="<button class='btn-primary' onclick='startQuiz("+quizState.wk+","+quizState.ln+")'>🔄 "+t("Recommencer","Reintentar")+"</button>";
+  html+="<button class='btn-primary' onclick='renderCurrentWeek()'>← "+t("Retour","Volver")+"</button>";
+  html+="</div></div>";
+  area.innerHTML=html;
+}
+
+// ── CERTIFICATE ───────────────────────────────────────────────────────────
+function showCertificate() {
+  var html="<div style='text-align:center'><div style='font-size:3rem'>🏆</div>";
+  html+="<h2 style='color:#F4A261;font-size:1.7rem;margin:10px 0'>CAMPIÓ DE CATALÀ</h2>";
+  html+="<div class='cert-inner'>";
+  html+="<div style='color:#aaa;font-size:.9rem'>" + t("Ce certificat est décerné à","Este certificado se otorga a") + "</div>";
+  html+="<div style='font-size:2rem;color:#0077B6;margin:10px 0'>🌊 AZIZ 🌊</div>";
+  html+="<div style='color:#fff;font-size:1.1rem'>Nivell A2 Català</div>";
+  html+="<div style='color:#aaa;font-size:.9rem;margin:6px 0'>DAK Summer a Palma — Estiu 2026</div>";
+  html+="<div style='color:#F4A261;font-size:1rem;margin-top:10px'>⚽ Brahim Díaz & Aziz — Palma de Mallorca 🌴</div>";
+  html+="</div>";
+  html+="<button class='btn-primary' style='margin-top:14px' onclick='closeModal(\"cert-modal\")'>"+t("Super !","¡Genial!")+"</button></div>";
+  document.getElementById("cert-inner").innerHTML=html;
+  document.getElementById("cert-modal").classList.add("active");
+  launchConfetti();
+}
+
+// ── WEEK NAV ──────────────────────────────────────────────────────────────
+function renderWeekNav() {
+  var nav=document.getElementById("week-nav"); nav.innerHTML="";
+  for(var i=0;i<8;i++){
+    var done=getChecked("catalan-s"+(i+1)+"-l1")&&getChecked("catalan-s"+(i+1)+"-l2")&&getChecked("catalan-s"+(i+1)+"-l3");
+    var btn=document.createElement("button");
+    btn.className="week-btn"+(i===currentWeek?" active":"")+(done?" done":"");
+    btn.textContent=(done?"✅ ":"")+"S"+(i+1);
+    btn.onclick=(function(idx){return function(){currentWeek=idx;currentLesson=0;renderCurrentWeek();};})(i);
+    nav.appendChild(btn);
+  }
+}
+
+function switchLesson(l){ currentLesson=l; renderCurrentWeek(); }
+function markDone(id){ setChecked(id); showToast("⭐ "+t("Leçon terminée ! Bravo Aziz !","¡Lección terminada! ¡Bravo Aziz!")); renderCurrentWeek(); }
+function closeModal(id){ document.getElementById(id).classList.remove("active"); }
+
+function showToast(msg){
+  var el=document.createElement("div");
+  el.style.cssText="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#0077B6,#C0392B);color:#fff;padding:12px 22px;border-radius:14px;font-family:'Fredoka One',cursive;font-size:1.1rem;z-index:9998;box-shadow:0 4px 20px rgba(0,0,0,.5);text-align:center;max-width:90vw";
+  el.textContent=msg; document.body.appendChild(el);
+  setTimeout(function(){el.remove();},3000);
+}
+
+function launchConfetti(){
+  var c=["#0077B6","#F4A261","#C0392B","#27ae60","#fff","#FFD700"];
+  for(var i=0;i<80;i++){
+    (function(j){setTimeout(function(){
+      var el=document.createElement("div"); el.className="confetti-p";
+      el.style.cssText="left:"+(Math.random()*100)+"vw;top:-20px;background:"+c[j%c.length]+";width:"+(5+Math.random()*9)+"px;height:"+(5+Math.random()*9)+"px;border-radius:"+(Math.random()>.5?"50%":"2px")+";animation-duration:"+(2.5+Math.random()*2)+"s";
+      document.body.appendChild(el); setTimeout(function(){el.remove();},5000);
+    },j*35);})(i);
+  }
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────────
+document.getElementById("lang-btn").textContent=LANG==="fr"?"🇫🇷 FR":"🇪🇸 ES";
+renderCurrentWeek();
+</script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js");</script>
+</body>
+</html>

@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⛏️ Maths — Steve & Jay</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#56C02B">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Fredoka One",cursive;background:#0a1a0a;color:#fff;min-height:100vh;overflow-x:hidden;padding-bottom:70px}
+.pixel{position:fixed;pointer-events:none;z-index:0;image-rendering:pixelated;animation:pixdrift var(--d,8s) linear infinite}
+@keyframes pixdrift{0%{transform:translateY(110vh) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-20px) rotate(360deg);opacity:0}}
+.top-bar{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(10,26,10,.96);border-bottom:3px solid #56C02B;backdrop-filter:blur(6px)}
+.btn-home{background:linear-gradient(135deg,#1B5E20,#56C02B);color:#fff;border:none;border-radius:12px;padding:9px 16px;font-family:"Fredoka One",cursive;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+.page-title{font-size:1.1rem;color:#56C02B;text-shadow:0 0 10px #56C02B80;flex:1;padding:0 8px;text-align:center}
+.btn-lang{background:linear-gradient(135deg,#1565C0,#00E5FF);color:#fff;border:none;border-radius:12px;padding:9px 16px;font-family:"Fredoka One",cursive;font-size:1rem;cursor:pointer}
+.week-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:12px;position:relative;z-index:1}
+.week-btn{background:rgba(255,255,255,.07);border:2px solid rgba(86,192,43,.3);border-radius:12px;padding:10px 14px;font-family:"Fredoka One",cursive;font-size:1rem;color:#aaa;cursor:pointer;transition:all .25s;min-width:52px}
+.week-btn.active{background:linear-gradient(135deg,#1B5E20,#56C02B);color:#fff;border-color:#56C02B;box-shadow:0 0 16px #56C02B50}
+.week-btn.done{border-color:#FFD700;color:#FFD700}
+.content{max-width:780px;margin:0 auto;padding:10px 14px;position:relative;z-index:1}
+.week-header{background:linear-gradient(135deg,rgba(21,101,192,.3),rgba(86,192,43,.15));border:2px solid rgba(86,192,43,.4);border-radius:18px;padding:18px;margin-bottom:14px;text-align:center}
+.week-header h2{font-size:1.6rem;color:#56C02B;margin-bottom:4px}
+.week-header p{font-size:1.05rem;color:#aaa}
+.lesson-tabs{display:flex;gap:8px;margin-bottom:14px}
+.lesson-tab{flex:1;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 6px;font-family:"Fredoka One",cursive;font-size:.9rem;color:#aaa;cursor:pointer;text-align:center;transition:all .25s}
+.lesson-tab.active{background:linear-gradient(135deg,#1B5E20,#1565C080);color:#fff;border-color:#56C02B}
+.lesson-tab.done{border-color:#FFD700;color:#FFD700}
+.lesson-panel{display:none}
+.lesson-panel.active{display:block}
+.char-bubble{display:flex;align-items:flex-start;gap:12px;border-radius:18px;padding:16px;margin-bottom:14px;border:2px solid}
+.char-bubble.steve{background:rgba(86,192,43,.1);border-color:#56C02B50}
+.char-bubble.jay{background:rgba(21,101,192,.15);border-color:#1565C050}
+.char-avatar{font-size:2.6rem;line-height:1;flex-shrink:0}
+.char-text{font-size:1.1rem;color:#fff;line-height:1.5}
+.char-name{font-size:.85rem;color:#FFD700;margin-bottom:4px}
+.ex-box{background:rgba(255,255,255,.05);border:2px solid rgba(86,192,43,.25);border-radius:16px;padding:18px;margin-bottom:14px;text-align:center}
+.ex-problem{font-size:1.8rem;color:#fff;margin-bottom:14px;min-height:2.5rem;letter-spacing:1px;line-height:1.4}
+.ex-answer-display{background:#0a1a0a;border:3px solid #56C02B;border-radius:12px;padding:12px 18px;font-size:2rem;color:#56C02B;min-height:3rem;margin-bottom:12px;min-width:160px;display:inline-block;letter-spacing:4px}
+.numpad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;margin:0 auto}
+.np-btn{background:linear-gradient(135deg,#1B5E20,#2E7D32);border:2px solid #56C02B50;border-radius:10px;padding:14px;font-family:"Fredoka One",cursive;font-size:1.4rem;color:#fff;cursor:pointer;transition:all .2s;user-select:none}
+.np-btn:active{transform:scale(.93);background:linear-gradient(135deg,#56C02B,#1B5E20)}
+.np-btn.del{background:linear-gradient(135deg,#7B1818,#C62828)}
+.np-btn.ok{background:linear-gradient(135deg,#1565C0,#00E5FF);grid-column:span 2}
+.timer-bar{height:10px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.timer-fill{height:100%;background:linear-gradient(90deg,#56C02B,#FFD700);border-radius:6px;transition:width .1s linear}
+.timer-fill.warn{background:linear-gradient(90deg,#FFD700,#F44336)}
+.feedback{font-size:1.15rem;padding:10px;border-radius:12px;margin:10px 0;display:none;text-align:center;line-height:1.4}
+.feedback.good{background:rgba(86,192,43,.2);color:#56C02B;border:2px solid #56C02B;display:block;animation:flashG .4s}
+.feedback.bad{background:rgba(244,67,54,.15);color:#FF8A80;border:2px solid #F44336;display:block;animation:shakeX .4s}
+@keyframes flashG{0%,100%{background:rgba(86,192,43,.2)}50%{background:rgba(86,192,43,.5)}}
+@keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.ex-progress{font-size:1rem;color:#aaa;margin-bottom:8px;text-align:center}
+.mc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.mc-opt{background:rgba(255,255,255,.07);border:2px solid rgba(86,192,43,.3);border-radius:12px;padding:14px;font-family:"Fredoka One",cursive;font-size:1.2rem;cursor:pointer;color:#fff;transition:all .2s;text-align:center}
+.mc-opt:hover{background:rgba(86,192,43,.12);border-color:#56C02B}
+.mc-opt.correct{background:rgba(86,192,43,.3);border-color:#56C02B;animation:flashG .4s}
+.mc-opt.wrong{background:rgba(244,67,54,.2);border-color:#F44336;animation:shakeX .4s}
+.btn-primary{display:inline-block;background:linear-gradient(135deg,#1565C0,#56C02B);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-family:"Fredoka One",cursive;font-size:1.1rem;cursor:pointer;margin:8px 4px;transition:all .25s}
+.btn-primary:hover{transform:scale(1.04);box-shadow:0 4px 18px rgba(86,192,43,.4)}
+.btn-done{display:block;width:100%;background:linear-gradient(135deg,#1B5E20,#56C02B);color:#fff;border:none;border-radius:14px;padding:14px;font-family:"Fredoka One",cursive;font-size:1.2rem;cursor:pointer;margin-top:18px;transition:all .3s}
+.btn-done.checked{background:linear-gradient(135deg,#388E3C,#1B5E20);cursor:default}
+.bonus-box{background:linear-gradient(135deg,rgba(255,215,0,.08),rgba(21,101,192,.08));border:2px solid #FFD700;border-radius:16px;padding:16px;margin-top:14px;display:none}
+.bonus-box.visible{display:block}
+.fraction-visual{display:flex;gap:4px;margin:10px auto;justify-content:center;flex-wrap:wrap}
+.frac-cell{width:38px;height:38px;border:2px solid #56C02B;border-radius:6px}
+.frac-cell.filled{background:#56C02B}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.active{display:flex}
+.modal-box{background:linear-gradient(135deg,#0a1a0a,#1a2a0a);border:3px solid #56C02B;border-radius:22px;padding:24px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:12px;right:16px;background:none;border:none;color:#aaa;font-size:1.6rem;cursor:pointer}
+.cert-inner{background:rgba(255,255,255,.05);border:3px solid #FFD700;border-radius:18px;padding:24px;margin:14px 0;box-shadow:0 0 30px rgba(255,215,0,.3)}
+.confetti-p{position:fixed;pointer-events:none;z-index:9999;border-radius:2px;animation:cffall 3s ease-in forwards}
+@keyframes cffall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.decomp-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.decomp-box{background:#0a1a0a;border:3px solid rgba(86,192,43,.35);border-radius:10px;padding:8px 14px;font-size:1.9rem;color:#56C02B;min-width:54px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.decomp-box.active{border-color:#FFD700;background:rgba(255,215,0,.1);box-shadow:0 0 12px rgba(255,215,0,.35)}
+.decomp-box.correct{border-color:#56C02B;background:rgba(86,192,43,.22);animation:flashG .4s}
+.decomp-box.wrong{border-color:#F44336;background:rgba(244,67,54,.18);animation:shakeX .4s}
+.decomp-lbl{font-size:.95rem;color:#aaa;white-space:nowrap}
+.colops-wrap{display:inline-block;border:2px solid rgba(86,192,43,.3);border-radius:16px;padding:16px 20px;background:rgba(0,0,0,.25);margin-bottom:12px}
+.colops-grid{display:grid;grid-template-columns:2.4rem repeat(4,2.6rem);gap:3px;text-align:center;align-items:center}
+.op-carry{font-size:.8rem;color:#FFD700;font-family:"Fredoka One",cursive;min-height:1.1rem;line-height:1.1rem}
+.op-digit{font-size:1.8rem;color:#fff;padding:2px 0}
+.op-sign{font-size:1.8rem;color:#00E5FF}
+.colops-line{height:3px;background:rgba(86,192,43,.45);border-radius:2px;margin:4px 0}
+.numpad3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:240px;margin:0 auto}
+@media(max-width:480px){.mc-opts{grid-template-columns:1fr}.ex-problem{font-size:1.4rem}.numpad{max-width:260px}.lesson-tab{font-size:.8rem;padding:10px 4px}.decomp-box{font-size:1.4rem;min-width:42px;padding:6px 10px}.colops-grid{grid-template-columns:2rem repeat(4,2.2rem)}.op-digit{font-size:1.5rem}}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html" class="btn-home">🏠 Accueil</a>
+  <div class="page-title" id="page-title">⛏️ MATHS — STEVE &amp; JAY</div>
+  <button class="btn-lang" id="lang-btn" onclick="toggleLang()">🇫🇷 FR</button>
+</div>
+
+<div class="week-nav" id="week-nav"></div>
+<div class="content" id="content-area"></div>
+
+<div class="modal-overlay" id="cert-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('cert-modal')">✕</button>
+    <div id="cert-inner"></div>
+  </div>
+</div>
+
+<script>
+// ── LANG ──────────────────────────────────────────────────────────────────
+var LANG = localStorage.getItem("aziz-lang") || "fr";
+function toggleLang() {
+  LANG = LANG === "fr" ? "es" : "fr";
+  localStorage.setItem("aziz-lang", LANG);
+  document.getElementById("lang-btn").textContent = LANG === "fr" ? "🇫🇷 FR" : "🇪🇸 ES";
+  renderCurrentWeek();
+}
+function t(fr, es) { return LANG === "es" ? es : fr; }
+
+// ── PIXELS ────────────────────────────────────────────────────────────────
+(function() {
+  var cols = ["#56C02B","#1565C0","#FFD700","#2E7D32","#0D47A1","#00E5FF"];
+  for (var i = 0; i < 28; i++) {
+    var el = document.createElement("div");
+    el.className = "pixel";
+    var sz = (8 + Math.floor(Math.random()*12)) + "px";
+    el.style.cssText = "width:"+sz+";height:"+sz+";background:"+cols[i%cols.length]+";left:"+(Math.random()*100)+"vw;top:"+(Math.random()*100)+"vh;--d:"+(6+Math.random()*10)+"s;animation-delay:"+(Math.random()*8)+"s;opacity:.12";
+    document.body.appendChild(el);
+  }
+})();
+
+// ── STORAGE ───────────────────────────────────────────────────────────────
+function getChecked(id) { return !!localStorage.getItem("aziz-" + id); }
+function setChecked(id) { localStorage.setItem("aziz-" + id, "1"); }
+function getBonusUnlocked(wk, ln) { return !!localStorage.getItem("aziz-maths-bonus-w" + wk + "l" + ln); }
+function setBonusUnlocked(wk, ln) { localStorage.setItem("aziz-maths-bonus-w" + wk + "l" + ln, "1"); }
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+var currentWeek = 0;
+var currentLesson = 0;
+var exState = { items:[], idx:0, correct:0, wk:0, ln:0, timed:false, timePerQ:0, isFinal:false };
+var npInput = "";
+var npActive = false;
+var divPhase = "q"; var divQ = ""; var divR = "";
+var timerID = null;
+
+// ── WEEK DATA ─────────────────────────────────────────────────────────────
+var WEEKS = [
+  {
+    theme: ["Numération & Opérations (révision)","Numeración & Operaciones (repaso)"],
+    lessons: [
+      { char:"steve",
+        intro: ["Steve : Aziz ! Dans ma mine j'ai trouvé 9 847 diamants ! Tu sais lire ce nombre ?",
+                "Steve: ¡Aziz! ¡En mi mina encontré 9 847 diamantes! ¿Sabes leer este número?"],
+        title: ["Numération jusqu'à 10 000","Numeración hasta 10 000"],
+        type:"numeration", count:10, timed:true, timePerQ:60 },
+      { char:"jay",
+        intro: ["Jay : Un ninja calcule à la vitesse de l'éclair ! 4 567 + 2 834 = ? Tu as 15 secondes !",
+                "Jay: ¡Un ninja calcula a la velocidad del rayo! ¿4 567 + 2 834 = ? ¡Tienes 15 segundos!"],
+        title: ["Additions & soustractions","Sumas & restas"],
+        type:"addsub", count:20, timed:true, timePerQ:45 },
+      { char:"steve",
+        intro: ["Steve : Quiz de la semaine 1 ! Numération + additions + soustractions !",
+                "Steve: ¡Quiz de la semana 1! ¡Numeración + sumas + restas!"],
+        title: ["Quiz semaine 1","Quiz semana 1"],
+        type:"quiz_s1", count:20 }
+    ]
+  },
+  {
+    theme: ["Multiplication & Division (révision)","Multiplicación & División (repaso)"],
+    lessons: [
+      { char:"jay",
+        intro: ["Jay : Tables de multiplication — vitesse ninja ! Chaque table en moins de 60 secondes !",
+                "Jay: ¡Tablas de multiplicar — velocidad ninja! ¡Cada tabla en menos de 60 segundos!"],
+        title: ["Tables ×1 à ×10","Tablas ×1 a ×10"],
+        type:"tables", count:50, timed:true, timePerQ:20 },
+      { char:"steve",
+        intro: ["Steve : J'ai 47 blocs à partager entre 5 coffres. Combien dans chaque coffre ? Et il reste combien ?",
+                "Steve: Tengo 47 bloques para repartir entre 5 cofres. ¿Cuántos en cada cofre? ¿Y cuántos sobran?"],
+        title: ["Division avec reste","División con resto"],
+        type:"division", count:15, timed:true, timePerQ:45 },
+      { char:"jay",
+        intro: ["Jay : Quiz semaine 2 ! Multiplication et division — allez champion !",
+                "Jay: ¡Quiz semana 2! ¡Multiplicación y división — venga campeón!"],
+        title: ["Quiz semaine 2","Quiz semana 2"],
+        type:"quiz_s2", count:20 }
+    ]
+  },
+  {
+    theme: ["Multiplication posée","Multiplicación escrita"],
+    lessons: [
+      { char:"steve",
+        intro: ["Steve : Multiplication posée par 1 chiffre ! Exemple : 234 × 6 = ?",
+                "Steve: ¡Multiplicación escrita por 1 cifra! Ejemplo: 234 × 6 = ?"],
+        title: ["× 1 chiffre","× 1 cifra"],
+        type:"mult1", count:12 },
+      { char:"jay",
+        intro: ["Jay : Maintenant × 2 chiffres ! Exemple : 34 × 23 = ? Pose bien le calcul !",
+                "Jay: ¡Ahora × 2 cifras! Ejemplo: 34 × 23 = ? ¡Escribe bien la operación!"],
+        title: ["× 2 chiffres","× 2 cifras"],
+        type:"mult2", count:10 },
+      { char:"steve",
+        intro: ["Steve : Problèmes Minecraft ! 145 blocs × 8 rangées = ? C'est l'heure du quiz !",
+                "Steve: ¡Problemas Minecraft! ¿145 bloques × 8 filas = ? ¡Es la hora del quiz!"],
+        title: ["Quiz + Problèmes","Quiz + Problemas"],
+        type:"quiz_s3", count:15 }
+    ]
+  },
+  {
+    theme: ["Division posée","División escrita"],
+    lessons: [
+      { char:"jay",
+        intro: ["Jay : Division posée par 1 chiffre ! Exemple : 456 ÷ 4 = ?",
+                "Jay: ¡División escrita por 1 cifra! Ejemplo: 456 ÷ 4 = ?"],
+        title: ["÷ 1 chiffre","÷ 1 cifra"],
+        type:"div1", count:12, timed:true, timePerQ:45 },
+      { char:"steve",
+        intro: ["Steve : Division par 2 chiffres ! Exemple : 756 ÷ 12 = ? Plus dur mais tu peux !",
+                "Steve: ¡División por 2 cifras! Ejemplo: 756 ÷ 12 = ? ¡Más difícil pero puedes!"],
+        title: ["÷ 2 chiffres","÷ 2 cifras"],
+        type:"div2", count:10, timed:true, timePerQ:45 },
+      { char:"jay",
+        intro: ["Jay : 324 diamants ÷ 6 ninjas = ? Résous les problèmes et le quiz !",
+                "Jay: ¿324 diamantes ÷ 6 ninjas = ? ¡Resuelve los problemas y el quiz!"],
+        title: ["Quiz + Problèmes","Quiz + Problemas"],
+        type:"quiz_s4", count:15 }
+    ]
+  },
+  {
+    theme: ["Fractions","Fracciones"],
+    lessons: [
+      { char:"steve",
+        intro: ["Steve : Les fractions ! 1/2 d'une pizza, 3/4 d'un bloc d'or — tu visualises ?",
+                "Steve: ¡Las fracciones! 1/2 de una pizza, 3/4 de un bloque de oro — ¿lo visualizas?"],
+        title: ["Fractions simples","Fracciones simples"],
+        type:"frac1", count:12 },
+      { char:"jay",
+        intro: ["Jay : Compare les fractions ! 1/2 vs 1/4 — qui est plus grand ? Fractions équivalentes !",
+                "Jay: ¡Compara las fracciones! 1/2 vs 1/4 — ¿cuál es mayor? ¡Fracciones equivalentes!"],
+        title: ["Comparer des fractions","Comparar fracciones"],
+        type:"frac2", count:10 },
+      { char:"steve",
+        intro: ["Steve : 3/4 de 24 blocs = ? Résous ces problèmes de fractions !",
+                "Steve: ¿3/4 de 24 bloques = ? ¡Resuelve estos problemas de fracciones!"],
+        title: ["Quiz + Problèmes","Quiz + Problemas"],
+        type:"quiz_s5", count:12 }
+    ]
+  },
+  {
+    theme: ["Géométrie","Geometría"],
+    lessons: [
+      { char:"jay",
+        intro: ["Jay : Formes, angles, périmètres ! Un ninja construit sa maison avec des maths !",
+                "Jay: ¡Formas, ángulos, perímetros! ¡Un ninja construye su casa con matemáticas!"],
+        title: ["Formes & Périmètres","Formas & Perímetros"],
+        type:"geo1", count:12 },
+      { char:"steve",
+        intro: ["Steve : Les aires ! Carré, rectangle, triangle — calcule la surface de ma maison Minecraft !",
+                "Steve: ¡Las áreas! Cuadrado, rectángulo, triángulo — ¡calcula la superficie de mi casa!"],
+        title: ["Aires","Áreas"],
+        type:"geo2", count:10 },
+      { char:"jay",
+        intro: ["Jay : Quiz géométrie ! Surface et périmètre d'une maison Minecraft !",
+                "Jay: ¡Quiz geometría! ¡Superficie y perímetro de una casa Minecraft!"],
+        title: ["Quiz + Problèmes","Quiz + Problemas"],
+        type:"quiz_s6", count:12 }
+    ]
+  },
+  {
+    theme: ["Mesures & Problèmes complexes","Medidas & Problemas complejos"],
+    lessons: [
+      { char:"steve",
+        intro: ["Steve : Longueur, masse, capacité, temps — les mesures dans la mine !",
+                "Steve: ¡Longitud, masa, capacidad, tiempo — las medidas en la mina!"],
+        title: ["Mesures","Medidas"],
+        type:"mesures", count:12 },
+      { char:"jay",
+        intro: ["Jay : Problèmes à plusieurs étapes ! Addition + multiplication + division ensemble !",
+                "Jay: ¡Problemas de varios pasos! ¡Suma + multiplicación + división juntas!"],
+        title: ["Problèmes complexes","Problemas complejos"],
+        type:"complex", count:8 },
+      { char:"steve",
+        intro: ["Steve : Quiz semaine 7 — niveau 4ème année marocaine ! Tu es prêt champion ?",
+                "Steve: ¡Quiz semana 7 — nivel 4º año marroquí! ¿Estás listo campeón?"],
+        title: ["Quiz semaine 7","Quiz semana 7"],
+        type:"quiz_s7", count:15 }
+    ]
+  },
+  {
+    theme: ["Révision générale + Certificat","Revisión general + Certificado"],
+    lessons: [
+      { char:"jay",
+        intro: ["Jay : 30 questions flash — tout le programme en vitesse ninja !",
+                "Jay: ¡30 preguntas flash — todo el programa a velocidad ninja!"],
+        title: ["Révision 30 questions","Revisión 30 preguntas"],
+        type:"rev30", count:30 },
+      { char:"steve",
+        intro: ["Steve : 5 grands problèmes niveau 4ème année marocaine — montre ce que tu vaux !",
+                "Steve: ¡5 grandes problemas nivel 4º año marroquí — demuestra lo que vales!"],
+        title: ["Grands problèmes","Grandes problemas"],
+        type:"bigprob", count:5 },
+      { char:"jay",
+        intro: ["Jay : GRAND QUIZ FINAL — 40 questions ! Score 36-40 : CHAMPION DES MATHS 🏆 !",
+                "Jay: ¡GRAN QUIZ FINAL — 40 preguntas! Puntuación 36-40: ¡CAMPEÓN DE MATEMÁTICAS 🏆!"],
+        title: ["Grand Quiz Final 40Q","Gran Quiz Final 40P"],
+        type:"final40", count:40, isFinal:true }
+    ]
+  }
+];
+
+// ── RANDOM HELPER ─────────────────────────────────────────────────────────
+function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+
+// ── ITEM GENERATORS ───────────────────────────────────────────────────────
+function genOne(type, i) {
+  var a, b, c, ans;
+  if (type === "numeration") {
+    var n = rnd(1001, 9999);
+    var mil=Math.floor(n/1000), cent=Math.floor((n%1000)/100), diz=Math.floor((n%100)/10), un=n%10;
+    var sub = i % 3;
+    if (sub === 0) return { q: t("Écris : ","Escribe: ") + n + " = ___ × 1000 + ___ × 100 + ___ × 10 + ___", type:"decomp", parts:[mil,cent,diz,un], lbls:["× 1000 +","× 100 +","× 10 +",""], ans:"__decomp_ok__" };
+    if (sub === 1) { a=rnd(1000,9999); return { q: t("Quel est le chiffre des centaines de ","¿Cuál es la cifra de las centenas de ") + a + " ?", ans:""+Math.floor((a%1000)/100), type:"num" }; }
+    return { q: t("Décompose ","Descompone ") + n + t(" : ___ milliers + ___ centaines + ___ dizaines + ___ unités"," : ___ miles + ___ centenas + ___ decenas + ___ unidades"), type:"decomp", parts:[mil,cent,diz,un], lbls:[t("mill. +","miles +"),t("cent. +","cent. +"),t("diz. +","dec. +"),t("unités","unidades")], ans:"__decomp_ok__" };
+  }
+  if (type === "addsub") {
+    var op, aA, bB, ansAB;
+    if (i % 2 === 0) { aA=rnd(1000,5999); bB=rnd(1000,3999); ansAB=aA+bB; op="+"; }
+    else { aA=rnd(3000,9999); bB=rnd(1000,aA-1); ansAB=aA-bB; op="−"; }
+    var aD=[aA%10,Math.floor(aA/10)%10,Math.floor(aA/100)%10,Math.floor(aA/1000)%10];
+    var bD=[bB%10,Math.floor(bB/10)%10,Math.floor(bB/100)%10,Math.floor(bB/1000)%10];
+    var rD=[ansAB%10,Math.floor(ansAB/10)%10,Math.floor(ansAB/100)%10,Math.floor(ansAB/1000)%10];
+    var cars=[0,0,0,0];
+    if (op==="+") {
+      var cc=0;
+      for(var ci=0;ci<4;ci++){ var ss=aD[ci]+bD[ci]+cc; cc=Math.floor(ss/10); if(ci+1<4) cars[ci+1]=cc; }
+    } else {
+      var bw=0;
+      for(var ci=0;ci<4;ci++){ var top=aD[ci]-bw; if(top<bD[ci]){bw=1;if(ci+1<4)cars[ci+1]=1;}else{bw=0;} }
+    }
+    return { q:aA+" "+op+" "+bB+" = ?", ans:"__col_ok__", type:"colops", a:aA, b:bB, op:op, aD:aD, bD:bD, resD:rD, carries:cars };
+  }
+  if (type === "tables") {
+    a=rnd(1,10); b=rnd(1,10); return { q:a+" × "+b+" = ?", ans:""+(a*b), type:"num" };
+  }
+  if (type === "division") {
+    b=rnd(2,9); c=rnd(2,10); a=b*c+rnd(0,b-1);
+    var quot=Math.floor(a/b), rem=a%b;
+    return { q:a+" ÷ "+b+" = ?", ans:quot+"|"+rem, type:"divr", quot:quot, rem:rem };
+  }
+  if (type === "mult1") { a=rnd(100,999); b=rnd(2,9); return { q:a+" × "+b+" = ?", ans:""+(a*b), type:"num" }; }
+  if (type === "mult2") { a=rnd(20,99); b=rnd(11,99); return { q:a+" × "+b+" = ?", ans:""+(a*b), type:"num" }; }
+  if (type === "div1") { b=rnd(2,9); c=rnd(10,99); a=b*c; return { q:a+" ÷ "+b+" = ?", ans:""+c, type:"num" }; }
+  if (type === "div2") { b=rnd(11,20); c=rnd(10,50); a=b*c; return { q:a+" ÷ "+b+" = ?", ans:""+c, type:"num" }; }
+  if (type === "frac1") {
+    var dens=[2,3,4,5,6,8], dn=dens[i%dens.length], num=rnd(1,dn-1);
+    return { q: t("Combien de cases sont colorées ? (écrire fraction)","¿Cuántas casillas están coloreadas? (escribe fracción)"), ans:num+"/"+dn, type:"frac", num:num, den:dn };
+  }
+  if (type === "frac2") {
+    var pairs=[[1,2,1,3],[1,3,1,4],[3,4,2,3],[1,2,3,4],[2,3,3,4],[1,4,1,3]];
+    var p=pairs[i%pairs.length], v1=p[0]/p[1], v2=p[2]/p[3], sym=v1>v2?">":v1<v2?"<":"=";
+    return { q:p[0]+"/"+p[1]+" ☐ "+p[2]+"/"+p[3]+" : >, < ou = ?", ans:sym, type:"mc", opts:[">","<","="] };
+  }
+  if (type === "geo1") {
+    var g=i%3;
+    if(g===0){a=rnd(3,15);return{q:t("Périmètre carré côté ","Perímetro cuadrado lado ")+a+"cm ?",ans:""+(4*a),type:"num",unit:"cm"};}
+    if(g===1){a=rnd(3,15);b=rnd(3,12);return{q:t("Périmètre rectangle ","Perímetro rectángulo ")+a+"×"+b+"cm ?",ans:""+(2*(a+b)),type:"num",unit:"cm"};}
+    a=rnd(3,10);b=rnd(3,10);c=rnd(3,10);return{q:t("Périmètre triangle ","Perímetro triángulo ")+a+"+"+b+"+"+c+"cm ?",ans:""+(a+b+c),type:"num",unit:"cm"};
+  }
+  if (type === "geo2") {
+    var g2=i%3;
+    if(g2===0){a=rnd(3,15);return{q:t("Aire carré ","Área cuadrado ")+a+"cm × "+a+"cm ?",ans:""+(a*a),type:"num",unit:"cm²"};}
+    if(g2===1){a=rnd(3,15);b=rnd(3,12);return{q:t("Aire rectangle ","Área rectángulo ")+a+"cm × "+b+"cm ?",ans:""+(a*b),type:"num",unit:"cm²"};}
+    a=rnd(4,16);b=rnd(3,12);return{q:t("Aire triangle base ","Área triángulo base ")+a+"cm h="+b+"cm ?",ans:""+Math.floor(a*b/2),type:"num",unit:"cm²"};
+  }
+  if (type === "mesures") {
+    var mt=["km","kg","L","min"][i%4];
+    if(mt==="km"){a=rnd(2,9);b=rnd(100,900);return{q:a+"km "+b+"m = ? m",ans:""+(a*1000+b),type:"num"};}
+    if(mt==="kg"){a=rnd(1,5);b=rnd(100,900);return{q:a+"kg "+b+"g = ? g",ans:""+(a*1000+b),type:"num"};}
+    if(mt==="L"){a=rnd(2,8);b=rnd(1,9);return{q:a+"L + "+b+"00cL = ? cL",ans:""+(a*100+b*100),type:"num"};}
+    a=rnd(1,5);b=rnd(5,55);return{q:a+"h "+b+"min = ? min",ans:""+(a*60+b),type:"num"};
+  }
+  if (type === "complex") {
+    var probs=[
+      {q:t("Steve a 12 rangées de 24 blocs, il en enlève 56. Combien reste-t-il ?","Steve tiene 12 filas de 24 bloques, quita 56. ¿Cuántos quedan?"),ans:""+(12*24-56)},
+      {q:t("Jay court 3 fois 850 m. Quelle distance totale en mètres ?","Jay corre 3 veces 850 m. ¿Qué distancia total en metros?"),ans:""+(3*850)},
+      {q:t("234 ninjas forment 6 équipes égales. Combien par équipe ?","234 ninjas forman 6 equipos iguales. ¿Cuántos por equipo?"),ans:""+(234/6)},
+      {q:t("Steve fabrique 15 épées/jour pendant 8 jours, en vend 34. Combien reste-t-il ?","Steve fabrica 15 espadas/día durante 8 días, vende 34. ¿Cuántas quedan?"),ans:""+(15*8-34)},
+      {q:t("4 coffres contiennent 128 diamants chacun. Jay en prend 75. Combien reste-t-il ?","4 cofres tienen 128 diamantes cada uno. Jay toma 75. ¿Cuántos quedan?"),ans:""+(4*128-75)},
+      {q:t("Périmètre d'un rectangle 35cm × 22cm ?","¿Perímetro de un rectángulo 35cm × 22cm?"),ans:""+(2*(35+22))},
+      {q:t("456 blocs ÷ 8 caisses. Quotient ?","456 bloques ÷ 8 cajas. ¿Cociente?"),ans:""+Math.floor(456/8)},
+      {q:t("3/4 de 48 diamants = ?","¿3/4 de 48 diamantes = ?"),ans:"36"}
+    ];
+    return {q:probs[i%8].q, ans:probs[i%8].ans, type:"num"};
+  }
+  if (type === "bigprob") {
+    var big=[
+      {q:t("Steve a 3 mines. Chaque mine produit 125 diamants/jour. Il travaille 6 jours et dépense 234 diamants. Combien lui reste-t-il ?","Steve tiene 3 minas. Cada mina produce 125 diamantes/día. Trabaja 6 días y gasta 234. ¿Cuántos le quedan?"),ans:""+(3*125*6-234)},
+      {q:t("756 étoiles de ninja partagées entre 12 ninjas. Chaque ninja redonne 5 étoiles à Jay. Combien Jay a-t-il au final ?","756 estrellas ninja repartidas entre 12 ninjas. Cada ninja devuelve 5 a Jay. ¿Cuántas tiene Jay?"),ans:""+(756%12+12*5)},
+      {q:t("Terrain Minecraft 48m × 36m. Périmètre ?","Terreno Minecraft 48m × 36m. ¿Perímetro?"),ans:""+(2*(48+36))},
+      {q:t("Aziz a 2 400 pièces. Il achète 8 épées à 125 pièces et 5 armures à 184 pièces. Combien lui reste-t-il ?","Aziz tiene 2 400 monedas. Compra 8 espadas a 125 y 5 armaduras a 184. ¿Cuántas le quedan?"),ans:""+(2400-8*125-5*184)},
+      {q:t("1 764 blocs répartis en 9 chariots égaux. Chaque chariot vend 48 blocs. Combien de blocs reste-t-il en tout ?","1 764 bloques en 9 carros iguales. Cada carro vende 48 bloques. ¿Cuántos bloques quedan?"),ans:""+(1764-9*48)}
+    ];
+    return {q:big[i%5].q, ans:big[i%5].ans, type:"num"};
+  }
+  // Mixed fallback
+  return genMixed(i);
+}
+
+function genMixed(i) {
+  var types=["addsub","tables","mult1","div1","frac2","geo1","mesures","complex"];
+  return genOne(types[i%types.length], i);
+}
+
+function genItems(type, count) {
+  var quizSrc = {
+    quiz_s1:["numeration","addsub"], quiz_s2:["tables","division"],
+    quiz_s3:["mult1","mult2"], quiz_s4:["div1","div2"],
+    quiz_s5:["frac1","frac2"], quiz_s6:["geo1","geo2"],
+    quiz_s7:["mesures","complex"], rev30:null, final40:null, bigprob:null
+  };
+  var items=[];
+  var src=quizSrc[type];
+  if (src === undefined) {
+    // direct type
+    for (var i=0;i<count;i++) items.push(genOne(type,i));
+    return items;
+  }
+  if (!src) {
+    // mixed
+    for (var j=0;j<count;j++) items.push(genMixed(j));
+    return items;
+  }
+  for (var k=0;k<count;k++) items.push(genOne(src[k%2],k));
+  return items;
+}
+
+// ── NUMPAD ────────────────────────────────────────────────────────────────
+function buildNumpad() {
+  return "<div class='ex-answer-display' id='np-display'>_</div>" +
+    "<div class='numpad'>" +
+    [7,8,9,"del",4,5,6,"",1,2,3,"",0,"","ok",""].map(function(k){
+      if(k==="") return "<div></div>";
+      if(k==="del") return "<button class='np-btn del' onclick='npKey(\"del\")'>⌫</button>";
+      if(k==="ok") return "<button class='np-btn ok' onclick='npKey(\"ok\")'>✓ OK</button>";
+      return "<button class='np-btn' onclick='npKey(\""+k+"\")'>" + k + "</button>";
+    }).join("") + "</div>";
+}
+
+function buildFracNumpad() {
+  return "<div style='display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:10px'>" +
+    "<div class='ex-answer-display' id='np-num' style='min-width:70px'>_</div>" +
+    "<div style='font-size:2rem;color:#56C02B'>/</div>" +
+    "<div class='ex-answer-display' id='np-den' style='min-width:70px'>_</div>" +
+    "</div>" +
+    "<div id='frac-which' style='color:#FFD700;font-size:.95rem;margin-bottom:8px;text-align:center'>" + t("→ Numérateur","→ Numerador") + "</div>" +
+    "<div class='numpad'>" +
+    [7,8,9,"del",4,5,6,"nxt",1,2,3,"","0","","ok",""].map(function(k){
+      if(k==="") return "<div></div>";
+      if(k==="del") return "<button class='np-btn del' onclick='fracKey(\"del\")'>⌫</button>";
+      if(k==="nxt") return "<button class='np-btn' style='background:linear-gradient(135deg,#1565C0,#0D47A1)' onclick='fracKey(\"nxt\")'>" + t("Dénom →","Dénom →") + "</button>";
+      if(k==="ok") return "<button class='np-btn ok' onclick='fracKey(\"ok\")'>✓ OK</button>";
+      return "<button class='np-btn' onclick='fracKey(\""+k+"\")'>" + k + "</button>";
+    }).join("") + "</div>";
+}
+
+function buildDivNumpad() {
+  return "<div style='display:flex;gap:10px;justify-content:center;margin-bottom:10px'>" +
+    "<div><div style='color:#aaa;font-size:.9rem;text-align:center'>" + t("Quotient","Cociente") + "</div><div class='ex-answer-display' id='np-q' style='min-width:80px'>_</div></div>" +
+    "<div><div style='color:#aaa;font-size:.9rem;text-align:center'>" + t("Reste","Resto") + "</div><div class='ex-answer-display' id='np-r' style='min-width:80px'>_</div></div>" +
+    "</div>" +
+    "<div id='div-which' style='color:#FFD700;font-size:.95rem;margin-bottom:8px;text-align:center'>" + t("→ Entrez le quotient","→ Ingresa el cociente") + "</div>" +
+    "<div class='numpad'>" +
+    [7,8,9,"del",4,5,6,"nxt",1,2,3,"","0","","ok",""].map(function(k){
+      if(k==="") return "<div></div>";
+      if(k==="del") return "<button class='np-btn del' onclick='divKey(\"del\")'>⌫</button>";
+      if(k==="nxt") return "<button class='np-btn' style='background:linear-gradient(135deg,#1565C0,#0D47A1)' onclick='divKey(\"nxt\")'>" + t("Reste →","Resto →") + "</button>";
+      if(k==="ok") return "<button class='np-btn ok' onclick='divKey(\"ok\")'>✓ OK</button>";
+      return "<button class='np-btn' onclick='divKey(\""+k+"\")'>" + k + "</button>";
+    }).join("") + "</div>";
+}
+
+// Numpad key handlers
+function npKey(k) {
+  if (!npActive) return;
+  if (k === "del") { npInput = npInput.slice(0,-1); }
+  else if (k === "ok") { if (!npInput) return; npActive=false; submitExercise(npInput); return; }
+  else if (npInput.length < 8) { npInput += k; }
+  var d = document.getElementById("np-display");
+  if (d) d.textContent = npInput || "_";
+}
+
+var fracNum="", fracDen="", fracPhase="num";
+function fracKey(k) {
+  if (!npActive) return;
+  if (fracPhase === "num") {
+    if (k==="del") { fracNum=fracNum.slice(0,-1); }
+    else if (k==="nxt") { fracPhase="den"; document.getElementById("frac-which").textContent = t("→ Dénominateur","→ Denominador"); }
+    else if (k==="ok") { if (!fracNum) return; fracPhase="den"; fracKey("ok"); return; }
+    else if (fracNum.length<3) { fracNum+=k; }
+    var n=document.getElementById("np-num"); if(n) n.textContent=fracNum||"_";
+  } else {
+    if (k==="del") { fracDen=fracDen.slice(0,-1); }
+    else if (k==="nxt") {}
+    else if (k==="ok") { if(!fracDen) return; npActive=false; submitExercise(fracNum+"/"+fracDen); return; }
+    else if (fracDen.length<3) { fracDen+=k; }
+    var d=document.getElementById("np-den"); if(d) d.textContent=fracDen||"_";
+  }
+}
+
+var divQ="", divR="", divPhaseLocal="q";
+function divKey(k) {
+  if (!npActive) return;
+  if (divPhaseLocal === "q") {
+    if (k==="del") { divQ=divQ.slice(0,-1); }
+    else if (k==="nxt") { divPhaseLocal="r"; document.getElementById("div-which").textContent = t("→ Entrez le reste","→ Ingresa el resto"); }
+    else if (k==="ok") { divPhaseLocal="r"; divKey("ok"); return; }
+    else if (divQ.length<5) { divQ+=k; }
+    var q=document.getElementById("np-q"); if(q) q.textContent=divQ||"_";
+  } else {
+    if (k==="del") { divR=divR.slice(0,-1); }
+    else if (k==="nxt") {}
+    else if (k==="ok") { if(!divQ) return; npActive=false; submitExercise(divQ+"|"+divR); return; }
+    else if (divR.length<4) { divR+=k; }
+    var r=document.getElementById("np-r"); if(r) r.textContent=divR||"_";
+  }
+}
+
+// ── DECOMP NUMPAD (4 separate boxes) ─────────────────────────────────────
+var decompBoxes = ["","","",""], decompActive = 0, decompParts = [];
+function buildDecompNumpad(item) {
+  decompBoxes = ["","","",""];
+  decompActive = 0;
+  decompParts = item.parts;
+  var lbls = item.lbls;
+  var row = "<div class='decomp-row'>";
+  for (var i = 0; i < 4; i++) {
+    row += "<div class='decomp-box"+(i===0?" active":"")+"' id='db-"+i+"' onclick='decompFocus("+i+")'>_</div>";
+    if (lbls[i]) row += "<span class='decomp-lbl'>"+lbls[i]+"</span>";
+  }
+  row += "</div><div id='decomp-hint' style='min-height:22px;font-size:.95rem;color:#FF8A80;text-align:center;margin-bottom:6px'></div>";
+  var numpad = "<div class='numpad'>" +
+    [7,8,9,"del",4,5,6,"",1,2,3,"",0,"","ok",""].map(function(k){
+      if(k==="") return "<div></div>";
+      if(k==="del") return "<button class='np-btn del' onclick='decompKey(\"del\")'>⌫</button>";
+      if(k==="ok") return "<button class='np-btn ok' onclick='decompKey(\"ok\")'>✓ OK</button>";
+      return "<button class='np-btn' onclick='decompKey(\""+k+"\")'>" + k + "</button>";
+    }).join("") + "</div>";
+  return row + numpad;
+}
+function decompFocus(idx) {
+  decompActive = idx;
+  for (var i = 0; i < 4; i++) {
+    var el = document.getElementById("db-"+i);
+    if (el) el.className = "decomp-box" + (i===idx?" active":"") + (decompBoxes[i] && decompBoxes[i]===""+decompParts[i]?" correct":"");
+  }
+}
+function decompKey(k) {
+  if (!npActive) return;
+  var el = document.getElementById("db-"+decompActive);
+  if (k === "del") {
+    decompBoxes[decompActive] = "";
+    if (el) { el.textContent = "_"; el.className = "decomp-box active"; }
+  } else if (k === "ok") {
+    submitDecomp();
+  } else {
+    decompBoxes[decompActive] = k;
+    if (el) { el.textContent = k; el.className = "decomp-box active"; }
+    for (var i = decompActive+1; i < 4; i++) {
+      if (!decompBoxes[i]) { decompFocus(i); break; }
+    }
+  }
+}
+function submitDecomp() {
+  var hint = document.getElementById("decomp-hint");
+  var boxNames = [t("milliers","miles"), t("centaines","centenas"), t("dizaines","decenas"), t("unités","unidades")];
+  var i;
+  for (i = 0; i < 4; i++) {
+    if (decompBoxes[i] === "") {
+      decompFocus(i);
+      if (hint) hint.textContent = t("Remplis la case des ","¡Rellena la casilla de ") + boxNames[i] + (LANG==="fr"?" !":"!");
+      return;
+    }
+  }
+  var allOk = true;
+  for (i = 0; i < 4; i++) {
+    var el = document.getElementById("db-"+i);
+    if (decompBoxes[i] === ""+decompParts[i]) {
+      if (el) el.className = "decomp-box correct";
+    } else {
+      if (el) el.className = "decomp-box wrong";
+      allOk = false;
+    }
+  }
+  if (allOk) {
+    npActive = false;
+    if (hint) hint.textContent = t("Bravo ! Tu as bien décomposé le nombre !","¡Bravo! ¡Descompusiste bien el número!");
+    document.getElementById("decomp-hint").style.color = "#56C02B";
+    submitExercise("__decomp_ok__");
+  } else {
+    for (i = 0; i < 4; i++) {
+      if (decompBoxes[i] !== ""+decompParts[i]) {
+        if (hint) hint.textContent = t("Regarde bien le chiffre des ","¡Mira bien la cifra de ") + boxNames[i] + (LANG==="fr"?" Aziz !":" Aziz!");
+        break;
+      }
+    }
+    setTimeout(function(){
+      for (var j = 0; j < 4; j++) {
+        var ej = document.getElementById("db-"+j);
+        if (decompBoxes[j] !== ""+decompParts[j]) {
+          decompBoxes[j] = "";
+          if (ej) { ej.className = "decomp-box"; ej.textContent = "_"; }
+        } else {
+          if (ej) ej.className = "decomp-box correct";
+        }
+      }
+      for (var j = 0; j < 4; j++) { if (!decompBoxes[j]) { decompFocus(j); break; } }
+    }, 700);
+  }
+}
+
+// ── COLUMN OPERATIONS (addition & subtraction en colonne) ─────────────────
+var colBoxes=["","","",""], colActive=0, colParts=[], colCarries=[], colOp="+";
+function buildColOpsUI(item) {
+  colBoxes=["","","",""]; colActive=0;
+  colParts=item.resD; colCarries=item.carries; colOp=item.op;
+  var g="display:grid;grid-template-columns:2.4rem repeat(4,2.6rem);gap:3px;text-align:center;align-items:center";
+  var h="<div class='colops-wrap'><div class='colops-grid' style='"+g+"'>";
+  // Row 1: carry indicators (revealed progressively)
+  h+="<div></div>";
+  for(var i=3;i>=0;i--) h+="<div class='op-carry' id='car-"+i+"'></div>";
+  // Row 2: number a
+  h+="<div></div>";
+  for(var i=3;i>=0;i--) h+="<div class='op-digit'>"+item.aD[i]+"</div>";
+  // Row 3: sign + number b
+  h+="<div class='op-sign'>"+item.op+"</div>";
+  for(var i=3;i>=0;i--) h+="<div class='op-digit'>"+item.bD[i]+"</div>";
+  // Row 4: separator line
+  h+="<div style='grid-column:1/-1' class='colops-line'></div>";
+  // Row 5: result boxes (right to left fill, displayed left to right)
+  h+="<div></div>";
+  for(var i=3;i>=0;i--){
+    var cls="decomp-box"+(i===0?" active":"");
+    h+="<div class='"+cls+"' id='res-"+i+"' onclick='colFocus("+i+")'>_</div>";
+  }
+  h+="</div>";
+  h+="<div id='decomp-hint' style='min-height:22px;font-size:.9rem;color:#FF8A80;text-align:center;margin-top:8px'></div>";
+  h+="</div>";
+  // 3-column numpad (no OK — validation is automatic per digit)
+  h+="<div class='numpad3'>";
+  [7,8,9,4,5,6,1,2,3,"del",0,""].forEach(function(k){
+    if(k==="") { h+="<div></div>"; return; }
+    if(k==="del") { h+="<button class='np-btn del' onclick='colKey(\"del\")'>⌫</button>"; return; }
+    h+="<button class='np-btn' onclick='colKey(\""+k+"\")'>" + k + "</button>";
+  });
+  h+="</div>";
+  return h;
+}
+function colFocus(idx) {
+  colActive=idx;
+  for(var i=0;i<4;i++){
+    var el=document.getElementById("res-"+i);
+    if(!el) continue;
+    var cls="decomp-box";
+    if(i===idx) cls+=" active";
+    else if(colBoxes[i]===""+colParts[i]) cls+=" correct";
+    el.className=cls;
+  }
+}
+function colKey(k) {
+  if(!npActive) return;
+  var el=document.getElementById("res-"+colActive);
+  if(k==="del"){
+    colBoxes[colActive]="";
+    if(el){el.textContent="_";el.className="decomp-box active";}
+    return;
+  }
+  if(el) el.textContent=k;
+  var expected=""+colParts[colActive];
+  if(k===expected){
+    colBoxes[colActive]=k;
+    if(el) el.className="decomp-box correct";
+    // reveal carry/borrow for the next column
+    var next=colActive+1;
+    if(next<4 && colCarries[next]){
+      var carEl=document.getElementById("car-"+next);
+      if(carEl) carEl.textContent="¹";
+    }
+    if(next<4){
+      (function(n){ setTimeout(function(){ colFocus(n); }, 150); })(next);
+      colActive=next;
+    } else {
+      // All 4 columns correct — done!
+      npActive=false;
+      var hint=document.getElementById("decomp-hint");
+      if(hint){ hint.textContent=t("Bravo ! Calcul en colonne réussi !","¡Bravo! ¡Cálculo en columna logrado!"); hint.style.color="#56C02B"; }
+      setTimeout(function(){ submitExercise("__col_ok__"); }, 500);
+    }
+  } else {
+    // Wrong column digit
+    if(el) el.className="decomp-box wrong";
+    var hint=document.getElementById("decomp-hint");
+    if(hint) hint.textContent=t("Regarde bien cette colonne Aziz !","¡Mira bien esta columna Aziz!");
+    setTimeout(function(){
+      var el2=document.getElementById("res-"+colActive);
+      if(el2){el2.textContent="_";el2.className="decomp-box active";}
+      var h2=document.getElementById("decomp-hint");
+      if(h2) h2.textContent="";
+    }, 650);
+  }
+}
+
+function npMCKey(ans) {
+  if (!npActive) return;
+  npActive=false;
+  submitExercise(ans);
+}
+
+// ── EXERCISE ENGINE ───────────────────────────────────────────────────────
+function startExercises(wk, ln) {
+  var les = WEEKS[wk].lessons[ln];
+  var items = genItems(les.type, les.count);
+  exState = { items:items, idx:0, correct:0, wk:wk, ln:ln, timed:!!les.timed, timePerQ:les.timePerQ||0, isFinal:!!les.isFinal };
+  renderExercise();
+}
+
+function renderExercise() {
+  var wrap = document.getElementById("ex-wrap");
+  if (!wrap) return;
+  if (exState.idx >= exState.items.length) { finishExercises(); return; }
+  var item = exState.items[exState.idx];
+  npInput=""; npActive=true;
+  fracNum=""; fracDen=""; fracPhase="num";
+  divQ=""; divR=""; divPhaseLocal="q";
+  decompBoxes=["","","",""]; decompActive=0;
+  colBoxes=["","","",""]; colActive=0;
+
+  var html = "<div class='ex-progress'>" + t("Question","Pregunta") + " " + (exState.idx+1) + "/" + exState.items.length + " &nbsp;✅ " + exState.correct + "</div>";
+  if (exState.timed) {
+    html += "<div class='timer-bar'><div class='timer-fill' id='tf' style='width:100%'></div></div>";
+    html += "<div id='t-txt' style='text-align:center;font-size:1rem;color:#FFD700;margin-bottom:6px'>" + exState.timePerQ + "s</div>";
+  }
+  html += "<div class='ex-problem'>" + item.q;
+  if (item.unit) html += " <span style='color:#00E5FF;font-size:1.1rem'>(" + item.unit + ")</span>";
+  html += "</div>";
+  if (item.type === "colops") {
+    html += buildColOpsUI(item);
+  } else if (item.type === "decomp") {
+    html += buildDecompNumpad(item);
+  } else if (item.type === "frac") {
+    html += renderFracVisual(item.num, item.den);
+    html += buildFracNumpad();
+  } else if (item.type === "divr") {
+    html += buildDivNumpad();
+  } else if (item.type === "mc") {
+    html += "<div class='mc-opts'>" + item.opts.map(function(o){ return "<button class='mc-opt' onclick='npMCKey(\""+o+"\")'>" + o + "</button>"; }).join("") + "</div>";
+  } else {
+    html += buildNumpad();
+  }
+  html += "<div class='feedback' id='fb'></div>";
+  wrap.innerHTML = html;
+  if (exState.timed) startTimer(exState.timePerQ, item.ans);
+}
+
+function renderFracVisual(num, den) {
+  var cells="";
+  for(var i=0;i<den;i++) cells += "<div class='frac-cell" + (i<num?" filled":"") + "'></div>";
+  return "<div class='fraction-visual'>" + cells + "</div><div style='font-size:2rem;color:#FFD700;margin-bottom:8px'>" + num + "/" + den + "</div>";
+}
+
+function startTimer(secs, correctAns) {
+  if (timerID) clearInterval(timerID);
+  var left=secs;
+  timerID = setInterval(function(){
+    left--;
+    var tf=document.getElementById("tf"), tt=document.getElementById("t-txt");
+    if(tf){ tf.style.width=(left/secs*100)+"%"; if(left<=3) tf.className="timer-fill warn"; }
+    if(tt) tt.textContent=left+"s";
+    if(left<=0){ clearInterval(timerID); timerID=null; if(npActive){ npActive=false; submitExercise("__"); } }
+  },1000);
+}
+
+function submitExercise(userAns) {
+  if (timerID) { clearInterval(timerID); timerID=null; }
+  var item = exState.items[exState.idx];
+  var correct = (userAns === item.ans);
+  var charName = WEEKS[exState.wk].lessons[exState.ln].char;
+  var em = charName==="steve"?"⛏️":"⚡";
+  var fb = document.getElementById("fb");
+  var encourageFR = ["Parfait !","Excellent !","Bravo Aziz !","Super ninja !","C'est ça !"];
+  var encourageES = ["¡Perfecto!","¡Excelente!","¡Bravo Aziz!","¡Súper ninja!","¡Correcto!"];
+  if (correct) {
+    exState.correct++;
+    if(fb){ fb.className="feedback good"; fb.textContent = em + " " + t(encourageFR[exState.idx%5], encourageES[exState.idx%5]) + " ✅"; }
+  } else {
+    var bad;
+    if (item.type==="divr") bad = t("Presque ! Quotient = ","¡Casi! Cociente = ") + item.quot + t(" et reste = "," y resto = ") + item.rem;
+    else bad = t("Presque Aziz ! La bonne réponse est : ","¡Casi Aziz! La respuesta correcta es: ") + item.ans;
+    if(fb){ fb.className="feedback bad"; fb.textContent=bad; }
+  }
+  setTimeout(function(){ exState.idx++; renderExercise(); }, 1800);
+}
+
+function finishExercises() {
+  var wrap = document.getElementById("ex-wrap");
+  if (!wrap) return;
+  var s=exState.correct, tot=exState.items.length, pct=Math.round(s/tot*100);
+  var wi=exState.wk+1, li=exState.ln+1;
+  if (pct>=80) setBonusUnlocked(wi,li);
+  var charName=WEEKS[exState.wk].lessons[exState.ln].char, em=charName==="steve"?"⛏️":"⚡";
+  var medal = pct>=80?"🏆":pct>=60?"⭐⭐":"💪";
+  var html = "<div style='text-align:center;padding:16px'>";
+  html += "<div style='font-size:3rem'>" + medal + "</div>";
+  html += "<div style='font-size:1.8rem;color:#FFD700;margin:10px 0'>" + s + " / " + tot + " (" + pct + "%)</div>";
+  if (exState.isFinal) {
+    if (s>=36) {
+      launchConfetti();
+      html += "<div style='font-size:1.2rem;color:#56C02B;border:2px solid #56C02B;border-radius:12px;padding:12px;margin:10px 0'>🏆 " + t("CHAMPION DES MATHS ! Programme 4ème année marocaine réussi !","¡CAMPEÓN DE MATEMÁTICAS! ¡Programa 4º año marroquí superado!") + "</div>";
+      html += "<button class='btn-primary' onclick='showCertificate()'>🎓 " + t("Mon certificat","Mi certificado") + "</button>";
+    } else if (s>=28) {
+      html += "<div style='font-size:1.1rem;color:#00E5FF;border:2px solid #00E5FF;border-radius:12px;padding:12px;margin:10px 0'>⭐⭐⭐ " + t("EXPERT ! Encore un tout petit effort !","¡EXPERTO! ¡Un pequeño esfuerzo más!") + "</div>";
+    } else {
+      html += "<div style='color:#aaa;font-size:1rem;margin:10px 0'>" + t("Revois les semaines avec le moins de ✅ puis refais le grand quiz !","Repasa las semanas con menos ✅ y vuelve al gran quiz.") + "</div>";
+    }
+  } else if (pct>=80) {
+    html += "<div style='background:rgba(255,215,0,.1);border:2px solid #FFD700;border-radius:14px;padding:14px;margin:12px 0;text-align:left'>";
+    html += "<div style='color:#FFD700;font-size:1.2rem;margin-bottom:8px'>🔓 BONUS " + t("DÉBLOQUÉ","DESBLOQUEADO") + " !</div>";
+    html += "<div style='color:#fff;font-size:1rem;line-height:1.7'>" + getBonusText(exState.wk,exState.ln) + "</div></div>";
+    if(pct<80) html += "<div style='color:#aaa;font-size:1rem'>" + em + " " + t("Continue ! Tu peux faire 80% !","¡Sigue! ¡Puedes llegar al 80%!") + "</div>";
+  } else {
+    html += "<div style='color:#aaa;font-size:1.1rem'>" + em + " " + t("Continue Aziz ! Tu peux faire 80% !","¡Sigue Aziz! ¡Puedes llegar al 80%!") + "</div>";
+  }
+  html += "<div style='margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap'>";
+  html += "<button class='btn-primary' onclick='restartEx()'>" + t("🔄 Recommencer","🔄 Reintentar") + "</button>";
+  html += "<button class='btn-primary' onclick='renderCurrentWeek()'>" + t("← Leçons","← Lecciones") + "</button>";
+  html += "</div></div>";
+  wrap.innerHTML = html;
+}
+
+function restartEx() { startExercises(exState.wk, exState.ln); }
+
+function getBonusText(wk, ln) {
+  var b=[
+    [t("Problèmes à 2 étapes : 3 457 + 2 816 − 1 234 = ?","Problemas 2 pasos: 3 457 + 2 816 − 1 234 = ?"),
+     t("Calcul rapide : tables jusqu'à ×12 en 5 secondes !","¡Cálculo rápido: tablas hasta ×12 en 5 segundos!"),
+     t("Problèmes combinés : (234 + 56) × 7 − 128 = ?","Problemas combinados: (234 + 56) × 7 − 128 = ?")],
+    [t("Tables jusqu'à ×12 et ×15 !","¡Tablas hasta ×12 y ×15!"),
+     t("Division longue 4 chiffres : 4 578 ÷ 6","División larga 4 cifras: 4 578 ÷ 6"),
+     t("Problèmes combinés ×÷ à plusieurs étapes.","Problemas combinados ×÷ en varios pasos.")],
+    [t("Multiplication posée × 3 chiffres : 245 × 134","Multiplicación escrita × 3 cifras: 245 × 134"),
+     t("Problèmes architecte : 36 × 48 blocs = ?","Problemas arquitecto: 36 × 48 bloques = ?"),
+     t("Quiz boss : 25 multiplications posées en 10 min !","¡Quiz boss: 25 multiplicaciones en 10 min!")],
+    [t("Division par 3 chiffres : 1 248 ÷ 24","División por 3 cifras: 1 248 ÷ 24"),
+     t("Preuve euclidienne : q × d + r = n","Prueba euclídea: q × d + r = n"),
+     t("Problèmes de partage complexes avec reste.","Problemas de reparto complejos con resto.")],
+    [t("Fractions irréductibles : simplifier 6/8 = 3/4","Fracciones irreducibles: simplificar 6/8 = 3/4"),
+     t("Additionner fractions même dénominateur : 2/5 + 3/5","Sumar fracciones mismo denominador: 2/5 + 3/5"),
+     t("Problèmes : 2/3 de 90 élèves = combien ?","Problemas: 2/3 de 90 alumnos = ¿cuántos?")],
+    [t("Périmètre de formes composées (L, T, U).","Perímetro de formas compuestas (L, T, U)."),
+     t("Aire de surfaces composées : maison avec toit triangulaire.","Área compuesta: casa con techo triangular."),
+     t("Construire et mesurer une vraie figure géométrique.","Construir y medir una figura geométrica real.")],
+    [t("Conversions en cascade : 2.5 km = ? m = ? cm","Conversiones: 2.5 km = ? m = ? cm"),
+     t("Problèmes réels : voyage, cuisine, construction.","Problemas reales: viaje, cocina, construcción."),
+     t("Défi ninja : 5 problèmes complexes en 15 minutes.","Desafío ninja: 5 problemas complejos en 15 minutos.")],
+    [t("Problèmes niveau concours !","¡Problemas nivel concurso!"),
+     t("Explique tes calculs à voix haute.","Explica tus cálculos en voz alta."),
+     t("Invente 3 problèmes pour tes amis.","Inventa 3 problemas para tus amigos.")]
+  ];
+  return b[wk] ? (b[wk][ln]||"") : "";
+}
+
+// ── CERTIFICATE ───────────────────────────────────────────────────────────
+function showCertificate() {
+  var html = "<div style='text-align:center'><div style='font-size:3rem'>🏆</div>";
+  html += "<h2 style='color:#FFD700;font-size:1.7rem;margin:10px 0'>" + t("CERTIFICAT DE MATHS","CERTIFICADO DE MATEMÁTICAS") + "</h2>";
+  html += "<div class='cert-inner'>";
+  html += "<div style='color:#aaa;font-size:.95rem'>" + t("Ce certificat est décerné à","Este certificado se otorga a") + "</div>";
+  html += "<div style='font-size:2rem;color:#56C02B;margin:10px 0'>⭐ AZIZ ⭐</div>";
+  html += "<div style='color:#fff;font-size:1.1rem'>" + t("Champion des Maths","Campeón de Matemáticas") + "</div>";
+  html += "<div style='color:#aaa;font-size:.95rem;margin:6px 0'>" + t("Programme Marocain — 4ème Année","Programa Marroquí — 4º Año") + "</div>";
+  html += "<div style='color:#FFD700;font-size:1.1rem;margin-top:12px'>⛏️ Steve &amp; ⚡ Jay — " + t("Été","Verano") + " 2026</div>";
+  html += "</div>";
+  html += "<button class='btn-primary' style='margin-top:14px' onclick='closeModal(\"cert-modal\")'>" + t("Super !","¡Genial!") + "</button></div>";
+  document.getElementById("cert-inner").innerHTML = html;
+  document.getElementById("cert-modal").classList.add("active");
+  launchConfetti();
+}
+
+// ── RENDER WEEK ───────────────────────────────────────────────────────────
+function renderCurrentWeek() {
+  renderWeekNav();
+  document.getElementById("lang-btn").textContent = LANG==="fr"?"🇫🇷 FR":"🇪🇸 ES";
+  var wk = WEEKS[currentWeek];
+  var wi = currentWeek+1;
+  var area = document.getElementById("content-area");
+  var html = "<div class='week-header'><h2>" + t("Semaine "+wi,"Semana "+wi) + " — " + t(wk.theme[0],wk.theme[1]) + "</h2><p>3 " + t("leçons • Clavier numérique toujours disponible","lecciones • Teclado numérico siempre disponible") + "</p></div>";
+  html += "<div class='lesson-tabs'>";
+  wk.lessons.forEach(function(les,li){
+    var lid="maths-s"+wi+"-l"+(li+1);
+    var done=getChecked(lid);
+    html += "<button class='lesson-tab"+(li===currentLesson?" active":"")+(done?" done":"")+"' onclick='switchLesson("+li+")'>"+(done?"✅ ":"")+"L"+(li+1)+" "+t(les.title[0],les.title[1])+"</button>";
+  });
+  html += "</div>";
+  wk.lessons.forEach(function(les,li){
+    var lid="maths-s"+wi+"-l"+(li+1);
+    var done=getChecked(lid);
+    var bon=getBonusUnlocked(wi,li+1);
+    html += "<div class='lesson-panel"+(li===currentLesson?" active":"")+"'>";
+    html += "<div class='char-bubble "+les.char+"'>";
+    html += "<div class='char-avatar'>"+(les.char==="steve"?"⛏️":"⚡")+"</div>";
+    html += "<div class='char-text'><div class='char-name'>"+(les.char==="steve"?"Steve":"Jay")+"</div>"+t(les.intro[0],les.intro[1])+"</div></div>";
+    html += "<div id='ex-area-"+li+"'>";
+    html += "<button class='btn-primary' onclick='launchEx("+currentWeek+","+li+")'>🚀 " + t("Commencer — "+les.count+" exercices","Empezar — "+les.count+" ejercicios") + "</button>";
+    if (bon) {
+      html += "<div class='bonus-box visible'><div style='color:#FFD700;font-size:1.2rem;margin-bottom:8px'>🔓 BONUS " + t("DÉBLOQUÉ","DESBLOQUEADO") + " !</div><div style='font-size:1rem;line-height:1.7;color:#fff'>" + getBonusText(currentWeek,li) + "</div></div>";
+    } else {
+      html += "<p style='color:#aaa;margin-top:10px;font-size:1rem'>🔒 " + t("Bonus débloqué si score ≥ 80%","Bonus desbloqueado si puntuación ≥ 80%") + "</p>";
+    }
+    html += "</div>";
+    html += "<button class='btn-done"+(done?" checked":"")+"' onclick='markDone(\""+lid+"\")'>"+(done?"✅ "+t("Leçon faite !","¡Lección hecha!"):"✓ "+t("Marquer comme fait","Marcar como hecho"))+"</button>";
+    html += "</div>";
+  });
+  area.innerHTML = html;
+  area.querySelectorAll(".lesson-panel").forEach(function(p,i){ p.style.display=i===currentLesson?"block":"none"; });
+}
+
+function launchEx(wk, ln) {
+  var area = document.getElementById("ex-area-"+ln);
+  if (!area) return;
+  area.innerHTML = "<div id='ex-wrap'></div>";
+  exState.wk=wk; exState.ln=ln;
+  startExercises(wk, ln);
+}
+
+function switchLesson(l) { currentLesson=l; renderCurrentWeek(); }
+function markDone(id) { setChecked(id); showToast("⭐ "+t("Leçon terminée ! Bravo Aziz !","¡Lección terminada! ¡Bravo Aziz!")); renderCurrentWeek(); }
+
+// ── WEEK NAV ──────────────────────────────────────────────────────────────
+function renderWeekNav() {
+  var nav=document.getElementById("week-nav"); nav.innerHTML="";
+  for(var i=0;i<8;i++){
+    var done=getChecked("maths-s"+(i+1)+"-l1")&&getChecked("maths-s"+(i+1)+"-l2")&&getChecked("maths-s"+(i+1)+"-l3");
+    var btn=document.createElement("button");
+    btn.className="week-btn"+(i===currentWeek?" active":"")+(done?" done":"");
+    btn.textContent=(done?"✅ ":"")+"S"+(i+1);
+    btn.onclick=(function(idx){return function(){currentWeek=idx;currentLesson=0;renderCurrentWeek();};})(i);
+    nav.appendChild(btn);
+  }
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────
+function closeModal(id){ document.getElementById(id).classList.remove("active"); }
+function showToast(msg){
+  var el=document.createElement("div");
+  el.style.cssText="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#1B5E20,#56C02B);color:#fff;padding:12px 22px;border-radius:14px;font-family:'Fredoka One',cursive;font-size:1.1rem;z-index:9998;box-shadow:0 4px 20px rgba(0,0,0,.5);text-align:center;max-width:90vw";
+  el.textContent=msg; document.body.appendChild(el);
+  setTimeout(function(){el.remove();},3000);
+}
+function launchConfetti(){
+  var c=["#56C02B","#FFD700","#1565C0","#00E5FF","#fff","#F44336"];
+  for(var i=0;i<70;i++){
+    (function(j){setTimeout(function(){
+      var el=document.createElement("div"); el.className="confetti-p";
+      el.style.cssText="left:"+(Math.random()*100)+"vw;top:-20px;background:"+c[j%c.length]+";width:"+(6+Math.random()*8)+"px;height:"+(6+Math.random()*8)+"px;border-radius:"+(Math.random()>.5?"50%":"2px")+";animation-duration:"+(2+Math.random()*2)+"s";
+      document.body.appendChild(el); setTimeout(function(){el.remove();},4000);
+    },j*40);})(i);
+  }
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+document.getElementById("lang-btn").textContent=LANG==="fr"?"🇫🇷 FR":"🇪🇸 ES";
+renderCurrentWeek();
+</script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js");</script>
+</body>
+</html>

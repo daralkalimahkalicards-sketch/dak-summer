@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤖 Anglais — Mission Astro Bot</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00E5FF">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Fredoka One",cursive;background:#1A0533;color:#fff;min-height:100vh;overflow-x:hidden;padding-bottom:60px}
+.star{position:fixed;border-radius:50%;background:#fff;animation:twinkle var(--d,2s) infinite alternate;pointer-events:none;z-index:0}
+@keyframes twinkle{0%{opacity:.1;transform:scale(1)}100%{opacity:1;transform:scale(1.3)}}
+.top-bar{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(26,5,51,.95);border-bottom:3px solid #00E5FF;backdrop-filter:blur(8px)}
+.btn-home{background:linear-gradient(135deg,#7B1FA2,#00E5FF);color:#fff;border:none;border-radius:12px;padding:9px 16px;font-family:"Fredoka One",cursive;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block;font-weight:900}
+.page-title{font-size:1.1rem;color:#00E5FF;text-shadow:0 0 12px #00E5FF80;letter-spacing:1px;text-align:center;flex:1;padding:0 8px}
+.btn-lang{background:linear-gradient(135deg,#FFD700,#FF8F00);color:#1A0533;border:none;border-radius:12px;padding:9px 16px;font-family:"Fredoka One",cursive;font-size:1rem;cursor:pointer;font-weight:900}
+.week-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:12px;position:relative;z-index:1}
+.week-btn{background:rgba(255,255,255,.08);border:2px solid rgba(0,229,255,.3);border-radius:12px;padding:10px 14px;font-family:"Fredoka One",cursive;font-size:1rem;color:#C0C0C0;cursor:pointer;transition:all .25s;min-width:52px}
+.week-btn.active{background:linear-gradient(135deg,#7B1FA2,#00E5FF);color:#fff;border-color:#00E5FF;box-shadow:0 0 16px #00E5FF50}
+.week-btn.done{border-color:#FFD700;color:#FFD700}
+.content-area{max-width:780px;margin:0 auto;padding:10px 14px;position:relative;z-index:1}
+.week-header{background:linear-gradient(135deg,rgba(123,31,162,.4),rgba(0,229,255,.15));border-radius:18px;padding:18px;margin-bottom:14px;border:2px solid rgba(0,229,255,.3);text-align:center}
+.week-header h2{font-size:1.6rem;color:#00E5FF;margin-bottom:4px}
+.week-header p{font-size:1.1rem;color:#C0C0C0}
+.lesson-tabs{display:flex;gap:8px;margin-bottom:14px}
+.lesson-tab{flex:1;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 8px;font-family:"Fredoka One",cursive;font-size:1rem;color:#C0C0C0;cursor:pointer;text-align:center;transition:all .25s}
+.lesson-tab.active{background:linear-gradient(135deg,#4A0080,#00E5FF40);color:#fff;border-color:#00E5FF}
+.lesson-tab.done{border-color:#FFD700;color:#FFD700}
+.lesson-panel{display:none}
+.lesson-panel.active{display:block}
+.astrobot-bubble{display:flex;align-items:flex-start;gap:12px;background:rgba(0,229,255,.08);border:2px solid #00E5FF50;border-radius:18px;padding:16px;margin-bottom:16px}
+.astrobot-avatar{font-size:2.8rem;line-height:1;flex-shrink:0}
+.astrobot-text{font-size:1.15rem;color:#fff;line-height:1.5}
+.section-title{font-size:1.4rem;color:#FFD700;margin:16px 0 10px;display:flex;align-items:center;gap:8px}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.vocab-card{background:rgba(255,255,255,.07);border:2px solid rgba(0,229,255,.25);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .25s;position:relative}
+.vocab-card:hover{background:rgba(0,229,255,.12);border-color:#00E5FF;transform:translateY(-2px)}
+.vocab-card .emoji{font-size:2rem;display:block;margin-bottom:6px}
+.vocab-card .en-word{font-size:1.2rem;color:#fff;display:block;margin-bottom:4px}
+.vocab-card .fr-word{font-size:.95rem;color:#C0C0C0;display:block}
+.vocab-card .audio-btn{position:absolute;top:6px;right:6px;background:none;border:none;font-size:1.1rem;cursor:pointer;opacity:.7}
+.vocab-card .audio-btn:hover{opacity:1}
+.btn-primary{display:inline-block;background:linear-gradient(135deg,#7B1FA2,#00E5FF);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-family:"Fredoka One",cursive;font-size:1.1rem;cursor:pointer;margin:8px 4px;transition:all .25s;letter-spacing:.5px}
+.btn-primary:hover{transform:scale(1.04);box-shadow:0 4px 18px rgba(0,229,255,.4)}
+.btn-done{display:block;width:100%;background:linear-gradient(135deg,#1B5E20,#56C02B);color:#fff;border:none;border-radius:14px;padding:14px;font-family:"Fredoka One",cursive;font-size:1.2rem;cursor:pointer;margin-top:18px;transition:all .3s;letter-spacing:1px}
+.btn-done.checked{background:linear-gradient(135deg,#388E3C,#1B5E20);cursor:default}
+.btn-done:hover:not(.checked){transform:scale(1.02);box-shadow:0 4px 16px rgba(86,192,43,.5)}
+.dialogue-box{background:rgba(255,255,255,.04);border:2px solid rgba(0,229,255,.2);border-radius:16px;padding:14px;margin-bottom:14px}
+.dialogue-line{border-radius:12px;padding:12px 14px;margin-bottom:10px;position:relative}
+.dialogue-line.speaker-a{background:rgba(123,31,162,.25);border-left:4px solid #7B1FA2}
+.dialogue-line.speaker-b{background:rgba(0,229,255,.1);border-left:4px solid #00E5FF}
+.dialogue-speaker{font-size:.9rem;color:#FFD700;margin-bottom:4px;font-weight:bold}
+.dialogue-en{font-size:1.15rem;color:#fff;margin-bottom:4px}
+.dialogue-fr{font-size:1rem;color:#B0BEC5;display:none;margin-top:4px;font-style:italic}
+.dialogue-fr.visible{display:block}
+.dialogue-btns{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.btn-audio{background:rgba(0,229,255,.15);border:2px solid #00E5FF40;border-radius:8px;padding:6px 12px;font-size:.95rem;cursor:pointer;color:#00E5FF;font-family:"Fredoka One",cursive}
+.btn-trans{background:rgba(255,215,0,.1);border:2px solid #FFD70040;border-radius:8px;padding:6px 12px;font-size:.95rem;cursor:pointer;color:#FFD700;font-family:"Fredoka One",cursive}
+.btn-listen-all{background:linear-gradient(135deg,#4A0080,#00E5FF);color:#fff;border:none;border-radius:12px;padding:11px 20px;font-family:"Fredoka One",cursive;font-size:1.05rem;cursor:pointer;margin-bottom:14px}
+.bonus-box{background:linear-gradient(135deg,rgba(255,215,0,.1),rgba(255,215,0,.05));border:2px solid #FFD700;border-radius:16px;padding:16px;margin-top:14px;display:none}
+.bonus-box.visible{display:block}
+.bonus-title{font-size:1.3rem;color:#FFD700;margin-bottom:10px}
+.bonus-content{font-size:1.05rem;color:#fff;line-height:1.7}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.active{display:flex}
+.modal-box{background:linear-gradient(135deg,#1A0533,#2A0A50);border:3px solid #00E5FF;border-radius:22px;padding:24px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:12px;right:16px;background:none;border:none;color:#C0C0C0;font-size:1.6rem;cursor:pointer}
+.quiz-question{font-size:1.3rem;color:#fff;margin-bottom:16px;text-align:center;line-height:1.5}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.quiz-opt{background:rgba(255,255,255,.08);border:2px solid rgba(0,229,255,.3);border-radius:12px;padding:14px;font-family:"Fredoka One",cursive;font-size:1.1rem;cursor:pointer;color:#fff;transition:all .2s;text-align:center}
+.quiz-opt:hover{background:rgba(0,229,255,.12);border-color:#00E5FF}
+.quiz-opt.correct{background:rgba(86,192,43,.3);border-color:#56C02B;animation:flash-green .4s}
+.quiz-opt.wrong{background:rgba(244,67,54,.25);border-color:#F44336;animation:shake .4s}
+@keyframes flash-green{0%,100%{background:rgba(86,192,43,.3)}50%{background:rgba(86,192,43,.6)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.quiz-progress{font-size:1rem;color:#C0C0C0;text-align:center;margin-bottom:14px}
+.quiz-score-display{font-size:2rem;text-align:center;color:#FFD700;margin:12px 0}
+.memory-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mem-card{background:linear-gradient(135deg,#4A0080,#1A0533);border:2px solid #7B1FA2;border-radius:10px;padding:10px 6px;text-align:center;font-family:"Fredoka One",cursive;font-size:.9rem;cursor:pointer;min-height:54px;display:flex;align-items:center;justify-content:center;transition:all .3s;user-select:none}
+.mem-card.flipped{background:linear-gradient(135deg,#00E5FF20,#7B1FA220);border-color:#00E5FF;color:#00E5FF}
+.mem-card.matched{background:rgba(86,192,43,.2);border-color:#56C02B;color:#56C02B;cursor:default}
+.mem-card.hidden-card{visibility:hidden}
+.cert-box{text-align:center;padding:10px}
+.cert-title{font-size:2rem;color:#FFD700;margin-bottom:8px;text-shadow:0 0 20px #FFD70080}
+.cert-sub{font-size:1.2rem;color:#00E5FF;margin-bottom:16px}
+.cert-body{background:rgba(255,255,255,.05);border:3px solid #FFD700;border-radius:18px;padding:24px;margin:14px 0;box-shadow:0 0 30px rgba(255,215,0,.3)}
+.cert-name{font-size:1.8rem;color:#fff;margin:10px 0}
+.confetti-p{position:fixed;pointer-events:none;z-index:9999;border-radius:2px;animation:cffall 3s ease-in forwards}
+@keyframes cffall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.feedback-msg{text-align:center;font-size:1.2rem;padding:10px;border-radius:12px;margin:10px 0}
+.feedback-msg.good{background:rgba(86,192,43,.2);color:#56C02B;border:2px solid #56C02B}
+.feedback-msg.bad{background:rgba(244,67,54,.15);color:#FF8A80;border:2px solid #FF8A8050}
+.order-exercise{margin:14px 0}
+.order-line{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);border-radius:10px;padding:12px;margin:6px 0;cursor:pointer;font-size:1.05rem;display:flex;align-items:center;gap:10px;transition:all .2s}
+.order-line:hover{border-color:#00E5FF;background:rgba(0,229,255,.08)}
+.order-line.selected{border-color:#FFD700;background:rgba(255,215,0,.1)}
+.order-line .num-badge{background:#7B1FA2;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.badge-lock{font-size:1.5rem;margin-left:6px}
+@media(max-width:480px){.quiz-opts{grid-template-columns:1fr}.memory-grid{grid-template-columns:repeat(4,1fr)}.week-nav{gap:4px}.week-btn{padding:8px 10px;font-size:.9rem}}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html" class="btn-home" id="home-btn">🏠 Accueil</a>
+  <div class="page-title" id="page-title">🤖 MISSION ASTRO BOT</div>
+  <button class="btn-lang" id="lang-btn" onclick="toggleLang()">🇫🇷 FR</button>
+</div>
+
+<div class="week-nav" id="week-nav"></div>
+<div class="content-area" id="content-area"></div>
+
+<!-- Quiz modal -->
+<div class="modal-overlay" id="quiz-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('quiz-modal')">✕</button>
+    <div id="quiz-inner"></div>
+  </div>
+</div>
+
+<!-- Memory modal -->
+<div class="modal-overlay" id="memory-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('memory-modal')">✕</button>
+    <div id="memory-inner"></div>
+  </div>
+</div>
+
+<!-- Certificate modal -->
+<div class="modal-overlay" id="cert-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('cert-modal')">✕</button>
+    <div id="cert-inner"></div>
+  </div>
+</div>
+
+<script>
+// ── LANG ─────────────────────────────────────────────────────────────────
+var LANG = localStorage.getItem("aziz-lang") || "fr";
+function toggleLang() {
+  LANG = LANG === "fr" ? "es" : "fr";
+  localStorage.setItem("aziz-lang", LANG);
+  document.getElementById("lang-btn").textContent = LANG === "fr" ? "🇫🇷 FR" : "🇪🇸 ES";
+  renderCurrentWeek();
+}
+function t(fr, es) { return LANG === "es" ? es : fr; }
+
+// ── SPEECH ───────────────────────────────────────────────────────────────
+function speak(text, lang) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = lang || "en-US";
+  u.rate = 0.85;
+  u.volume = 1;
+  speechSynthesis.speak(u);
+}
+function speakFr(text) { speak(text, "fr-FR"); }
+
+// ── DATA ─────────────────────────────────────────────────────────────────
+// vocab: [english, french, emoji]
+var WEEKS = [
+  {
+    theme: ["La maison et la famille", "La casa y la familia"],
+    vocab: [
+      ["bedroom","chambre","🛏️"],["living room","salon","🛋️"],["kitchen","cuisine","🍳"],
+      ["bathroom","salle de bain","🛁"],["garden","jardin","🌻"],["door","porte","🚪"],
+      ["window","fenêtre","🪟"],["table","table","🍽️"],["chair","chaise","🪑"],
+      ["bed","lit","🛏"],["sofa","canapé","🛋"],["lamp","lampe","💡"],
+      ["stairs","escaliers","🪜"],["wall","mur","🧱"],["floor","sol","🟫"]
+    ],
+    botMsg: [
+      ["Mission 1 Aziz ! Pour explorer ta maison comme un vrai astronaute, tu dois connaître chaque pièce en anglais !",
+       "¡Misión 1 Aziz! ¡Para explorar tu casa como un verdadero astronauta, debes conocer cada habitación en inglés!"],
+      ["Aziz, écoute ce dialogue entre toi et maman. Puis rejoue-le !",
+       "¡Aziz, escucha este diálogo entre tú y mamá. ¡Luego repítelo!"],
+      ["Mission accomplie Aziz ! Maintenant le test final de la semaine !",
+       "¡Misión cumplida Aziz! ¡Ahora la prueba final de la semana!"]
+    ],
+    dialogue: [
+      {who:"Maman", en:"Aziz, can you tidy your bedroom please ?", fr:"Aziz, tu peux ranger ta chambre s'il te plaît ?", es:"¡Aziz, puedes ordenar tu habitación por favor?"},
+      {who:"Aziz", en:"Yes mum ! Where is my toy box ?", fr:"Oui maman ! Où est ma boîte à jouets ?", es:"¡Sí mamá! ¿Dónde está mi caja de juguetes?"},
+      {who:"Maman", en:"It is under your bed !", fr:"Elle est sous ton lit !", es:"¡Está debajo de tu cama!"},
+      {who:"Aziz", en:"Found it ! Mum, can I watch TV after ?", fr:"Je l'ai trouvée ! Maman, je peux regarder la TV après ?", es:"¡La encontré! Mamá, ¿puedo ver la tele después?"},
+      {who:"Maman", en:"Yes, but finish your room first !", fr:"Oui, mais finis ta chambre d'abord !", es:"¡Sí, pero termina tu habitación primero!"},
+      {who:"Aziz", en:"Ok mum ! The bedroom is clean now !", fr:"Ok maman ! La chambre est propre maintenant !", es:"¡Okey mamá! ¡La habitación está limpia ahora!"},
+      {who:"Maman", en:"Well done ! You are so helpful !", fr:"Bravo ! Tu es tellement serviable !", es:"¡Muy bien! ¡Eres tan servicial!"},
+      {who:"Aziz", en:"Thank you mum ! I love our house !", fr:"Merci maman ! J'adore notre maison !", es:"¡Gracias mamá! ¡Me encanta nuestra casa!"}
+    ],
+    bonus: [
+      "Utilise 'there is / there are'. Décris ta chambre en 5 phrases complètes en anglais !\nExemple : There is a bed near the window. There are two lamps on the table.",
+      "¡Usa 'there is / there are'. ¡Describe tu habitación en 5 frases completas en inglés!\nEjemplo: There is a bed near the window. There are two lamps on the table."
+    ]
+  },
+  {
+    theme: ["La plage et l'été à Palma", "La playa y el verano en Palma"],
+    vocab: [
+      ["beach","plage","🏖️"],["sea","mer","🌊"],["sand","sable","🏜️"],
+      ["sun","soleil","☀️"],["wave","vague","🌊"],["towel","serviette","🏊"],
+      ["sunscreen","crème solaire","🧴"],["swimsuit","maillot","👙"],["shell","coquillage","🐚"],
+      ["fish","poisson","🐟"],["boat","bateau","⛵"],["palm tree","palmier","🌴"],
+      ["umbrella","parasol","☂️"],["ice cream","glace","🍦"],["sandcastle","château de sable","🏰"]
+    ],
+    botMsg: [
+      ["Mission 2 ! Apprends le vocabulaire de la plage de Palma. C'est l'été !",
+       "¡Misión 2! ¡Aprende el vocabulario de la playa de Palma. ¡Es verano!"],
+      ["Aziz ! Je n'ai jamais vu la mer ! Décris-moi la plage de Palma !",
+       "¡Aziz! ¡Nunca he visto el mar! ¡Descríbeme la playa de Palma!"],
+      ["Super boulot ! Le quiz de la semaine 2 commence !",
+       "¡Súper trabajo! ¡Empieza el quiz de la semana 2!"]
+    ],
+    dialogue: [
+      {who:"Astro Bot", en:"Aziz ! The beach is so exciting ! What can you see ?", fr:"Aziz ! La plage c'est trop bien ! Qu'est-ce que tu vois ?", es:"¡Aziz! ¡La playa es emocionante! ¿Qué puedes ver?"},
+      {who:"Aziz", en:"Astro Bot ! The beach is amazing ! The sea is blue and warm !", fr:"Astro Bot ! La plage est incroyable ! La mer est bleue et chaude !", es:"¡Astro Bot! ¡La playa es increíble! ¡El mar es azul y cálido!"},
+      {who:"Astro Bot", en:"What can you see on the beach ?", fr:"Qu'est-ce que tu vois sur la plage ?", es:"¿Qué puedes ver en la playa?"},
+      {who:"Aziz", en:"I can see golden sand, palm trees and lots of people !", fr:"Je vois du sable doré, des palmiers et plein de gens !", es:"¡Puedo ver arena dorada, palmeras y mucha gente!"},
+      {who:"Astro Bot", en:"What do you like to do at the beach ?", fr:"Qu'est-ce que tu aimes faire à la plage ?", es:"¿Qué te gusta hacer en la playa?"},
+      {who:"Aziz", en:"I love to swim, build sandcastles and eat ice cream !", fr:"J'adore nager, faire des châteaux de sable et manger des glaces !", es:"¡Me encanta nadar, hacer castillos de arena y comer helados!"},
+      {who:"Astro Bot", en:"What flavour ice cream do you like ?", fr:"Quel parfum de glace tu préfères ?", es:"¿Qué sabor de helado te gusta?"},
+      {who:"Aziz", en:"I love chocolate and strawberry !", fr:"J'adore chocolat et fraise !", es:"¡Me encanta el chocolate y la fresa!"},
+      {who:"Astro Bot", en:"Palma sounds like paradise !", fr:"Palma ressemble à un paradis !", es:"¡Palma suena como un paraíso!"},
+      {who:"Aziz", en:"It is ! You should visit one day !", fr:"C'est vrai ! Tu devrais venir un jour !", es:"¡Es cierto! ¡Deberías visitarla un día!"}
+    ],
+    bonus: [
+      "Décris la plage de Palma en 5 phrases complètes ! Utilise : I can see, There is, I love, The sea is...",
+      "¡Describe la playa de Palma en 5 frases completas! Usa: I can see, There is, I love, The sea is..."
+    ]
+  },
+  {
+    theme: ["Les animaux et la nature", "Los animales y la naturaleza"],
+    vocab: [
+      ["dog","chien","🐕"],["cat","chat","🐈"],["bird","oiseau","🐦"],
+      ["horse","cheval","🐴"],["lion","lion","🦁"],["elephant","éléphant","🐘"],
+      ["dolphin","dauphin","🐬"],["turtle","tortue","🐢"],["butterfly","papillon","🦋"],
+      ["bee","abeille","🐝"],["spider","araignée","🕷️"],["eagle","aigle","🦅"],
+      ["shark","requin","🦈"],["whale","baleine","🐳"],["fish","poisson","🐟"]
+    ],
+    botMsg: [
+      ["Mission 3 ! Les animaux ! Il y a des animaux incroyables à Palma et dans l'espace aussi !",
+       "¡Misión 3! ¡Los animales! ¡Hay animales increíbles en Palma y también en el espacio!"],
+      ["Aziz, tu vas au zoo avec maman ! Qu'est-ce que tu vois ?",
+       "¡Aziz, vas al zoo con mamá! ¿Qué ves?"],
+      ["Quiz animaux ! C'est parti !",
+       "¡Quiz de animales! ¡Vamos!"]
+    ],
+    dialogue: [
+      {who:"Maman", en:"Aziz, look ! A dolphin is jumping in the sea !", fr:"Aziz, regarde ! Un dauphin saute dans la mer !", es:"¡Aziz, mira! ¡Un delfín está saltando en el mar!"},
+      {who:"Aziz", en:"Wow mum ! Dolphins are so beautiful !", fr:"Waouh maman ! Les dauphins sont si beaux !", es:"¡Vaya mamá! ¡Los delfines son tan hermosos!"},
+      {who:"Maman", en:"What is your favourite animal Aziz ?", fr:"Quel est ton animal préféré Aziz ?", es:"¿Cuál es tu animal favorito Aziz?"},
+      {who:"Aziz", en:"I love eagles ! They can fly very high !", fr:"J'adore les aigles ! Ils peuvent voler très haut !", es:"¡Me encantan las águilas! ¡Pueden volar muy alto!"},
+      {who:"Maman", en:"Can you see the whale over there ?", fr:"Tu vois la baleine là-bas ?", es:"¿Puedes ver la ballena allí?"},
+      {who:"Aziz", en:"Yes ! It is huge ! Whales are the biggest animals in the sea !", fr:"Oui ! Elle est énorme ! Les baleines sont les plus grands animaux de la mer !", es:"¡Sí! ¡Es enorme! ¡Las ballenas son los animales más grandes del mar!"}
+    ],
+    bonus: [
+      "Décris 3 animaux en anglais : leur taille, couleur et ce qu'ils mangent !\nExemple : The eagle is big. It is brown. It eats fish.",
+      "¡Describe 3 animales en inglés: su tamaño, color y qué comen!\nEjemplo: The eagle is big. It is brown. It eats fish."
+    ]
+  },
+  {
+    theme: ["Les courses et les chiffres", "Las compras y los números"],
+    vocab: [
+      ["apple","pomme","🍎"],["banana","banane","🍌"],["carrot","carotte","🥕"],
+      ["bread","pain","🍞"],["milk","lait","🥛"],["eggs","œufs","🥚"],
+      ["cheese","fromage","🧀"],["orange","orange","🍊"],["tomato","tomate","🍅"],
+      ["potato","pomme de terre","🥔"],["water","eau","💧"],["juice","jus","🧃"],
+      ["rice","riz","🍚"],["butter","beurre","🧈"],["sugar","sucre","🍬"]
+    ],
+    botMsg: [
+      ["Mission 4 ! Les courses ! Astro Bot a besoin d'apprendre les mots du supermarché !",
+       "¡Misión 4! ¡Las compras! ¡Astro Bot necesita aprender las palabras del supermercado!"],
+      ["Aziz va faire les courses avec maman à Palma !",
+       "¡Aziz va de compras con mamá a Palma!"],
+      ["Quiz supermarché ! C'est l'heure de payer !",
+       "¡Quiz supermercado! ¡Es hora de pagar!"]
+    ],
+    dialogue: [
+      {who:"Maman", en:"Aziz, we need to go to the supermarket !", fr:"Aziz, on doit aller au supermarché !", es:"¡Aziz, tenemos que ir al supermercado!"},
+      {who:"Aziz", en:"What do we need mum ?", fr:"On a besoin de quoi maman ?", es:"¿Qué necesitamos mamá?"},
+      {who:"Maman", en:"We need bread, milk, eggs and some fruit.", fr:"On a besoin de pain, lait, œufs et des fruits.", es:"Necesitamos pan, leche, huevos y algo de fruta."},
+      {who:"Aziz", en:"How much is the bread ?", fr:"Combien coûte le pain ?", es:"¿Cuánto cuesta el pan?"},
+      {who:"Maman", en:"It is one euro fifty. Can you count the money ?", fr:"C'est un euro cinquante. Tu peux compter l'argent ?", es:"Son un euro cincuenta. ¿Puedes contar el dinero?"},
+      {who:"Aziz", en:"Yes mum ! One, two, three euros. Here you are !", fr:"Oui maman ! Un, deux, trois euros. Voilà !", es:"¡Sí mamá! Uno, dos, tres euros. ¡Aquí tienes!"},
+      {who:"Maman", en:"Perfect ! You are a great shopping helper !", fr:"Parfait ! Tu es un super aide pour les courses !", es:"¡Perfecto! ¡Eres un gran ayudante para las compras!"}
+    ],
+    bonus: [
+      "Écris une liste de courses complète en anglais pour une semaine ! Au moins 10 aliments avec les quantités !\nExemple : two apples, one litre of milk, three eggs...",
+      "¡Escribe una lista de la compra completa en inglés para una semana! ¡Al menos 10 alimentos con cantidades!\nEjemplo: two apples, one litre of milk, three eggs..."
+    ]
+  },
+  {
+    theme: ["Le restaurant et la nourriture", "El restaurante y la comida"],
+    vocab: [
+      ["menu","menu","📋"],["soup","soupe","🍲"],["pizza","pizza","🍕"],
+      ["burger","hamburger","🍔"],["salad","salade","🥗"],["water","eau","💧"],
+      ["juice","jus","🧃"],["dessert","dessert","🍮"],["cake","gâteau","🎂"],
+      ["chocolate","chocolat","🍫"],["waiter","serveur","👨‍🍳"],["bill","addition","💰"],
+      ["fork","fourchette","🍴"],["spoon","cuillère","🥄"],["delicious","délicieux","😋"]
+    ],
+    botMsg: [
+      ["Mission 5 ! Au restaurant à Palma ! Astro Bot veut goûter la cuisine de la Terre !",
+       "¡Misión 5! ¡En el restaurante de Palma! ¡Astro Bot quiere probar la comida de la Tierra!"],
+      ["Aziz commande au restaurant avec Astro Bot !",
+       "¡Aziz pide en el restaurante con Astro Bot!"],
+      ["Quiz restaurant ! Qu'est-ce que vous commandez ?",
+       "¡Quiz restaurante! ¿Qué van a pedir?"]
+    ],
+    dialogue: [
+      {who:"Waiter", en:"Good evening ! Welcome to our restaurant !", fr:"Bonsoir ! Bienvenue dans notre restaurant !", es:"¡Buenas noches! ¡Bienvenidos a nuestro restaurante!"},
+      {who:"Aziz", en:"Thank you ! Can we have a table for two please ?", fr:"Merci ! On peut avoir une table pour deux s'il vous plaît ?", es:"¡Gracias! ¿Podemos tener una mesa para dos por favor?"},
+      {who:"Waiter", en:"Of course ! Here is the menu.", fr:"Bien sûr ! Voici le menu.", es:"¡Por supuesto! Aquí está el menú."},
+      {who:"Astro Bot", en:"What is pizza ? I have never eaten pizza !", fr:"C'est quoi une pizza ? Je n'ai jamais mangé de pizza !", es:"¿Qué es la pizza? ¡Nunca he comido pizza!"},
+      {who:"Aziz", en:"Pizza is delicious ! It has cheese and tomato on top !", fr:"La pizza est délicieuse ! Elle a du fromage et de la tomate dessus !", es:"¡La pizza es deliciosa! ¡Tiene queso y tomate encima!"},
+      {who:"Astro Bot", en:"I want to try pizza please !", fr:"Je veux essayer la pizza s'il vous plaît !", es:"¡Quiero probar la pizza por favor!"},
+      {who:"Waiter", en:"And for dessert ? We have chocolate cake !", fr:"Et pour le dessert ? Nous avons du gâteau au chocolat !", es:"¿Y de postre? ¡Tenemos tarta de chocolate!"},
+      {who:"Aziz", en:"Yes please ! Can we have the bill after ?", fr:"Oui s'il vous plaît ! On peut avoir l'addition après ?", es:"¡Sí por favor! ¿Podemos pedir la cuenta después?"}
+    ],
+    bonus: [
+      "Écris un menu complet de restaurant en anglais ! Entrées, plats, desserts, boissons avec des prix !\nExemple : Starter: tomato soup - 3€. Main: pizza margherita - 8€...",
+      "¡Escribe un menú completo de restaurante en inglés! Entrantes, platos, postres, bebidas con precios!\nEjemplo: Starter: tomato soup - 3€. Main: pizza margherita - 8€..."
+    ]
+  },
+  {
+    theme: ["L'Aïkido et le sport", "El Aïkido y el deporte"],
+    vocab: [
+      ["sport","sport","⚽"],["swimming","natation","🏊"],["running","course","🏃"],
+      ["jumping","saut","🦘"],["throwing","lancer","🤾"],["winning","gagner","🏆"],
+      ["team","équipe","👥"],["ball","balle","⚽"],["belt","ceinture","🥋"],
+      ["mat","tapis","🤸"],["training","entraînement","💪"],["coach","entraîneur","👨‍🏫"],
+      ["match","match","🎯"],["trophy","trophée","🏆"],["champion","champion","🥇"]
+    ],
+    botMsg: [
+      ["Mission 6 ! Le sport ! Aziz fait de l'Aïkido — c'est un art martial japonais !",
+       "¡Misión 6! ¡El deporte! ¡Aziz practica Aïkido, es un arte marcial japonés!"],
+      ["Aziz se prépare pour son cours d'Aïkido à Palma !",
+       "¡Aziz se prepara para su clase de Aïkido en Palma!"],
+      ["Quiz sport ! En piste champion !",
+       "¡Quiz deporte! ¡A la pista campeón!"]
+    ],
+    dialogue: [
+      {who:"Maman", en:"Aziz, are you ready for your Aikido class ?", fr:"Aziz, tu es prêt pour ton cours d'Aïkido ?", es:"¿Aziz, estás listo para tu clase de Aïkido?"},
+      {who:"Aziz", en:"Yes mum ! I have my belt and my mat bag !", fr:"Oui maman ! J'ai ma ceinture et mon sac de tapis !", es:"¡Sí mamá! ¡Tengo mi cinturón y mi bolsa de tatami!"},
+      {who:"Maman", en:"What do you love most about Aikido ?", fr:"Qu'est-ce que tu préfères dans l'Aïkido ?", es:"¿Qué es lo que más te gusta del Aïkido?"},
+      {who:"Aziz", en:"I love the training ! We practice throws and moves !", fr:"J'adore l'entraînement ! On pratique des lancers et des mouvements !", es:"¡Me encanta el entrenamiento! ¡Practicamos lanzamientos y movimientos!"},
+      {who:"Maman", en:"Well done Aziz ! You are becoming a real champion !", fr:"Bravo Aziz ! Tu deviens un vrai champion !", es:"¡Muy bien Aziz! ¡Te estás convirtiendo en un verdadero campeón!"},
+      {who:"Aziz", en:"Thank you mum ! One day I will win a trophy !", fr:"Merci maman ! Un jour je gagnerai un trophée !", es:"¡Gracias mamá! ¡Un día ganaré un trofeo!"}
+    ],
+    bonus: [
+      "Décris une séance d'Aïkido en 5 phrases complètes en anglais !\nUtilise : first, then, after that, finally. Ex: First we warm up. Then we practice throws.",
+      "¡Describe una sesión de Aïkido en 5 frases completas en inglés!\nUsa: first, then, after that, finally. Ej: First we warm up. Then we practice throws."
+    ]
+  },
+  {
+    theme: ["Les émotions et les aventures", "Las emociones y las aventuras"],
+    vocab: [
+      ["happy","heureux","😊"],["sad","triste","😢"],["angry","en colère","😠"],
+      ["scared","effrayé","😨"],["excited","excité","🤩"],["brave","courageux","💪"],
+      ["surprised","surpris","😲"],["tired","fatigué","😴"],["proud","fier","😤"],
+      ["worried","inquiet","😟"],["dream","rêve","💭"],["adventure","aventure","🗺️"],
+      ["magic","magie","✨"],["hero","héros","🦸"],["story","histoire","📖"]
+    ],
+    botMsg: [
+      ["Mission 7 ! Les émotions ! Les astronautes ressentent beaucoup d'émotions dans l'espace !",
+       "¡Misión 7! ¡Las emociones! ¡Los astronautas sienten muchas emociones en el espacio!"],
+      ["Aziz et Astro Bot vivent une aventure dans l'espace !",
+       "¡Aziz y Astro Bot viven una aventura en el espacio!"],
+      ["Quiz émotions et aventures ! On y va !",
+       "¡Quiz emociones y aventuras! ¡Vamos!"]
+    ],
+    dialogue: [
+      {who:"Astro Bot", en:"Aziz ! I have a surprise ! We are going to space together !", fr:"Aziz ! J'ai une surprise ! On va dans l'espace ensemble !", es:"¡Aziz! ¡Tengo una sorpresa! ¡Vamos al espacio juntos!"},
+      {who:"Aziz", en:"What ! I am so excited ! But also a little scared !", fr:"Quoi ! Je suis tellement excité ! Mais aussi un peu effrayé !", es:"¡Qué! ¡Estoy muy emocionado! ¡Pero también un poco asustado!"},
+      {who:"Astro Bot", en:"Do not worry ! You are brave ! I will protect you !", fr:"Ne t'inquiète pas ! Tu es courageux ! Je vais te protéger !", es:"¡No te preocupes! ¡Eres valiente! ¡Yo te protegeré!"},
+      {who:"Aziz", en:"Look at the stars ! They are so beautiful ! I am so happy !", fr:"Regarde les étoiles ! Elles sont si belles ! Je suis tellement heureux !", es:"¡Mira las estrellas! ¡Son tan hermosas! ¡Estoy muy feliz!"},
+      {who:"Astro Bot", en:"You are a real hero Aziz ! This is our adventure !", fr:"Tu es un vrai héros Aziz ! C'est notre aventure !", es:"¡Eres un verdadero héroe Aziz! ¡Esta es nuestra aventura!"},
+      {who:"Aziz", en:"Astro Bot, this is the best dream I have ever had !", fr:"Astro Bot, c'est le meilleur rêve que j'ai jamais eu !", es:"¡Astro Bot, este es el mejor sueño que he tenido!"},
+      {who:"Astro Bot", en:"It is not a dream Aziz. It is magic !", fr:"Ce n'est pas un rêve Aziz. C'est de la magie !", es:"¡No es un sueño Aziz. ¡Es magia!"}
+    ],
+    bonus: [
+      "Écris une mini-histoire de 5 phrases en anglais avec ton héros préféré !\nUtilise les mots : adventure, brave, magic, hero, excited.\nEx: One day, a brave hero had a magic adventure...",
+      "¡Escribe una mini-historia de 5 frases en inglés con tu héroe favorito!\nUsa las palabras: adventure, brave, magic, hero, excited.\nEj: One day, a brave hero had a magic adventure..."
+    ]
+  },
+  {
+    theme: ["Révision générale + Certificat", "Revisión general + Certificado"],
+    vocab: [],
+    botMsg: [
+      ["Mission finale ! On révise TOUT ! 50 mots flash de toutes les semaines !",
+       "¡Misión final! ¡Repasamos TODO! ¡50 palabras flash de todas las semanas!"],
+      ["Le grand dialogue final ! Aziz et Astro Bot parlent de tout l'été !",
+       "¡El gran diálogo final! ¡Aziz y Astro Bot hablan de todo el verano!"],
+      ["LE GRAND QUIZ FINAL ! 30 questions — Êtes-vous prêt Champion ?",
+       "¡EL GRAN QUIZ FINAL! 30 preguntas — ¿Estás listo Campeón?"]
+    ],
+    dialogue: [
+      {who:"Astro Bot", en:"Aziz ! Summer is ending. What did you learn ?", fr:"Aziz ! L'été se termine. Qu'est-ce que tu as appris ?", es:"¡Aziz! El verano se acaba. ¿Qué has aprendido?"},
+      {who:"Aziz", en:"So much Astro Bot ! I learned all the rooms of my house !", fr:"Tellement de choses ! J'ai appris toutes les pièces de ma maison !", es:"¡Muchísimo! ¡Aprendí todas las habitaciones de mi casa!"},
+      {who:"Astro Bot", en:"And the beach ? Can you describe Palma beach ?", fr:"Et la plage ? Tu peux décrire la plage de Palma ?", es:"¿Y la playa? ¿Puedes describir la playa de Palma?"},
+      {who:"Aziz", en:"Yes ! The beach has golden sand, blue sea and palm trees. I love it !", fr:"Oui ! La plage a du sable doré, une mer bleue et des palmiers. Je l'adore !", es:"¡Sí! La playa tiene arena dorada, mar azul y palmeras. ¡Me encanta!"},
+      {who:"Astro Bot", en:"What about animals ? What is your favourite ?", fr:"Et les animaux ? Lequel est ton préféré ?", es:"¿Y los animales? ¿Cuál es tu favorito?"},
+      {who:"Aziz", en:"I love dolphins ! They are intelligent and beautiful !", fr:"J'adore les dauphins ! Ils sont intelligents et beaux !", es:"¡Me encantan los delfines! ¡Son inteligentes y hermosos!"},
+      {who:"Astro Bot", en:"You also did Aikido this summer, right ?", fr:"Tu as aussi fait de l'Aïkido cet été, non ?", es:"También hiciste Aïkido este verano, ¿verdad?"},
+      {who:"Aziz", en:"Yes ! I trained hard and I feel so proud !", fr:"Oui ! Je me suis entraîné dur et je suis si fier !", es:"¡Sí! ¡Entrené mucho y estoy muy orgulloso!"},
+      {who:"Astro Bot", en:"How do you feel at the end of this summer ?", fr:"Comment tu te sens à la fin de cet été ?", es:"¿Cómo te sientes al final de este verano?"},
+      {who:"Aziz", en:"I feel happy, excited and very proud ! This was the best summer !", fr:"Je me sens heureux, excité et très fier ! C'était le meilleur été !", es:"¡Me siento feliz, emocionado y muy orgulloso! ¡Este fue el mejor verano!"},
+      {who:"Astro Bot", en:"You have become a real English champion Aziz !", fr:"Tu es devenu un vrai champion d'anglais Aziz !", es:"¡Te has convertido en un verdadero campeón de inglés Aziz!"},
+      {who:"Aziz", en:"Thank you Astro Bot ! See you next summer !", fr:"Merci Astro Bot ! À l'été prochain !", es:"¡Gracias Astro Bot! ¡Hasta el próximo verano!"}
+    ],
+    bonus: []
+  }
+];
+
+// ── STORAGE ───────────────────────────────────────────────────────────────
+function getChecked(id) { return !!localStorage.getItem("aziz-" + id); }
+function setChecked(id) { localStorage.setItem("aziz-" + id, "1"); }
+function getBonusUnlocked(wk) { return !!localStorage.getItem("aziz-anglais-bonus-w" + wk); }
+function setBonusUnlocked(wk) { localStorage.setItem("aziz-anglais-bonus-w" + wk, "1"); }
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+var currentWeek = 0;
+var currentLesson = 0;
+var quizData = { questions:[], idx:0, score:0, wk:0, ln:0, isFinal:false };
+var memData = { cards:[], flipped:[], matched:0 };
+
+// ── STARS ─────────────────────────────────────────────────────────────────
+(function generateStars() {
+  for (var i = 0; i < 80; i++) {
+    var s = document.createElement("div");
+    s.className = "star";
+    var size = (Math.random() * 3 + 1) + "px";
+    s.style.cssText = "width:" + size + ";height:" + size + ";left:" + (Math.random()*100) + "vw;top:" + (Math.random()*100) + "vh;--d:" + (Math.random()*3+1) + "s;animation-delay:" + (Math.random()*3) + "s";
+    document.body.appendChild(s);
+  }
+})();
+
+// ── WEEK NAV ──────────────────────────────────────────────────────────────
+function renderWeekNav() {
+  var nav = document.getElementById("week-nav");
+  nav.innerHTML = "";
+  for (var i = 0; i < 8; i++) {
+    var allDone = getChecked("anglais-s"+(i+1)+"-l1") && getChecked("anglais-s"+(i+1)+"-l2") && getChecked("anglais-s"+(i+1)+"-l3");
+    var btn = document.createElement("button");
+    btn.className = "week-btn" + (i === currentWeek ? " active" : "") + (allDone ? " done" : "");
+    btn.textContent = (allDone ? "✅ " : "") + "S" + (i+1);
+    btn.onclick = (function(idx){ return function(){ currentWeek = idx; currentLesson = 0; renderCurrentWeek(); }; })(i);
+    nav.appendChild(btn);
+  }
+}
+
+// ── RENDER WEEK ───────────────────────────────────────────────────────────
+function renderCurrentWeek() {
+  renderWeekNav();
+  document.getElementById("lang-btn").textContent = LANG === "fr" ? "🇫🇷 FR" : "🇪🇸 ES";
+  var wk = WEEKS[currentWeek];
+  var wi = currentWeek + 1;
+  var area = document.getElementById("content-area");
+
+  // Week 8 special
+  if (currentWeek === 7) { renderWeek8(); return; }
+
+  var vocab = wk.vocab;
+  var isS1 = currentWeek === 0;
+  var isS2 = currentWeek === 1;
+
+  var html = "<div class='week-header'>";
+  html += "<h2>" + t("Semaine " + wi, "Semana " + wi) + " — " + t(wk.theme[0], wk.theme[1]) + "</h2>";
+  html += "<p>3 " + t("leçons","lecciones") + " · " + t("vocabulaire + dialogue + quiz","vocabulario + diálogo + quiz") + "</p>";
+  html += "</div>";
+
+  html += "<div class='lesson-tabs'>";
+  for (var l = 0; l < 3; l++) {
+    var lid = "anglais-s" + wi + "-l" + (l+1);
+    var lbl = l === 0 ? t("Vocabulaire","Vocabulario") : l === 1 ? t("Dialogue","Diálogo") : t("Quiz","Quiz");
+    var lIcon = getChecked(lid) ? "✅ " : "";
+    html += "<button class='lesson-tab" + (l === currentLesson ? " active" : "") + (getChecked(lid) ? " done" : "") + "' onclick='switchLesson(" + l + ")'>" + lIcon + lbl + "</button>";
+  }
+  html += "</div>";
+
+  // LESSON 1 — VOCAB
+  html += "<div class='lesson-panel" + (currentLesson === 0 ? " active" : "") + "' id='panel-l1'>";
+  html += "<div class='astrobot-bubble'><div class='astrobot-avatar'>🤖</div><div class='astrobot-text'>" + t(wk.botMsg[0][0], wk.botMsg[0][1]) + "</div></div>";
+  html += "<div class='section-title'>📚 " + t("Les mots de la semaine","Las palabras de la semana") + "</div>";
+  html += "<div class='vocab-grid'>";
+  vocab.forEach(function(v, vi) {
+    html += "<div class='vocab-card'>";
+    html += "<button class='audio-btn' onclick='speak(\"" + v[0].replace(/"/g,"") + "\")' title='Écouter'>🔊</button>";
+    html += "<span class='emoji'>" + v[2] + "</span>";
+    html += "<span class='en-word'>" + v[0] + "</span>";
+    html += "<span class='fr-word'>" + v[1] + "</span>";
+    html += "</div>";
+  });
+  html += "</div>";
+  html += "<div style='display:flex;gap:10px;flex-wrap:wrap;margin-top:10px'>";
+  html += "<button class='btn-primary' onclick='startMemory(" + currentWeek + ")'>🃏 " + t("Jeu Memory","Juego Memory") + "</button>";
+  html += "<button class='btn-primary' onclick='startQuiz(" + currentWeek + ",0,false)'>❓ " + t("Quiz vocabulaire","Quiz vocabulario") + "</button>";
+  html += "</div>";
+  var lid1 = "anglais-s" + wi + "-l1";
+  html += "<button class='btn-done" + (getChecked(lid1) ? " checked" : "") + "' onclick='markDone(\"" + lid1 + "\")'>" + (getChecked(lid1) ? "✅ " + t("Leçon faite !","¡Lección hecha!") : "✓ " + t("J'ai terminé cette leçon !","¡He terminado esta lección!")) + "</button>";
+  html += "</div>";
+
+  // LESSON 2 — DIALOGUE
+  html += "<div class='lesson-panel" + (currentLesson === 1 ? " active" : "") + "' id='panel-l2'>";
+  html += "<div class='astrobot-bubble'><div class='astrobot-avatar'>🤖</div><div class='astrobot-text'>" + t(wk.botMsg[1][0], wk.botMsg[1][1]) + "</div></div>";
+  html += "<button class='btn-listen-all' onclick='listenAll(" + currentWeek + ")'>▶ " + t("ÉCOUTER TOUT LE DIALOGUE","ESCUCHAR TODO EL DIÁLOGO") + "</button>";
+  html += "<div class='dialogue-box' id='dialogue-box'>";
+  wk.dialogue.forEach(function(line, di) {
+    var isAlt = di % 2 === 1;
+    html += "<div class='dialogue-line " + (isAlt ? "speaker-b" : "speaker-a") + "'>";
+    html += "<div class='dialogue-speaker'>" + line.who + "</div>";
+    html += "<div class='dialogue-en'>" + line.en + "</div>";
+    html += "<div class='dialogue-fr' id='trans-" + currentWeek + "-" + di + "'>" + (LANG === "es" ? line.es : line.fr) + "</div>";
+    html += "<div class='dialogue-btns'>";
+    html += "<button class='btn-audio' onclick='speak(\"" + line.en.replace(/"/g, "") + "\")'>🔊</button>";
+    html += "<button class='btn-trans' onclick='toggleTrans(\"trans-" + currentWeek + "-" + di + "\")'>👁️ " + t("Traduction","Traducción") + "</button>";
+    html += "</div></div>";
+  });
+  html += "</div>";
+  if (isS1) {
+    html += "<div class='section-title'>🔀 " + t("Remets dans l'ordre","Pon en orden") + "</div>";
+    html += renderOrderExercise(wk.dialogue);
+  }
+  var lid2 = "anglais-s" + wi + "-l2";
+  html += "<button class='btn-done" + (getChecked(lid2) ? " checked" : "") + "' onclick='markDone(\"" + lid2 + "\")'>" + (getChecked(lid2) ? "✅ " + t("Leçon faite !","¡Lección hecha!") : "✓ " + t("J'ai terminé cette leçon !","¡He terminado esta lección!")) + "</button>";
+  html += "</div>";
+
+  // LESSON 3 — QUIZ
+  html += "<div class='lesson-panel" + (currentLesson === 2 ? " active" : "") + "' id='panel-l3'>";
+  html += "<div class='astrobot-bubble'><div class='astrobot-avatar'>🤖</div><div class='astrobot-text'>" + t(wk.botMsg[2][0], wk.botMsg[2][1]) + "</div></div>";
+  html += "<button class='btn-primary' onclick='startQuiz(" + currentWeek + ",2,false)'>🚀 " + t("LANCER LE QUIZ","LANZAR EL QUIZ") + " (15 " + t("questions","preguntas") + ")</button>";
+  if (getBonusUnlocked(wi)) {
+    html += "<div class='bonus-box visible'>";
+    html += "<div class='bonus-title'>🔓 BONUS " + t("DÉBLOQUÉ","DESBLOQUEADO") + " !</div>";
+    html += "<div class='bonus-content' style='white-space:pre-line'>" + t(wk.bonus[0], wk.bonus[1]) + "</div>";
+    html += "</div>";
+  } else {
+    html += "<p style='color:#C0C0C0;margin-top:12px;font-size:1.05rem'>🔒 " + t("Bonus débloqué si score ≥ 80% !","¡Bonus desbloqueado si puntuación ≥ 80%!") + "</p>";
+  }
+  var lid3 = "anglais-s" + wi + "-l3";
+  html += "<button class='btn-done" + (getChecked(lid3) ? " checked" : "") + "' onclick='markDone(\"" + lid3 + "\")'>" + (getChecked(lid3) ? "✅ " + t("Leçon faite !","¡Lección hecha!") : "✓ " + t("J'ai terminé cette leçon !","¡He terminado esta lección!")) + "</button>";
+  html += "</div>";
+
+  area.innerHTML = html;
+}
+
+function renderOrderExercise(dialogue) {
+  var lines = dialogue.slice();
+  var shuffled = lines.map(function(l, i){ return {i:i, en:l.en}; }).sort(function(){ return Math.random()-.5; });
+  var html = "<div class='order-exercise' id='order-ex'>";
+  shuffled.forEach(function(item, pos) {
+    html += "<div class='order-line' data-orig='" + item.i + "' onclick='selectOrder(this)'>";
+    html += "<span class='num-badge' id='badge-" + pos + "'>" + (pos+1) + "</span>";
+    html += "<span>" + item.en + "</span></div>";
+  });
+  html += "</div><button class='btn-primary' onclick='checkOrder()'>" + t("Vérifier l'ordre","Verificar el orden") + "</button><div id='order-result'></div>";
+  return html;
+}
+
+var orderSelected = [];
+function selectOrder(el) {
+  if (el.classList.contains("selected")) {
+    el.classList.remove("selected");
+    orderSelected = orderSelected.filter(function(e){ return e !== el; });
+  } else {
+    el.classList.add("selected");
+    orderSelected.push(el);
+  }
+}
+function checkOrder() {
+  if (!orderSelected.length) return;
+  var correct = true;
+  var res = document.getElementById("order-result");
+  orderSelected.forEach(function(el, i) {
+    if (parseInt(el.getAttribute("data-orig")) !== i) correct = false;
+  });
+  res.innerHTML = correct
+    ? "<div class='feedback-msg good'>🤖 " + t("Bravo ! Ordre parfait !","¡Bravo! ¡Orden perfecto!") + "</div>"
+    : "<div class='feedback-msg bad'>🤖 " + t("Presque Aziz ! Réessaie !","¡Casi Aziz! ¡Inténtalo de nuevo!") + "</div>";
+}
+
+function switchLesson(l) {
+  currentLesson = l;
+  renderCurrentWeek();
+}
+
+function toggleTrans(id) {
+  var el = document.getElementById(id);
+  if (el) el.classList.toggle("visible");
+}
+
+function listenAll(wk) {
+  var lines = WEEKS[wk].dialogue;
+  var i = 0;
+  function next() {
+    if (i >= lines.length) return;
+    var u = new SpeechSynthesisUtterance(lines[i].en);
+    u.lang = "en-US"; u.rate = 0.85; u.volume = 1;
+    u.onend = function() { i++; setTimeout(next, 400); };
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }
+  next();
+}
+
+// ── MEMORY GAME ───────────────────────────────────────────────────────────
+function startMemory(wk) {
+  var vocab = WEEKS[wk].vocab;
+  memData = { cards:[], flipped:[], matched:0, total:vocab.length };
+  var pairs = vocab.map(function(v){ return [{txt:v[0], pair:v[1], en:true}, {txt:v[1], pair:v[0], en:false}]; });
+  pairs = [].concat.apply([], pairs).sort(function(){ return Math.random()-.5; });
+  memData.cards = pairs;
+
+  var html = "<h3 style='color:#00E5FF;font-size:1.4rem;margin-bottom:14px'>🃏 " + t("Jeu Memory","Juego Memory") + " — " + t("Trouve les paires !","¡Encuentra las parejas!") + "</h3>";
+  html += "<p style='color:#C0C0C0;margin-bottom:12px;font-size:1rem'>" + t("Clique sur 2 cartes pour trouver la paire anglais ↔ français","Haz clic en 2 cartas para encontrar el par inglés ↔ francés") + "</p>";
+  html += "<div class='memory-grid' id='mem-grid'>";
+  pairs.forEach(function(card, i) {
+    html += "<div class='mem-card' id='mc-" + i + "' data-idx='" + i + "' onclick='flipMem(this)'>🤖</div>";
+  });
+  html += "</div><div id='mem-result' style='text-align:center;margin-top:14px'></div>";
+
+  document.getElementById("memory-inner").innerHTML = html;
+  document.getElementById("memory-modal").classList.add("active");
+}
+
+var memFlipping = false;
+function flipMem(el) {
+  if (memFlipping) return;
+  var idx = parseInt(el.getAttribute("data-idx"));
+  if (el.classList.contains("matched") || el.classList.contains("flipped")) return;
+  el.classList.add("flipped");
+  el.textContent = memData.cards[idx].txt;
+  memData.flipped.push(idx);
+  if (memData.flipped.length === 2) {
+    memFlipping = true;
+    var a = memData.flipped[0], b = memData.flipped[1];
+    var ca = memData.cards[a], cb = memData.cards[b];
+    setTimeout(function() {
+      if (ca.pair === cb.txt && cb.pair === ca.txt) {
+        document.getElementById("mc-"+a).classList.add("matched");
+        document.getElementById("mc-"+b).classList.add("matched");
+        memData.matched++;
+        if (memData.matched === memData.total) {
+          document.getElementById("mem-result").innerHTML = "<div class='feedback-msg good' style='font-size:1.3rem'>🎉 " + t("Bravo ! Toutes les paires trouvées !","¡Bravo! ¡Todos los pares encontrados!") + "</div>";
+        }
+      } else {
+        document.getElementById("mc-"+a).classList.remove("flipped");
+        document.getElementById("mc-"+b).classList.remove("flipped");
+        document.getElementById("mc-"+a).textContent = "🤖";
+        document.getElementById("mc-"+b).textContent = "🤖";
+      }
+      memData.flipped = [];
+      memFlipping = false;
+    }, 900);
+  }
+}
+
+// ── QUIZ ENGINE ───────────────────────────────────────────────────────────
+function buildQuizQuestions(wk, count) {
+  var vocab = WEEKS[wk].vocab;
+  var q = [];
+  var shuffled = vocab.slice().sort(function(){ return Math.random()-.5; }).slice(0, count);
+  shuffled.forEach(function(v) {
+    var wrongs = vocab.filter(function(x){ return x[0] !== v[0]; }).sort(function(){ return Math.random()-.5; }).slice(0,3);
+    var opts = wrongs.map(function(x){ return x[0]; });
+    opts.push(v[0]);
+    opts.sort(function(){ return Math.random()-.5; });
+    q.push({ q: v[2] + " " + v[1] + " = ?", correct: v[0], opts: opts, en: v[0] });
+  });
+  return q;
+}
+
+function buildFinalQuiz() {
+  var all = [];
+  for (var i = 0; i < 7; i++) { all = all.concat(WEEKS[i].vocab); }
+  var q = [];
+  var shuffled = all.slice().sort(function(){ return Math.random()-.5; }).slice(0,30);
+  shuffled.forEach(function(v) {
+    var wrongs = all.filter(function(x){ return x[0] !== v[0]; }).sort(function(){ return Math.random()-.5; }).slice(0,3);
+    var opts = wrongs.map(function(x){ return x[0]; });
+    opts.push(v[0]);
+    opts.sort(function(){ return Math.random()-.5; });
+    q.push({ q: v[2] + " " + v[1] + " = ?", correct: v[0], opts: opts, en: v[0] });
+  });
+  return q;
+}
+
+function startQuiz(wk, ln, isFinal) {
+  var questions = isFinal ? buildFinalQuiz() : buildQuizQuestions(wk, 10);
+  quizData = { questions:questions, idx:0, score:0, wk:wk, ln:ln, isFinal:isFinal };
+  renderQuizQuestion();
+  document.getElementById("quiz-modal").classList.add("active");
+}
+
+function renderQuizQuestion() {
+  var q = quizData.questions[quizData.idx];
+  var total = quizData.questions.length;
+  var html = "<div style='text-align:center;margin-bottom:10px'>";
+  html += "<h3 style='color:#00E5FF;font-size:1.3rem'>🤖 " + t("Quiz Astro Bot","Quiz Astro Bot") + "</h3>";
+  html += "</div>";
+  html += "<div class='quiz-progress'>" + t("Question","Pregunta") + " " + (quizData.idx+1) + " / " + total + " — " + t("Score","Puntuación") + " : " + quizData.score + "</div>";
+  html += "<div class='quiz-question'>" + q.q + "</div>";
+  html += "<div class='quiz-opts' id='quiz-opts'>";
+  q.opts.forEach(function(opt) {
+    html += "<button class='quiz-opt' onclick='answerQuiz(this,\"" + opt.replace(/"/g,"") + "\")'>" + opt + " <button class='btn-audio' style='background:none;border:none;font-size:.9rem' onclick='event.stopPropagation();speak(\"" + opt.replace(/"/g,"") + "\")''>🔊</button></button>";
+  });
+  html += "</div><div id='quiz-feedback'></div>";
+  document.getElementById("quiz-inner").innerHTML = html;
+}
+
+function answerQuiz(btn, chosen) {
+  var q = quizData.questions[quizData.idx];
+  var correct = chosen === q.correct;
+  if (correct) { quizData.score++; speak(q.correct); }
+  var opts = document.querySelectorAll(".quiz-opt");
+  opts.forEach(function(b) {
+    b.disabled = true;
+    var val = b.textContent.trim().split("🔊")[0].trim();
+    if (val === q.correct) b.classList.add("correct");
+    else if (val === chosen && !correct) b.classList.add("wrong");
+  });
+  var fb = document.getElementById("quiz-feedback");
+  fb.innerHTML = correct
+    ? "<div class='feedback-msg good'>🤖 " + t("Excellent Aziz !","¡Excelente Aziz!") + " ✅</div>"
+    : "<div class='feedback-msg bad'>🤖 " + t("Presque ! C'est","¡Casi! Es") + " <b>" + q.correct + "</b> !</div>";
+  setTimeout(function() {
+    quizData.idx++;
+    if (quizData.idx >= quizData.questions.length) {
+      finishQuiz();
+    } else {
+      renderQuizQuestion();
+    }
+  }, 1500);
+}
+
+function finishQuiz() {
+  var s = quizData.score;
+  var t_ = quizData.questions.length;
+  var pct = Math.round(s / t_ * 100);
+  var wi = quizData.wk + 1;
+  var bonusUnlocked = pct >= 80;
+
+  var html = "<div style='text-align:center'>";
+  html += "<div style='font-size:3rem'>" + (bonusUnlocked ? "🏆" : pct >= 60 ? "⭐" : "💪") + "</div>";
+  html += "<h3 style='color:#FFD700;font-size:1.5rem;margin:10px 0'>" + t("Résultat","Resultado") + "</h3>";
+  html += "<div class='quiz-score-display'>" + s + " / " + t_ + " (" + pct + "%)</div>";
+
+  if (bonusUnlocked && !quizData.isFinal) {
+    setBonusUnlocked(wi);
+    html += "<div class='feedback-msg good' style='font-size:1.1rem'>🔓 " + t("BONUS DÉBLOQUÉ ! Retourne à la Leçon 3 pour le voir !","¡BONUS DESBLOQUEADO! ¡Vuelve a la Lección 3 para verlo!") + "</div>";
+    launchConfetti();
+  } else if (!bonusUnlocked) {
+    html += "<div class='feedback-msg bad'>" + t("Continue Aziz ! Tu peux faire 80% !","¡Sigue Aziz! ¡Puedes llegar al 80%!") + "</div>";
+  }
+
+  if (quizData.isFinal) {
+    html += renderFinalResult(s, t_);
+  }
+
+  html += "<button class='btn-primary' onclick='closeModal(\"quiz-modal\");renderCurrentWeek()' style='margin-top:14px'>" + t("Retour aux leçons","Volver a las lecciones") + "</button>";
+  html += "</div>";
+  document.getElementById("quiz-inner").innerHTML = html;
+}
+
+function renderFinalResult(s, t_) {
+  var pct = Math.round(s/t_*100);
+  var level = s >= 27 ? "champion" : s >= 20 ? "expert" : "review";
+  var html = "";
+  if (level === "champion") {
+    launchConfetti();
+    html += "<div class='feedback-msg good' style='font-size:1.2rem;margin-top:10px'>🏆 " + t("CHAMPION ANGLAIS ! Tu es au niveau A1 !","¡CAMPEÓN DE INGLÉS! ¡Estás en nivel A1!") + "</div>";
+    html += "<button class='btn-primary' onclick='showCertificate()' style='margin-top:10px'>🎓 " + t("Voir mon certificat","Ver mi certificado") + "</button>";
+  } else if (level === "expert") {
+    html += "<div class='feedback-msg good'>⭐⭐⭐ " + t("EXPERT ! Encore un petit effort !","¡EXPERTO! ¡Un pequeño esfuerzo más!") + "</div>";
+  } else {
+    html += "<div style='color:#B0BEC5;margin-top:10px;font-size:1rem'>" + t("Révise les semaines 1-3. Tu vas y arriver !","Repasa las semanas 1-3. ¡Tú puedes!") + "</div>";
+  }
+  return html;
+}
+
+function showCertificate() {
+  closeModal("quiz-modal");
+  var html = "<div class='cert-box'>";
+  html += "<div style='font-size:3rem'>🏆</div>";
+  html += "<div class='cert-title'>CERTIFICAT A1</div>";
+  html += "<div class='cert-sub'>DAK Summer à Palma — Été 2026</div>";
+  html += "<div class='cert-body'>";
+  html += "<div style='color:#C0C0C0;font-size:1rem'>" + t("Ce certificat atteste que","Este certificado certifica que") + "</div>";
+  html += "<div class='cert-name'>⭐ AZIZ ⭐</div>";
+  html += "<div style='color:#C0C0C0;font-size:1rem'>" + t("a complété avec succès le programme d'anglais de l'été 2026","ha completado con éxito el programa de inglés del verano 2026") + "</div>";
+  html += "<div style='margin-top:14px;color:#FFD700;font-size:1.2rem'>🌊 Palma de Mallorca 🌊</div>";
+  html += "<div style='margin-top:8px;color:#00E5FF'>🤖 Astro Bot & Aziz — 8 " + t("semaines","semanas") + " — 24 " + t("leçons","lecciones") + "</div>";
+  html += "</div>";
+  html += "<button class='btn-primary' style='margin-top:16px' onclick='closeModal(\"cert-modal\")'>" + t("Super !","¡Genial!") + "</button>";
+  html += "</div>";
+  document.getElementById("cert-inner").innerHTML = html;
+  document.getElementById("cert-modal").classList.add("active");
+  launchConfetti();
+}
+
+// ── WEEK 8 ────────────────────────────────────────────────────────────────
+function renderWeek8() {
+  var wk8 = WEEKS[7];
+  var area = document.getElementById("content-area");
+  var html = "<div class='week-header'>";
+  html += "<h2>" + t("Semaine 8","Semana 8") + " — " + t(wk8.theme[0], wk8.theme[1]) + "</h2>";
+  html += "<p>" + t("3 leçons finales — le grand test !","3 lecciones finales — ¡la gran prueba!") + "</p></div>";
+
+  html += "<div class='lesson-tabs'>";
+  ["Révision 50 mots", "Grand dialogue", "Quiz final 30Q"].forEach(function(lbl, l) {
+    var lid = "anglais-s8-l" + (l+1);
+    html += "<button class='lesson-tab" + (l === currentLesson ? " active" : "") + (getChecked(lid) ? " done" : "") + "' onclick='switchLesson(" + l + ")'>" + (getChecked(lid) ? "✅ " : "") + (LANG === "es" ? ["Revisión 50","Gran diálogo","Quiz final 30P"][l] : lbl) + "</button>";
+  });
+  html += "</div>";
+
+  // S8-L1 : Revision 50 words
+  html += "<div class='lesson-panel" + (currentLesson === 0 ? " active" : "") + "'>";
+  html += "<div class='astrobot-bubble'><div class='astrobot-avatar'>🤖</div><div class='astrobot-text'>" + t(wk8.botMsg[0][0], wk8.botMsg[0][1]) + "</div></div>";
+  html += "<div class='section-title'>⚡ " + t("RÉVISION FLASH — Toutes les semaines","REVISIÓN FLASH — Todas las semanas") + "</div>";
+  var allVocab = [];
+  for (var i = 0; i < 7; i++) { allVocab = allVocab.concat(WEEKS[i].vocab); }
+  var top50 = allVocab.sort(function(){ return Math.random()-.5; }).slice(0,50);
+  html += "<div class='vocab-grid'>";
+  top50.forEach(function(v) {
+    html += "<div class='vocab-card'>";
+    html += "<button class='audio-btn' onclick='speak(\"" + v[0].replace(/"/g,"") + "\")'>🔊</button>";
+    html += "<span class='emoji'>" + v[2] + "</span>";
+    html += "<span class='en-word'>" + v[0] + "</span>";
+    html += "<span class='fr-word'>" + v[1] + "</span></div>";
+  });
+  html += "</div>";
+  var lid1 = "anglais-s8-l1";
+  html += "<button class='btn-done" + (getChecked(lid1) ? " checked" : "") + "' onclick='markDone(\"" + lid1 + "\")'>" + (getChecked(lid1) ? "✅ " + t("Fait !","¡Hecho!") : "✓ " + t("J'ai révisé les 50 mots !","¡He repasado las 50 palabras!")) + "</button>";
+  html += "</div>";
+
+  // S8-L2 : Grand dialogue
+  html += "<div class='lesson-panel" + (currentLesson === 1 ? " active" : "") + "'>";
+  html += "<div class='astrobot-bubble'><div class='astrobot-avatar'>🤖</div><div class='astrobot-text'>" + t(wk8.botMsg[1][0], wk8.botMsg[1][1]) + "</div></div>";
+  html += "<button class='btn-listen-all' onclick='listenAll(7)'>▶ " + t("ÉCOUTER TOUT","ESCUCHAR TODO") + "</button>";
+  html += "<div class='dialogue-box'>";
+  wk8.dialogue.forEach(function(line, di) {
+    html += "<div class='dialogue-line " + (di%2===1?"speaker-b":"speaker-a") + "'>";
+    html += "<div class='dialogue-speaker'>" + line.who + "</div>";
+    html += "<div class='dialogue-en'>" + line.en + "</div>";
+    html += "<div class='dialogue-fr' id='trans8-" + di + "'>" + (LANG === "es" ? line.es : line.fr) + "</div>";
+    html += "<div class='dialogue-btns'>";
+    html += "<button class='btn-audio' onclick='speak(\"" + line.en.replace(/"/g,"") + "\")'>🔊</button>";
+    html += "<button class='btn-trans' onclick='toggleTrans(\"trans8-" + di + "\")'>👁️ " + t("Traduction","Traducción") + "</button>";
+    html += "</div></div>";
+  });
+  html += "</div>";
+  var lid2 = "anglais-s8-l2";
+  html += "<button class='btn-done" + (getChecked(lid2) ? " checked" : "") + "' onclick='markDone(\"" + lid2 + "\")'>" + (getChecked(lid2) ? "✅ " + t("Fait !","¡Hecho!") : "✓ " + t("J'ai fait le grand dialogue !","¡He hecho el gran diálogo!")) + "</button>";
+  html += "</div>";
+
+  // S8-L3 : Grand quiz final
+  html += "<div class='lesson-panel" + (currentLesson === 2 ? " active" : "") + "'>";
+  html += "<div class='astrobot-bubble'><div class='astrobot-avatar'>🤖</div><div class='astrobot-text'>" + t(wk8.botMsg[2][0], wk8.botMsg[2][1]) + "</div></div>";
+  html += "<button class='btn-primary' style='font-size:1.2rem;padding:16px 28px' onclick='startQuiz(7,2,true)'>🏆 " + t("GRAND QUIZ FINAL — 30 questions","GRAN QUIZ FINAL — 30 preguntas") + "</button>";
+  html += "<div style='margin-top:14px;color:#C0C0C0;font-size:1rem'>";
+  html += "🥇 27-30 : " + t("CHAMPION 🏆 + Certificat A1","CAMPEÓN 🏆 + Certificado A1") + "<br>";
+  html += "⭐⭐⭐ 20-26 : " + t("EXPERT — Super boulot !","EXPERTO — ¡Súper trabajo!") + "<br>";
+  html += "💪 0-19 : " + t("Révision recommandée — Tu peux le faire !","Revisión recomendada — ¡Tú puedes!");
+  html += "</div>";
+  var lid3 = "anglais-s8-l3";
+  html += "<button class='btn-done" + (getChecked(lid3) ? " checked" : "") + "' onclick='markDone(\"" + lid3 + "\")'>" + (getChecked(lid3) ? "✅ " + t("Fait !","¡Hecho!") : "✓ " + t("J'ai terminé le quiz final !","¡He terminado el quiz final!")) + "</button>";
+  html += "</div>";
+
+  area.innerHTML = html;
+}
+
+// ── DONE BUTTON ───────────────────────────────────────────────────────────
+function markDone(id) {
+  setChecked(id);
+  showToastMsg("⭐ " + t("Leçon terminée ! Bravo Aziz !","¡Lección terminada! ¡Bravo Aziz!"));
+  renderCurrentWeek();
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────
+function closeModal(id) {
+  document.getElementById(id).classList.remove("active");
+}
+
+function showToastMsg(msg) {
+  var el = document.createElement("div");
+  el.style.cssText = "position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#7B1FA2,#00E5FF);color:#fff;padding:12px 22px;border-radius:14px;font-family:'Fredoka One',cursive;font-size:1.1rem;z-index:9998;box-shadow:0 4px 20px rgba(0,0,0,.5);text-align:center;max-width:90vw";
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(function(){ el.remove(); }, 3000);
+}
+
+function launchConfetti() {
+  var colors = ["#FFD700","#00E5FF","#7B1FA2","#C0C0C0","#FF4081","#fff"];
+  for (var i = 0; i < 60; i++) {
+    (function(idx) {
+      setTimeout(function() {
+        var el = document.createElement("div");
+        el.className = "confetti-p";
+        el.style.cssText = "left:" + (Math.random()*100) + "vw;top:-20px;background:" + colors[Math.floor(Math.random()*colors.length)] + ";width:" + (6+Math.random()*8) + "px;height:" + (6+Math.random()*8) + "px;border-radius:" + (Math.random()>.5?"50%":"2px") + ";animation-duration:" + (2+Math.random()*2) + "s";
+        document.body.appendChild(el);
+        setTimeout(function(){ el.remove(); }, 4000);
+      }, idx * 50);
+    })(i);
+  }
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+document.getElementById("lang-btn").textContent = LANG === "fr" ? "🇫🇷 FR" : "🇪🇸 ES";
+renderCurrentWeek();
+</script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js");</script>
+</body>
+</html>

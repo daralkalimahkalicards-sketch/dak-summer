@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎨 Dessin — DAK Summer</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a0033">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Fredoka One",cursive;background:#0d0020;color:#f0e6ff;min-height:100vh;overflow-x:hidden;padding-bottom:70px}
+body::before{content:"🎨 ✏️ 🖌️ ✏️ 🎨 ✏️ 🖌️ ✏️ 🎨 ✏️ 🖌️";position:fixed;top:0;left:0;width:100%;font-size:1.1rem;letter-spacing:10px;opacity:.06;pointer-events:none;z-index:0;white-space:nowrap;overflow:hidden;line-height:2rem}
+
+.top-bar{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(13,0,32,.97);border-bottom:3px solid #7C3AED;backdrop-filter:blur(6px)}
+.btn-home{background:linear-gradient(135deg,#4c1d95,#7C3AED);color:#fff;border:none;border-radius:12px;padding:9px 16px;font-family:"Fredoka One",cursive;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+.page-title{font-size:1.05rem;color:#C4B5FD;flex:1;padding:0 8px;text-align:center}
+.btn-lang{background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;border:none;border-radius:12px;padding:9px 16px;font-family:"Fredoka One",cursive;font-size:1rem;cursor:pointer}
+
+.week-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:12px;position:relative;z-index:1}
+.week-btn{background:rgba(255,255,255,.06);border:2px solid rgba(124,58,237,.4);border-radius:12px;padding:10px 14px;font-family:"Fredoka One",cursive;font-size:1rem;color:#aaa;cursor:pointer;transition:all .25s;min-width:52px}
+.week-btn.active{background:linear-gradient(135deg,#4c1d95,#7C3AED);color:#C4B5FD;border-color:#7C3AED;box-shadow:0 0 16px #7C3AED50}
+.week-btn.done{border-color:#C4B5FD;color:#C4B5FD}
+
+.content{max-width:820px;margin:0 auto;padding:10px 14px;position:relative;z-index:1}
+.week-header{background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(196,181,253,.08));border:2px solid rgba(124,58,237,.4);border-radius:18px;padding:18px;margin-bottom:14px;text-align:center}
+.week-header h2{font-size:1.5rem;color:#C4B5FD;margin-bottom:4px}
+.week-header p{font-size:.95rem;color:#888}
+
+.lesson-tabs{display:flex;gap:8px;margin-bottom:14px}
+.lesson-tab{flex:1;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 6px;font-family:"Fredoka One",cursive;font-size:.85rem;color:#aaa;cursor:pointer;text-align:center;transition:all .25s}
+.lesson-tab.active{background:linear-gradient(135deg,#4c1d95,rgba(196,181,253,.15));color:#C4B5FD;border-color:#7C3AED}
+.lesson-tab.done{border-color:#C4B5FD;color:#C4B5FD}
+
+/* Character bubbles */
+.char-bubble{display:flex;align-items:flex-start;gap:12px;border-radius:20px;padding:14px;margin-bottom:12px}
+.char-bubble.tsubasa{background:rgba(37,99,235,.12);border:2px solid rgba(37,99,235,.35)}
+.char-bubble.nina{background:rgba(139,0,0,.1);border:2px solid rgba(139,0,0,.3)}
+.char-avatar{font-size:2.4rem;flex-shrink:0}
+.char-text{font-size:1rem;color:#f0e6ff;line-height:1.5}
+.char-name{font-size:.78rem;margin-bottom:3px}
+.char-name.tsubasa{color:#60a5fa}
+.char-name.nina{color:#f87171}
+
+/* Step guide */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:12px 0}
+.step-card{background:rgba(124,58,237,.08);border:2px solid rgba(124,58,237,.25);border-radius:16px;padding:14px;text-align:center}
+.step-num{font-size:.75rem;color:#7C3AED;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.step-icon{font-size:2.8rem;margin:6px 0;display:block}
+.step-desc{font-size:.9rem;color:#c4b5fd;line-height:1.4}
+.step-shape{width:100%;height:80px;margin:8px 0;position:relative;display:flex;align-items:center;justify-content:center}
+/* Dotted guide shapes */
+.guide-circle{width:56px;height:56px;border:3px dashed rgba(196,181,253,.4);border-radius:50%}
+.guide-rect{width:70px;height:50px;border:3px dashed rgba(196,181,253,.4);border-radius:4px}
+.guide-tri{width:0;height:0;border-left:35px solid transparent;border-right:35px solid transparent;border-bottom:60px solid rgba(196,181,253,.2);position:relative}
+.guide-tri::after{content:"";position:absolute;top:3px;left:-28px;width:0;height:0;border-left:28px solid transparent;border-right:28px solid transparent;border-bottom:48px dashed rgba(196,181,253,.35)}
+
+/* Canvas zone */
+.canvas-zone{background:rgba(255,255,255,.04);border:2px solid rgba(124,58,237,.3);border-radius:16px;padding:14px;margin:12px 0}
+.canvas-label{font-size:1rem;color:#C4B5FD;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.canvas-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.tool-btn{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;font-family:"Fredoka One",cursive;font-size:.85rem;color:#ddd;cursor:pointer;transition:all .2s}
+.tool-btn.active{border-color:#C4B5FD;color:#C4B5FD;background:rgba(124,58,237,.2)}
+.color-dot{width:26px;height:26px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .15s;flex-shrink:0}
+.color-dot.active{border-color:#fff;transform:scale(1.2)}
+.canvas-wrap{position:relative;display:inline-block}
+canvas.draw{border:2px dashed rgba(196,181,253,.3);border-radius:10px;background:#1a0f30;cursor:crosshair;touch-action:none;display:block;max-width:100%}
+.canvas-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+
+/* Quiz */
+.quiz-prog{font-size:.95rem;color:#888;margin-bottom:10px;text-align:center}
+.quiz-q-box{background:rgba(124,58,237,.08);border:2px solid rgba(124,58,237,.25);border-radius:16px;padding:16px;margin-bottom:12px;text-align:center}
+.quiz-q-img{font-size:4rem;margin-bottom:8px;display:block}
+.quiz-q-text{font-size:1.1rem;color:#f0e6ff;margin-bottom:12px;line-height:1.5}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quiz-opt{background:rgba(255,255,255,.06);border:2px solid rgba(124,58,237,.25);border-radius:12px;padding:12px 8px;font-family:"Fredoka One",cursive;font-size:.95rem;cursor:pointer;color:#f0e6ff;transition:all .2s;text-align:center}
+.quiz-opt:hover{background:rgba(124,58,237,.2);border-color:#7C3AED}
+.quiz-opt.correct{background:rgba(16,185,129,.2);border-color:#10b981;animation:flashG .4s}
+.quiz-opt.wrong{background:rgba(239,68,68,.15);border-color:#ef4444;animation:shakeX .4s}
+.feedback{font-size:1rem;padding:10px;border-radius:12px;margin:10px 0;display:none;text-align:center}
+.feedback.good{background:rgba(16,185,129,.15);color:#6ee7b7;border:2px solid #10b981;display:block;animation:flashG .4s}
+.feedback.bad{background:rgba(239,68,68,.1);color:#fca5a5;border:2px solid #ef4444;display:block;animation:shakeX .4s}
+
+/* Flipbook */
+.flipbook-anim{display:flex;gap:10px;justify-content:center;margin:14px 0;overflow:hidden}
+.frame-box{width:70px;height:90px;background:rgba(255,255,255,.06);border:2px solid rgba(124,58,237,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:2rem;position:relative;flex-shrink:0}
+.frame-box.playing{animation:framepop .4s infinite alternate}
+@keyframes framepop{0%{transform:scale(.95);opacity:.7}100%{transform:scale(1.05);opacity:1}}
+.page-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.page-item{background:rgba(255,255,255,.05);border:2px solid rgba(124,58,237,.2);border-radius:12px;padding:12px;text-align:center;cursor:pointer;transition:all .2s}
+.page-item.done{border-color:#C4B5FD;background:rgba(124,58,237,.12)}
+.page-item span{font-size:1.4rem;display:block;margin-bottom:4px}
+.page-item .pg-label{font-size:.85rem;color:#aaa}
+.page-item.done .pg-label{color:#C4B5FD}
+
+/* Storyboard */
+.storyboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0}
+.story-case{background:rgba(255,255,255,.04);border:2px solid rgba(124,58,237,.25);border-radius:14px;padding:12px}
+.story-case-num{font-size:.75rem;color:#7C3AED;text-transform:uppercase;margin-bottom:6px}
+.story-case-title{font-size:.95rem;color:#C4B5FD;margin-bottom:8px;line-height:1.3}
+canvas.story-canvas{border:2px dashed rgba(124,58,237,.3);border-radius:8px;background:#1a0f30;cursor:crosshair;touch-action:none;width:100%;height:100px}
+
+/* Misc */
+.section-title{font-size:1.15rem;color:#C4B5FD;margin:14px 0 10px;display:flex;align-items:center;gap:8px}
+.btn-primary{display:inline-block;background:linear-gradient(135deg,#7C3AED,#C4B5FD);color:#0d0020;border:none;border-radius:12px;padding:11px 20px;font-family:"Fredoka One",cursive;font-size:1rem;cursor:pointer;margin:6px 4px;transition:all .25s;font-weight:bold}
+.btn-primary:hover{transform:scale(1.04);box-shadow:0 4px 18px rgba(124,58,237,.4)}
+.btn-secondary{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);color:#f0e6ff;border-radius:12px;padding:9px 16px;font-family:"Fredoka One",cursive;font-size:.9rem;cursor:pointer;transition:all .2s}
+.btn-done{display:block;width:100%;background:linear-gradient(135deg,#4c1d95,#7C3AED);color:#C4B5FD;border:none;border-radius:14px;padding:14px;font-family:"Fredoka One",cursive;font-size:1.15rem;cursor:pointer;margin-top:18px;transition:all .3s}
+.btn-done.checked{background:linear-gradient(135deg,#1a4a2a,#2e7d32);color:#86efac}
+.bonus-box{background:linear-gradient(135deg,rgba(196,181,253,.06),rgba(124,58,237,.04));border:2px solid #C4B5FD;border-radius:16px;padding:16px;margin-top:14px;display:none}
+.bonus-box.visible{display:block}
+
+/* Cert */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.active{display:flex}
+.modal-box{background:linear-gradient(135deg,#0d0020,#1e0842);border:3px solid #7C3AED;border-radius:22px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:12px;right:16px;background:none;border:none;color:#888;font-size:1.6rem;cursor:pointer}
+.cert-inner{background:rgba(255,255,255,.03);border:3px solid #C4B5FD;border-radius:18px;padding:24px;margin:14px 0;box-shadow:0 0 30px rgba(196,181,253,.15)}
+
+.confetti-p{position:fixed;pointer-events:none;z-index:9999;border-radius:2px;animation:cffall 3.2s ease-in forwards}
+@keyframes cffall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@keyframes flashG{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(max-width:480px){.quiz-opts{grid-template-columns:1fr}.steps-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a href="index.html" class="btn-home">🏠 Accueil</a>
+  <div class="page-title">🎨 DESSIN — TSUBASA & NINA</div>
+  <button class="btn-lang" id="lang-btn" onclick="toggleLang()">🇫🇷 FR</button>
+</div>
+<div class="week-nav" id="week-nav"></div>
+<div class="content" id="content-area"></div>
+<div class="modal-overlay" id="cert-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('cert-modal')">✕</button>
+    <div id="cert-inner"></div>
+  </div>
+</div>
+
+<script>
+// ── LANG ────────────────────────────────────────────────────────────────
+var LANG = localStorage.getItem("aziz-lang") || "fr";
+function toggleLang(){LANG=LANG==="fr"?"es":"fr";localStorage.setItem("aziz-lang",LANG);document.getElementById("lang-btn").textContent=LANG==="fr"?"🇫🇷 FR":"🇪🇸 ES";renderCurrentWeek();}
+function t(fr,es){return LANG==="es"?es:fr;}
+
+// ── STORAGE ──────────────────────────────────────────────────────────────
+function getChecked(id){return !!localStorage.getItem("aziz-"+id);}
+function setChecked(id){localStorage.setItem("aziz-"+id,"1");}
+function getBonusUnlocked(wk,ln){return !!localStorage.getItem("aziz-dessin-bonus-w"+wk+"l"+ln);}
+function setBonusUnlocked(wk,ln){localStorage.setItem("aziz-dessin-bonus-w"+wk+"l"+ln,"1");}
+
+// ── STATE ────────────────────────────────────────────────────────────────
+var currentWeek=0,currentLesson=0;
+var quizState={qs:[],idx:0,correct:0,wk:0,ln:0};
+
+// ── CANVAS ENGINE ────────────────────────────────────────────────────────
+var COLORS=["#000000","#ef4444","#3b82f6","#22c55e","#f59e0b","#f97316","#ec4899","#8B5CF6"];
+var COLOR_NAMES=["Noir|Negro","Rouge|Rojo","Bleu|Azul","Vert|Verde","Jaune|Amarillo","Orange|Naranja","Rose|Rosa","Violet|Violeta"];
+var canvasStates={};
+
+function buildCanvas(id,w,h,label){
+  var html="<div class='canvas-zone'>";
+  html+="<div class='canvas-label'>✏️ "+label+"</div>";
+  html+="<div class='canvas-tools' id='tools-"+id+"'>";
+  html+="<button class='tool-btn active' id='pen-"+id+"' onclick='setTool(\""+id+"\",\"pen\")'>✏️ "+t("Crayon","Lápiz")+"</button>";
+  html+="<button class='tool-btn' id='erase-"+id+"' onclick='setTool(\""+id+"\",\"erase\")'>🧹 "+t("Gomme","Goma")+"</button>";
+  COLORS.forEach(function(c,i){
+    html+="<div class='color-dot"+(i===0?" active":"")+"' id='col-"+id+"-"+i+"' style='background:"+c+"' onclick='setColor(\""+id+"\",\""+c+"\","+i+")' title='"+t(COLOR_NAMES[i].split("|")[0],COLOR_NAMES[i].split("|")[1])+"'></div>";
+  });
+  html+="</div>";
+  html+="<canvas class='draw' id='"+id+"' width='"+w+"' height='"+h+"'></canvas>";
+  html+="<div class='canvas-btns'><button class='btn-secondary' onclick='clearCanvas(\""+id+"\")'>🗑️ "+t("Effacer","Borrar")+"</button></div>";
+  html+="</div>";
+  return html;
+}
+
+function initCanvas(id){
+  var canvas=document.getElementById(id);
+  if(!canvas)return;
+  if(!canvasStates[id])canvasStates[id]={tool:"pen",color:"#000000",drawing:false,lastX:0,lastY:0};
+  var state=canvasStates[id];
+  var ctx=canvas.getContext("2d");
+  ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=4;
+  function pos(e){
+    var r=canvas.getBoundingClientRect();
+    var src=e.touches?e.touches[0]:e;
+    var scaleX=canvas.width/r.width,scaleY=canvas.height/r.height;
+    return{x:(src.clientX-r.left)*scaleX,y:(src.clientY-r.top)*scaleY};
+  }
+  function start(e){e.preventDefault();state.drawing=true;var p=pos(e);state.lastX=p.x;state.lastY=p.y;}
+  function draw(e){
+    e.preventDefault();if(!state.drawing)return;
+    var p=pos(e);
+    ctx.beginPath();ctx.moveTo(state.lastX,state.lastY);ctx.lineTo(p.x,p.y);
+    if(state.tool==="erase"){ctx.globalCompositeOperation="destination-out";ctx.lineWidth=24;}
+    else{ctx.globalCompositeOperation="source-over";ctx.strokeStyle=state.color;ctx.lineWidth=4;}
+    ctx.stroke();
+    state.lastX=p.x;state.lastY=p.y;
+  }
+  function stop(){state.drawing=false;}
+  canvas.onmousedown=start;canvas.onmousemove=draw;canvas.onmouseup=stop;canvas.onmouseleave=stop;
+  canvas.ontouchstart=start;canvas.ontouchmove=draw;canvas.ontouchend=stop;
+}
+
+function setTool(id,tool){
+  canvasStates[id]=canvasStates[id]||{tool:"pen",color:"#000000"};
+  canvasStates[id].tool=tool;
+  document.querySelectorAll("#tools-"+id+" .tool-btn").forEach(function(b){b.classList.remove("active");});
+  var btn=document.getElementById((tool==="pen"?"pen-":"erase-")+id);
+  if(btn)btn.classList.add("active");
+}
+function setColor(id,color,idx){
+  canvasStates[id]=canvasStates[id]||{tool:"pen",color:"#000000"};
+  canvasStates[id].color=color;canvasStates[id].tool="pen";
+  document.querySelectorAll("#tools-"+id+" .color-dot").forEach(function(d){d.classList.remove("active");});
+  var dot=document.getElementById("col-"+id+"-"+idx);
+  if(dot)dot.classList.add("active");
+  var penBtn=document.getElementById("pen-"+id);
+  if(penBtn){penBtn.classList.add("active");var erBtn=document.getElementById("erase-"+id);if(erBtn)erBtn.classList.remove("active");}
+}
+function clearCanvas(id){
+  var canvas=document.getElementById(id);if(!canvas)return;
+  canvas.getContext("2d").clearRect(0,0,canvas.width,canvas.height);
+}
+function initAllCanvas(){
+  setTimeout(function(){
+    document.querySelectorAll("canvas.draw").forEach(function(c){initCanvas(c.id);});
+    document.querySelectorAll("canvas.story-canvas").forEach(function(c){initCanvas(c.id);});
+  },120);
+}
+
+// ── STEPS RENDERER ───────────────────────────────────────────────────────
+function renderSteps(steps){
+  var html="<div class='steps-grid'>";
+  steps.forEach(function(s,i){
+    html+="<div class='step-card'><div class='step-num'>"+t("Étape","Paso")+" "+(i+1)+"</div>";
+    html+="<div class='step-icon'>"+s.icon+"</div>";
+    html+="<div class='step-desc'>"+t(s.fr,s.es)+"</div></div>";
+  });
+  html+="</div>";
+  return html;
+}
+
+// ── QUIZ ENGINE ──────────────────────────────────────────────────────────
+function startQuiz(wk,ln,qs){
+  quizState={qs:qs,idx:0,correct:0,wk:wk,ln:ln};
+  renderQuizQ();
+}
+function renderQuizQ(){
+  var wrap=document.getElementById("quiz-wrap");if(!wrap)return;
+  if(quizState.idx>=quizState.qs.length){finishQuiz();return;}
+  var q=quizState.qs[quizState.idx];
+  // Fisher-Yates shuffle
+  var indices=[];
+  for(var k=0;k<q.opts.length;k++) indices.push(k);
+  for(var k=indices.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var tmp=indices[k];indices[k]=indices[j];indices[j]=tmp;}
+  quizState.shuffledOpts=indices;
+  var html="<div class='quiz-prog'>"+t("Question","Pregunta")+" "+(quizState.idx+1)+"/"+quizState.qs.length+" &nbsp;✅ "+quizState.correct+"</div>";
+  html+="<div class='quiz-q-box'>";
+  if(q.icon)html+="<span class='quiz-q-img'>"+q.icon+"</span>";
+  html+="<div class='quiz-q-text'>"+t(q.fr,q.es)+"</div>";
+  html+="<div class='quiz-opts'>";
+  indices.forEach(function(origIdx,displayPos){
+    var ot=t(q.opts[origIdx].split("|")[0],(q.opts[origIdx].split("|")[1]||q.opts[origIdx].split("|")[0]));
+    html+="<button class='quiz-opt' onclick='answerQ("+displayPos+")'>"+ot+"</button>";
+  });
+  html+="</div></div><div class='feedback' id='q-fb'></div>";
+  wrap.innerHTML=html;
+}
+function answerQ(displayPos){
+  var origIdx=quizState.shuffledOpts[displayPos];
+  var q=quizState.qs[quizState.idx];var correct=origIdx===q.ans;
+  var correctDisplayPos=quizState.shuffledOpts.indexOf(q.ans);
+  var fb=document.getElementById("q-fb");
+  document.querySelectorAll(".quiz-opt").forEach(function(o,i){o.disabled=true;if(i===correctDisplayPos)o.classList.add("correct");else if(i===displayPos)o.classList.add("wrong");});
+  if(correct){
+    quizState.correct++;
+    if(fb){fb.className="feedback good";fb.textContent="🐱 Nina : "+t(["Miaou ! Parfait !","Miaou ! Excellent !","Miaou ! Bravo Aziz !","Miaou ! Super !"][quizState.idx%4],["¡Miau! ¡Perfecto!","¡Miau! ¡Excelente!","¡Miau! ¡Bravo Aziz!","¡Miau! ¡Súper!"][quizState.idx%4]);}
+  }else{
+    var co=t(q.opts[q.ans].split("|")[0],(q.opts[q.ans].split("|")[1]||q.opts[q.ans].split("|")[0]));
+    if(fb){fb.className="feedback bad";fb.textContent=t("Presque Aziz ! La bonne réponse : ","¡Casi Aziz! La respuesta: ")+co;}
+  }
+  setTimeout(function(){quizState.idx++;renderQuizQ();},1800);
+}
+function finishQuiz(){
+  var wrap=document.getElementById("quiz-wrap");if(!wrap)return;
+  var s=quizState.correct,tot=quizState.qs.length,pct=Math.round(s/tot*100);
+  var wi=quizState.wk+1,li=quizState.ln+1;
+  if(pct>=80)setBonusUnlocked(wi,li);
+  var medal=pct>=80?"🏆":pct>=60?"⭐⭐":"⭐";
+  var html="<div style='text-align:center;padding:16px'><div style='font-size:3rem'>"+medal+"</div>";
+  html+="<div style='font-size:1.8rem;color:#C4B5FD;margin:10px 0'>"+s+" / "+tot+" ("+pct+"%)</div>";
+  var isFinal=(quizState.wk===7&&quizState.ln===2);
+  if(isFinal){
+    if(s>=27){
+      launchConfetti();
+      html+="<div style='background:rgba(124,58,237,.2);border:2px solid #7C3AED;border-radius:12px;padding:14px;margin:10px 0'>";
+      html+="<div style='font-size:2rem;color:#C4B5FD'>🎨 "+t("ARTISTE DE L'ÉTÉ !","¡ARTISTA DEL VERANO!")+"</div></div>";
+      html+="<button class='btn-primary' onclick='showCertificate()'>🎓 "+t("Mon certificat","Mi certificado")+"</button>";
+    }else if(s>=20){
+      html+="<div style='background:rgba(0,137,123,.1);border:2px solid #00897B;border-radius:12px;padding:12px;margin:10px 0'>";
+      html+="<div style='font-size:1.6rem;color:#6ee7b7'>⭐⭐⭐ EXPERT !</div></div>";
+    }else{
+      html+="<div style='color:#aaa;font-size:1rem'>🎨 "+t("Revois les semaines et retente — tu vas y arriver !","Repasa las semanas e inténtalo de nuevo.")+"</div>";
+    }
+  }else if(pct>=80){
+    html+="<div style='background:rgba(196,181,253,.05);border:2px solid #C4B5FD;border-radius:14px;padding:14px;margin:12px 0'><div style='color:#C4B5FD;margin-bottom:6px'>🔓 BONUS "+t("DÉBLOQUÉ","DESBLOQUEADO")+" !</div><div style='font-size:.9rem;color:#f0e6ff;line-height:1.6'>"+getBonusText(quizState.wk,quizState.ln)+"</div></div>";
+  }else{
+    html+="<div style='color:#aaa;font-size:1rem'>🎨 "+t("Encore un peu ! Tu peux faire 80% !","¡Un poco más! ¡Puedes llegar al 80%!")+"</div>";
+  }
+  html+="<div style='margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap'>";
+  html+="<button class='btn-primary' onclick='lastQs=quizState.qs;startQuiz(quizState.wk,quizState.ln,lastQs)'>🔄 "+t("Recommencer","Reintentar")+"</button>";
+  html+="<button class='btn-primary' onclick='renderCurrentWeek()'>← "+t("Retour","Volver")+"</button>";
+  html+="</div></div>";
+  wrap.innerHTML=html;
+}
+var lastQs=[];
+
+function getBonusText(wk,ln){
+  var b=[
+    [t("Dessine 5 formes différentes et colorie-les !","¡Dibuja 5 formas diferentes y coloréalas!"),t("Crée un personnage fait uniquement de formes géométriques !","¡Crea un personaje hecho solo de formas geométricas!"),t("Dessine une scène avec un cercle, un carré et un triangle !","¡Dibuja una escena con un círculo, un cuadrado y un triángulo!")],
+    [t("Dessine Tsubasa en train de marquer un but !","¡Dibuja a Tsubasa marcando un gol!"),t("Invente un maillot de foot pour Tsubasa avec tes couleurs préférées !","¡Inventa una camiseta de fútbol para Tsubasa con tus colores favoritos!"),t("Dessine Tsubasa avec une expression de victoire !","¡Dibuja a Tsubasa con expresión de victoria!")],
+    [t("Dessine Nina en train de chasser un papillon !","¡Dibuja a Nina cazando una mariposa!"),t("Invente une tenue pour Nina (chapeau, nœud, écharpe) !","¡Inventa un atuendo para Nina (sombrero, lazo, bufanda)!"),t("Dessine Nina en train de dormir sur un coussin !","¡Dibuja a Nina durmiendo en un cojín!")],
+    [t("Invente un nouvel accessoire pour Astro Bot !","¡Inventa un nuevo accesorio para Astro Bot!"),t("Dessine Astro Bot en mission sur la lune !","¡Dibuja a Astro Bot en misión en la luna!"),t("Crée le costume d'Astro Bot version foot !","¡Crea el disfraz de Astro Bot versión fútbol!")],
+    [t("Crée ton propre personnage Minecraft !","¡Crea tu propio personaje Minecraft!"),t("Dessine Steve qui construit une maison !","¡Dibuja a Steve construyendo una casa!"),t("Invente un skin Minecraft original !","¡Inventa un skin de Minecraft original!")],
+    [t("Dessine les 4 personnages tous ensemble !","¡Dibuja los 4 personajes todos juntos!"),t("Invente une affiche de film avec Tsubasa, Nina, Astro Bot et Steve !","¡Inventa un póster de película con Tsubasa, Nina, Astro Bot y Steve!"),t("Dessine une scène d'action avec tous les personnages !","¡Dibuja una escena de acción con todos los personajes!")],
+    [t("Dessine 4 saisons du même arbre !","¡Dibuja las 4 estaciones del mismo árbol!"),t("Invente un jardin avec 5 fleurs différentes !","¡Inventa un jardín con 5 flores diferentes!"),t("Ajoute des personnages dans ton paysage de Palma !","¡Añade personajes en tu paisaje de Palma!")],
+    [t("Anime 3 actions différentes de ton personnage préféré !","¡Anima 3 acciones diferentes de tu personaje favorito!"),t("Invente un storyboard avec ton propre héros !","¡Inventa un storyboard con tu propio héroe!"),t("Dessine la scène finale de ton film d'été !","¡Dibuja la escena final de tu película de verano!")]
+  ];
+  return b[wk]?(b[wk][ln]||""):"";
+}
+
+// ── QUIZ DATA ────────────────────────────────────────────────────────────
+var QUIZ_S1=[
+  {icon:"⭕",fr:"Quelle forme est ronde ?",es:"¿Qué forma es redonda?",opts:["Cercle|Círculo","Carré|Cuadrado","Triangle|Triángulo","Rectangle|Rectángulo"],ans:0},
+  {icon:"⬛",fr:"Un carré a combien de côtés ?",es:"¿Un cuadrado tiene cuántos lados?",opts:["3|3","4|4","5|5","6|6"],ans:1},
+  {icon:"📐",fr:"Un triangle a combien de coins ?",es:"¿Un triángulo tiene cuántas esquinas?",opts:["2|2","3|3","4|4","6|6"],ans:1},
+  {icon:"⭕",fr:"Quelle forme utilise-t-on pour dessiner une tête ?",es:"¿Qué forma usamos para dibujar una cabeza?",opts:["Triangle|Triángulo","Cercle|Círculo","Carré|Cuadrado","Étoile|Estrella"],ans:1},
+  {icon:"📏",fr:"Quelle forme est plus longue que large ?",es:"¿Qué forma es más larga que ancha?",opts:["Cercle|Círculo","Carré|Cuadrado","Rectangle|Rectángulo","Triangle|Triángulo"],ans:2},
+  {icon:"🔺",fr:"Quelle forme a une pointe vers le haut ?",es:"¿Qué forma tiene una punta hacia arriba?",opts:["Ovale|Óvalo","Cercle|Círculo","Rectangle|Rectángulo","Triangle|Triángulo"],ans:3},
+  {icon:"✏️",fr:"La première étape pour dessiner est de tracer…",es:"El primer paso para dibujar es trazar…",opts:["La couleur|El color","Des formes de base|Formas básicas","Le fond|El fondo","Les détails|Los detalles"],ans:1},
+  {icon:"⭕",fr:"L'ovale ressemble à un cercle mais il est…",es:"El óvalo parece un círculo pero es…",opts:["Plus petit|Más pequeño","Allongé|Alargado","Carré|Cuadrado","Plat|Plano"],ans:1},
+  {icon:"📐",fr:"Les yeux d'un personnage se dessinent souvent avec…",es:"Los ojos de un personaje se dibujan a menudo con…",opts:["Des triangles|Triángulos","Des carrés|Cuadrados","Des cercles|Círculos","Des lignes|Líneas"],ans:2},
+  {icon:"✏️",fr:"Pour tracer une ligne droite, on utilise…",es:"Para trazar una línea recta, usamos…",opts:["Une courbe|Una curva","Un point|Un punto","Une règle ou on fait attention|Una regla","Un arc|Un arco"],ans:2}
+];
+var QUIZ_S2=[
+  {icon:"⚽",fr:"Tsubasa joue dans quel sport ?",es:"¿Tsubasa juega qué deporte?",opts:["Basketball|Baloncesto","Tennis|Tenis","Football|Fútbol","Natation|Natación"],ans:2},
+  {icon:"👤",fr:"Pour dessiner Tsubasa, on commence par…",es:"Para dibujar a Tsubasa, empezamos por…",opts:["Les chaussures|Los zapatos","La tête|La cabeza","Le ballon|El balón","Le maillot|La camiseta"],ans:1},
+  {icon:"⭕",fr:"La tête de Tsubasa est quelle forme ?",es:"¿La cabeza de Tsubasa es qué forma?",opts:["Carré|Cuadrado","Triangle|Triángulo","Cercle|Círculo","Rectangle|Rectángulo"],ans:2},
+  {icon:"👕",fr:"Le maillot de Tsubasa est de quelle couleur ?",es:"¿De qué color es la camiseta de Tsubasa?",opts:["Rouge|Rojo","Bleu|Azul","Vert|Verde","Jaune|Amarillo"],ans:1},
+  {icon:"⚽",fr:"Comment dessine-t-on un ballon de foot ?",es:"¿Cómo se dibuja un balón de fútbol?",opts:["Avec un carré|Con un cuadrado","Avec un triangle|Con un triángulo","Avec un cercle + motifs|Con un círculo + motivos","Avec un rectangle|Con un rectángulo"],ans:2},
+  {icon:"🦵",fr:"Les jambes en action de Tsubasa sont…",es:"Las piernas en acción de Tsubasa son…",opts:["Droites|Rectas","En mouvement / courbées|En movimiento","Invisibles|Invisibles","Cachées|Escondidas"],ans:1},
+  {icon:"✏️",fr:"Les cheveux de Tsubasa sont…",es:"El cabello de Tsubasa es…",opts:["Courts et lisses|Corto y liso","Longs et bouclés|Largo y rizado","Ébouriffés|Despeinado","Rasés|Rapado"],ans:2},
+  {icon:"😊",fr:"L'expression de Tsubasa qui marque un but est…",es:"La expresión de Tsubasa al marcar es…",opts:["Triste|Triste","Concentré|Concentrado","Joyeux / victorieux|Feliz / victorioso","Surpris|Sorprendido"],ans:2},
+  {icon:"👟",fr:"Les chaussures de Tsubasa sont des…",es:"Los zapatos de Tsubasa son…",opts:["Sandales|Sandalias","Bottes|Botas","Chaussures de foot|Botines de fútbol","Baskets|Zapatillas"],ans:2},
+  {icon:"⚽",fr:"Après le corps, quoi dessine-t-on en dernier ?",es:"Después del cuerpo, ¿qué dibujamos al final?",opts:["La tête|La cabeza","Les détails (yeux, n°)|Los detalles","Les jambes|Las piernas","Les bras|Los brazos"],ans:1}
+];
+var QUIZ_S3=[
+  {icon:"🐱",fr:"Nina est un/une…",es:"Nina es un/una…",opts:["Chien|Perro","Chatte|Gata","Lapin|Conejo","Renard|Zorro"],ans:1},
+  {icon:"👂",fr:"Les oreilles de Nina sont de quelle forme ?",es:"¿Las orejas de Nina son de qué forma?",opts:["Rondes|Redondas","Rectangulaires|Rectangulares","Triangulaires pointues|Triangulares puntiagudas","Ovales|Ovales"],ans:2},
+  {icon:"🐾",fr:"Pour dessiner Nina, on commence par…",es:"Para dibujar a Nina, empezamos por…",opts:["La queue|La cola","Les moustaches|Los bigotes","La tête ronde|La cabeza redonda","Les pattes|Las patas"],ans:2},
+  {icon:"⭕",fr:"Le corps de Nina est de quelle forme ?",es:"¿El cuerpo de Nina es de qué forma?",opts:["Triangle|Triángulo","Ovale|Óvalo","Carré|Cuadrado","Rectangle|Rectángulo"],ans:1},
+  {icon:"😺",fr:"Les yeux de Nina sont en forme de…",es:"Los ojos de Nina tienen forma de…",opts:["Losanges|Rombos","Cercles + pupilles fendues|Círculos + pupilas","Étoiles|Estrellas","Triangles|Triángulos"],ans:1},
+  {icon:"〰️",fr:"Les moustaches de Nina (vibrisses) sont…",es:"Los bigotes de Nina son…",opts:["Courtes et épaisses|Cortos y gruesos","Longues et fines|Largos y finos","Bouclées|Rizados","Absentes|Ausentes"],ans:1},
+  {icon:"🎨",fr:"Nina la chatte est de couleur…",es:"Nina la gata es de color…",opts:["Noire|Negra","Orange|Naranja","Blanche|Blanca","Grise|Gris"],ans:2},
+  {icon:"🐾",fr:"La queue de Nina est…",es:"La cola de Nina es…",opts:["Courte et droite|Corta y recta","Longue et recourbée|Larga y curvada","Invisible|Invisible","Très épaisse|Muy gruesa"],ans:1},
+  {icon:"🐱",fr:"Les pattes de Nina ont des…",es:"Las patas de Nina tienen…",opts:["Griffes visibles|Garras visibles","Des chaussures|Zapatos","Des bagues|Anillos","Des ailes|Alas"],ans:0},
+  {icon:"😸",fr:"L'expression favorite de Nina est…",es:"La expresión favorita de Nina es…",opts:["Endormie|Dormida","Joyeuse et malicieuse|Alegre y traviesa","Triste|Triste","En colère|Enfadada"],ans:1}
+];
+var QUIZ_S4=[
+  {icon:"🤖",fr:"Astro Bot est un…",es:"Astro Bot es un…",opts:["Humain|Humano","Chat|Gato","Robot|Robot","Alien|Alien"],ans:2},
+  {icon:"⬛",fr:"La tête d'Astro Bot est de quelle forme ?",es:"¿La cabeza de Astro Bot es de qué forma?",opts:["Ronde|Redonda","Carrée / cubique|Cuadrada / cúbica","Triangulaire|Triangular","En étoile|En estrella"],ans:1},
+  {icon:"🔵",fr:"Les yeux d'Astro Bot ressemblent à…",es:"Los ojos de Astro Bot parecen…",opts:["Des fenêtres rectangulaires|Ventanas rectangulares","Des cercles lumineux bleus|Círculos luminosos azules","Des étoiles|Estrellas","Des carrés noirs|Cuadrados negros"],ans:1},
+  {icon:"🤖",fr:"Le corps d'Astro Bot ressemble à…",es:"El cuerpo de Astro Bot parece…",opts:["Un ovale|Un óvalo","Une capsule arrondie|Una cápsula redondeada","Un triangle|Un triángulo","Une étoile|Una estrella"],ans:1},
+  {icon:"🦾",fr:"Les mains d'Astro Bot ont…",es:"Las manos de Astro Bot tienen…",opts:["5 doigts humains|5 dedos humanos","Des pinces arrondies|Pinzas redondeadas","Des griffes|Garras","Rien|Nada"],ans:1},
+  {icon:"🎨",fr:"La couleur principale d'Astro Bot est…",es:"El color principal de Astro Bot es…",opts:["Rouge|Rojo","Bleu et blanc|Azul y blanco","Vert|Verde","Orange|Naranja"],ans:1},
+  {icon:"📡",fr:"Astro Bot a une antenne sur…",es:"Astro Bot tiene una antena en…",opts:["Le dos|La espalda","La tête|La cabeza","Le bras|El brazo","Le pied|El pie"],ans:1},
+  {icon:"🦿",fr:"Les pieds d'Astro Bot ressemblent à…",es:"Los pies de Astro Bot parecen…",opts:["Des baskets|Zapatillas","Des bottes rondes|Botas redondas","Des sabots|Zuecos","Des sandales|Sandalias"],ans:1},
+  {icon:"🤖",fr:"Comment dessine-t-on les détails d'Astro Bot ?",es:"¿Cómo dibujamos los detalles de Astro Bot?",opts:["En premier|Primero","Après les formes de base|Después de las formas básicas","Sans formes|Sin formas","N'importe quand|Cuando sea"],ans:1},
+  {icon:"⚡",fr:"Astro Bot a des lumières de couleur…",es:"Astro Bot tiene luces de color…",opts:["Rouge|Rojo","Jaune|Amarillo","Bleu / cyan|Azul / cian","Vert|Verde"],ans:2}
+];
+var QUIZ_S5=[
+  {icon:"⛏️",fr:"Steve vient de quel jeu ?",es:"¿Steve viene de qué juego?",opts:["Fortnite","Minecraft","Roblox","Zelda"],ans:1},
+  {icon:"⬛",fr:"La tête de Steve est de quelle forme ?",es:"¿La cabeza de Steve es de qué forma?",opts:["Ronde|Redonda","Cubique (carré 3D)|Cúbica (cuadrado 3D)","Triangulaire|Triangular","Ovale|Ovalada"],ans:1},
+  {icon:"🎨",fr:"Le style graphique de Steve est…",es:"El estilo gráfico de Steve es…",opts:["Réaliste|Realista","Pixel Art (carrés)|Pixel Art (cuadrados)","Arrondi|Redondeado","Abstrait|Abstracto"],ans:1},
+  {icon:"👕",fr:"Steve porte une chemise de couleur…",es:"Steve lleva una camisa de color…",opts:["Rouge|Roja","Verte|Verde","Bleu clair|Azul claro","Jaune|Amarilla"],ans:1},
+  {icon:"⛏️",fr:"L'outil principal de Steve est…",es:"La herramienta principal de Steve es…",opts:["Une épée|Una espada","Une pioche|Un pico","Un arc|Un arco","Une hache|Un hacha"],ans:1},
+  {icon:"⬛",fr:"Dans Minecraft, tout est fait de…",es:"En Minecraft, todo está hecho de…",opts:["Cercles|Círculos","Triangles|Triángulos","Cubes (carrés)|Cubos (cuadrados)","Étoiles|Estrellas"],ans:2},
+  {icon:"🧱",fr:"Pour dessiner Steve, on trace d'abord…",es:"Para dibujar a Steve, primero trazamos…",opts:["Les détails|Los detalles","Des carrés superposés|Cuadrados superpuestos","Les couleurs|Los colores","Les bras|Los brazos"],ans:1},
+  {icon:"👤",fr:"Les bras de Steve en Pixel Art sont…",es:"Los brazos de Steve en Pixel Art son…",opts:["Ronds|Redondos","Rectangulaires|Rectangulares","Triangulaires|Triangulares","Absents|Ausentes"],ans:1},
+  {icon:"🌿",fr:"L'environnement de Steve est fait de…",es:"El entorno de Steve está hecho de…",opts:["Sable uniquement|Solo arena","Blocs de toutes formes|Bloques de todas formas","Blocs carrés / cubiques|Bloques cuadrados","Plantes seulement|Solo plantas"],ans:2},
+  {icon:"⛏️",fr:"La couleur principale de la peau de Steve est…",es:"El color principal de la piel de Steve es…",opts:["Bleue|Azul","Rose chair|Rosa carne","Verte|Verde","Orange|Naranja"],ans:1}
+];
+var QUIZ_S6=[
+  {icon:"🎨",fr:"Quand on compose une scène avec plusieurs personnages, on place d'abord…",es:"Al componer una escena con varios personajes, primero colocamos…",opts:["Les couleurs|Los colores","Le fond et les personnages principaux|El fondo y personajes principales","Les détails fins|Los detalles finos","Les ombres|Las sombras"],ans:1},
+  {icon:"📏",fr:"En dessin, la 'ligne d'horizon' sépare…",es:"En dibujo, la 'línea de horizonte' separa…",opts:["Deux personnages|Dos personajes","Le ciel et la terre|El cielo y la tierra","Les couleurs|Los colores","Les détails|Los detalles"],ans:1},
+  {icon:"👥",fr:"Pour que 2 personnages semblent ensemble, on les dessine…",es:"Para que 2 personajes parezcan juntos, los dibujamos…",opts:["Sur des pages différentes|En páginas distintas","Très loin l'un de l'autre|Muy lejos uno del otro","Proches avec des interactions|Cerca con interacciones","Sans rapport|Sin relación"],ans:2},
+  {icon:"🌈",fr:"Le fond d'une composition se dessine…",es:"El fondo de una composición se dibuja…",opts:["En premier, avant les personnages|Primero, antes que los personajes","En dernier|Al final","En même temps|Al mismo tiempo","Jamais|Nunca"],ans:0},
+  {icon:"🎨",fr:"Quelle technique aide à donner du relief à un dessin ?",es:"¿Qué técnica ayuda a dar relieve a un dibujo?",opts:["Tout tracer en noir|Trazar todo en negro","L'ombre et la lumière|La sombra y la luz","Effacer tout|Borrar todo","Utiliser une seule couleur|Usar un solo color"],ans:1},
+  {icon:"📐",fr:"Un personnage qui est plus grand dans le dessin semble…",es:"Un personaje que es más grande en el dibujo parece…",opts:["Plus loin|Más lejos","Plus proche|Más cerca","Plus petit|Más pequeño","Identique|Idéntico"],ans:1},
+  {icon:"✏️",fr:"Les contours d'un dessin se font avec…",es:"Los contornos de un dibujo se hacen con…",opts:["De l'aquarelle|Acuarela","Des lignes claires puis foncées|Líneas claras luego oscuras","Uniquement des couleurs|Solo colores","De la gomme|La goma"],ans:1},
+  {icon:"🖌️",fr:"Pour une scène d'action, les lignes sont…",es:"Para una escena de acción, las líneas son…",opts:["Lentes et droites|Lentas y rectas","Dynamiques et en diagonale|Dinámicas y en diagonal","Invisibles|Invisibles","Horizontales|Horizontales"],ans:1},
+  {icon:"🎨",fr:"Tsubasa + Nina dans la même scène : l'important est…",es:"Tsubasa + Nina en la misma escena: lo importante es…",opts:["Que Tsubasa soit toujours plus grand|Que Tsubasa sea siempre más grande","La cohérence de style|La coherencia de estilo","Qu'ils ne se touchent pas|Que no se toquen","Des couleurs identiques|Colores idénticos"],ans:1},
+  {icon:"🖼️",fr:"Un 'plan serré' montre…",es:"Un 'primer plano' muestra…",opts:["Le paysage entier|El paisaje completo","Le visage ou les détails|La cara o los detalles","Les pieds|Los pies","Le fond uniquement|Solo el fondo"],ans:1}
+];
+var QUIZ_S7=[
+  {icon:"🌴",fr:"Un palmier de Palma a un tronc…",es:"Una palmera de Palma tiene un tronco…",opts:["Droit et gros|Recto y grueso","Courbé et fin|Curvo y delgado","En spirale|En espiral","Invisible|Invisible"],ans:1},
+  {icon:"🌳",fr:"Pour dessiner un arbre simple, on commence par…",es:"Para dibujar un árbol simple, empezamos por…",opts:["Les feuilles|Las hojas","Le tronc|El tronco","Les fruits|Los frutos","Les racines|Las raíces"],ans:1},
+  {icon:"🌸",fr:"Une fleur simple a une forme centrale de…",es:"Una flor simple tiene una forma central de…",opts:["Carré|Cuadrado","Triangle|Triángulo","Cercle|Círculo","Rectangle|Rectángulo"],ans:2},
+  {icon:"🌊",fr:"Les vagues de la mer de Palma se dessinent avec…",es:"Las olas del mar de Palma se dibujan con…",opts:["Des lignes droites|Líneas rectas","Des courbes ondulées|Curvas onduladas","Des triangles|Triángulos","Des carrés|Cuadrados"],ans:1},
+  {icon:"⛪",fr:"La cathédrale de Palma en fond de paysage se dessine avec des…",es:"La catedral de Palma al fondo se dibuja con…",opts:["Cercles seulement|Solo círculos","Rectangles + arches + tours|Rectángulos + arcos + torres","Triangles seulement|Solo triángulos","Lignes ondulées|Líneas onduladas"],ans:1},
+  {icon:"☀️",fr:"Dans un paysage, le soleil se place…",es:"En un paisaje, el sol se coloca…",opts:["En bas|Abajo","Au milieu|En el centro","En haut (ciel)|Arriba (cielo)","Sous la mer|Bajo el mar"],ans:2},
+  {icon:"🌴",fr:"Les feuilles d'un palmier ressemblent à…",es:"Las hojas de una palmera parecen…",opts:["Un nuage|Una nube","Un éventail / des palmes longues|Un abanico / palmas largas","Des cercles|Círculos","Des triangles|Triángulos"],ans:1},
+  {icon:"🌿",fr:"L'herbe se dessine avec de petites…",es:"La hierba se dibuja con pequeñas…",opts:["Courbes rondes|Curvas redondas","Lignes verticales pointues|Líneas verticales puntiagudas","Étoiles|Estrellas","Carrés|Cuadrados"],ans:1},
+  {icon:"🏖️",fr:"Dans un paysage de plage, l'horizon est…",es:"En un paisaje de playa, el horizonte es…",opts:["En bas|Abajo","Au centre, entre mer et ciel|En el centro, entre mar y cielo","En haut|Arriba","Absent|Ausente"],ans:1},
+  {icon:"🌥️",fr:"Les nuages se dessinent avec…",es:"Las nubes se dibujan con…",opts:["Des lignes droites|Líneas rectas","Des petits cercles superposés|Pequeños círculos superpuestos","Des triangles|Triángulos","Des carrés|Cuadrados"],ans:1}
+];
+
+// Build S8 final quiz from all previous
+var QUIZ_S8=(function(){
+  var all=[].concat(QUIZ_S1,QUIZ_S2,QUIZ_S3,QUIZ_S4,QUIZ_S5,QUIZ_S6,QUIZ_S7);
+  var out=[],step=Math.floor(all.length/30);
+  for(var i=0;i<30;i++)out.push(all[(i*step)%all.length]);
+  return out;
+})();
+
+// ── LESSON CONTENT DATA ──────────────────────────────────────────────────
+var WEEK_THEMES=[
+  ["Formes de base","Formas básicas"],
+  ["Dessiner Tsubasa","Dibujar a Tsubasa"],
+  ["Dessiner Nina","Dibujar a Nina"],
+  ["Dessiner Astro Bot","Dibujar a Astro Bot"],
+  ["Dessiner Steve","Dibujar a Steve"],
+  ["Composition & scènes","Composición y escenas"],
+  ["La nature : arbres, fleurs, paysages","La naturaleza: árboles, flores, paisajes"],
+  ["Flipbook + Storyboard + Certificat","Flipbook + Storyboard + Certificado"]
+];
+var LESSON_TITLES=[
+  [["Cercles & ovales","Círculos y óvalos"],["Carrés & rectangles","Cuadrados y rectángulos"],["Triangles & lignes","Triángulos y líneas"]],
+  [["Tête & visage","Cabeza y cara"],["Corps & maillot","Cuerpo y camiseta"],["Tsubasa en action !","¡Tsubasa en acción!"]],
+  [["Tête & oreilles","Cabeza y orejas"],["Corps & queue","Cuerpo y cola"],["Nina complète","Nina completa"]],
+  [["Tête robotique","Cabeza robótica"],["Corps & bras","Cuerpo y brazos"],["Astro Bot complet","Astro Bot completo"]],
+  [["Pixel Art & cubes","Pixel Art y cubos"],["Steve étape par étape","Steve paso a paso"],["Paysage Minecraft","Paisaje Minecraft"]],
+  [["2 personnages ensemble","2 personajes juntos"],["Décor + personnages","Decorado + personajes"],["Scène complète","Escena completa"]],
+  [["Les arbres","Los árboles"],["Fleurs & nature","Flores y naturaleza"],["Paysage de Palma","Paisaje de Palma"]],
+  [["Mon Flipbook","Mi Flipbook"],["Mon Storyboard","Mi Storyboard"],["Grand Quiz Final","Gran Quiz Final"]]
+];
+
+// ── LESSON RENDERERS ─────────────────────────────────────────────────────
+function renderLessonBody(wk,ln){
+  if(wk===0)return renderS1(ln);
+  if(wk===1)return renderS2(ln);
+  if(wk===2)return renderS3(ln);
+  if(wk===3)return renderS4(ln);
+  if(wk===4)return renderS5(ln);
+  if(wk===5)return renderS6(ln);
+  if(wk===6)return renderS7(ln);
+  if(wk===7)return renderS8(ln);
+  return "";
+}
+
+function charBubble(who,text){
+  if(who==="tsubasa")return "<div class='char-bubble tsubasa'><div class='char-avatar'>⚽</div><div class='char-text'><div class='char-name tsubasa'>Tsubasa</div>"+text+"</div></div>";
+  return "<div class='char-bubble nina'><div class='char-avatar'>🐱</div><div class='char-text'><div class='char-name nina'>Nina</div>"+text+"</div></div>";
+}
+
+// S1 — Formes de base
+function renderS1(ln){
+  if(ln===0){
+    return charBubble("nina",t("Miaou ! Tout commence par des cercles ! Une tête, un ballon, le soleil… même moi !","¡Miau! ¡Todo empieza con círculos! ¡Una cabeza, un balón, el sol… ¡incluso yo!"))+
+    "<div class='section-title'>⭕ "+t("Cercles & ovales","Círculos y óvalos")+"</div>"+
+    renderSteps([
+      {icon:"⭕",fr:"Trace un grand cercle : c'est une tête !",es:"¡Traza un círculo grande: es una cabeza!"},
+      {icon:"🥚",fr:"Un cercle allongé = un ovale (corps d'un chat)",es:"Un círculo alargado = un óvalo (cuerpo de un gato)"},
+      {icon:"🌕",fr:"Cercle + cercle = bonhomme simple",es:"Círculo + círculo = muñeco simple"},
+      {icon:"☀️",fr:"Un grand cercle avec des rayons = le soleil",es:"Un círculo grande con rayos = el sol"}
+    ])+
+    buildCanvas("s1l0a",480,200,t("Entraîne-toi : dessine 5 cercles de tailles différentes !","¡Practica: dibuja 5 círculos de tamaños diferentes!"))+
+    buildCanvas("s1l0b",480,200,t("Maintenant dessine un visage simple avec des cercles","Ahora dibuja una cara simple con círculos"));
+  }
+  if(ln===1){
+    return charBubble("tsubasa",t("Un carré + un rectangle = mon terrain de foot ! Entraîne-toi !","¡Un cuadrado + un rectángulo = mi campo de fútbol! ¡Practica!"))+
+    "<div class='section-title'>⬛ "+t("Carrés & rectangles","Cuadrados y rectángulos")+"</div>"+
+    renderSteps([
+      {icon:"⬛",fr:"Un carré : 4 côtés égaux",es:"Un cuadrado: 4 lados iguales"},
+      {icon:"▬",fr:"Un rectangle : 2 côtés longs, 2 côtés courts",es:"Un rectángulo: 2 lados largos, 2 cortos"},
+      {icon:"🏠",fr:"Carré + triangle = une maison simple",es:"Cuadrado + triángulo = una casa simple"},
+      {icon:"📦",fr:"Carré + perspective = une boîte 3D",es:"Cuadrado + perspectiva = una caja 3D"}
+    ])+
+    buildCanvas("s1l1a",480,200,t("Dessine 4 carrés de tailles différentes","Dibuja 4 cuadrados de distintos tamaños"))+
+    buildCanvas("s1l1b",480,200,t("Dessine une maison simple avec des rectangles","Dibuja una casa simple con rectángulos"));
+  }
+  return charBubble("nina",t("Miaou ! Les triangles me font penser à mes oreilles ! Dessine-les bien pointus !","¡Miau! ¡Los triángulos me recuerdan mis orejas! ¡Dibújalos bien puntiagudos!"))+
+  "<div class='section-title'>🔺 "+t("Triangles & lignes","Triángulos y líneas")+"</div>"+
+  renderSteps([
+    {icon:"🔺",fr:"Triangle équilatéral : 3 côtés égaux",es:"Triángulo equilátero: 3 lados iguales"},
+    {icon:"📐",fr:"Triangle rectangle : angle droit",es:"Triángulo rectángulo: ángulo recto"},
+    {icon:"〰️",fr:"Lignes courbes pour les cheveux et la queue",es:"Líneas curvas para el pelo y la cola"},
+    {icon:"↗️",fr:"Lignes diagonales pour le mouvement",es:"Líneas diagonales para el movimiento"}
+  ])+
+  buildCanvas("s1l2a",480,200,t("Dessine des triangles et des étoiles","Dibuja triángulos y estrellas"))+
+  "<div id='quiz-wrap'><div class='section-title'>❓ "+t("Quiz formes de base","Quiz formas básicas")+"</div><button class='btn-primary' onclick='startQuiz(0,2,QUIZ_S1)'>"+t("Commencer le quiz","Empezar quiz")+"</button></div>";
+}
+
+// S2 — Tsubasa
+function renderS2(ln){
+  if(ln===0){
+    return charBubble("tsubasa",t("Je vais t'apprendre à me dessiner ! Commence par ma tête de champion !","¡Voy a enseñarte a dibujarme! ¡Empieza por mi cabeza de campeón!"))+
+    "<div class='section-title'>👤 "+t("Tête & visage de Tsubasa","Cabeza y cara de Tsubasa")+"</div>"+
+    renderSteps([
+      {icon:"⭕",fr:"Cercle légèrement allongé = tête",es:"Círculo ligeramente alargado = cabeza"},
+      {icon:"👀",fr:"2 ovales pour les yeux, expressifs !",es:"2 óvalos para los ojos, ¡expresivos!"},
+      {icon:"👃",fr:"Nez : petit triangle ou point",es:"Nariz: pequeño triángulo o punto"},
+      {icon:"😄",fr:"Bouche souriante en arc",es:"Boca sonriente en arco"},
+      {icon:"💇",fr:"Cheveux ébouriffés en mèches rapides",es:"Cabello despeinado en mechones rápidos"},
+      {icon:"👂",fr:"Oreilles : demi-cercles sur les côtés",es:"Orejas: semicírculos a los lados"}
+    ])+
+    buildCanvas("s2l0a",520,260,t("Dessine la tête de Tsubasa étape par étape !","¡Dibuja la cabeza de Tsubasa paso a paso!"));
+  }
+  if(ln===1){
+    return charBubble("tsubasa",t("Maintenant dessine mon corps avec mon numéro 10 !","¡Ahora dibuja mi cuerpo con mi número 10!"))+
+    "<div class='section-title'>👕 "+t("Corps & maillot de Tsubasa","Cuerpo y camiseta de Tsubasa")+"</div>"+
+    renderSteps([
+      {icon:"📏",fr:"Rectangle arrondi = torse + maillot bleu",es:"Rectángulo redondeado = torso + camiseta azul"},
+      {icon:"🔟",fr:"Ajouter le numéro 10 au centre",es:"Añadir el número 10 en el centro"},
+      {icon:"🦵",fr:"Jambes : 2 rectangles avec genoux",es:"Piernas: 2 rectángulos con rodillas"},
+      {icon:"👟",fr:"Chaussures de foot pointues",es:"Botas de fútbol puntiagudas"},
+      {icon:"💪",fr:"Bras légèrement courbés",es:"Brazos ligeramente curvados"}
+    ])+
+    buildCanvas("s2l1a",520,300,t("Dessine le corps complet de Tsubasa","Dibuja el cuerpo completo de Tsubasa"));
+  }
+  return charBubble("tsubasa",t("GOAAAL ! Dessine-moi en train de marquer ! C'est ma pose préférée !","¡GOOOL! ¡Dibújame marcando! ¡Es mi pose favorita!"))+
+  "<div class='section-title'>⚽ "+t("Tsubasa en action !","¡Tsubasa en acción!")+"</div>"+
+  renderSteps([
+    {icon:"🏃",fr:"Corps penché en avant = vitesse",es:"Cuerpo inclinado hacia adelante = velocidad"},
+    {icon:"🦵",fr:"Jambe de frappe levée, genou plié",es:"Pierna de tiro levantada, rodilla doblada"},
+    {icon:"💨",fr:"Lignes de vitesse derrière lui",es:"Líneas de velocidad detrás de él"},
+    {icon:"⚽",fr:"Ballon : cercle avec motifs hexagonaux",es:"Balón: círculo con motivos hexagonales"},
+    {icon:"😤",fr:"Expression de concentration / victoire",es:"Expresión de concentración / victoria"}
+  ])+
+  buildCanvas("s2l2a",520,300,t("Dessine Tsubasa qui tire au but !","¡Dibuja a Tsubasa tirando a puerta!"))+
+  "<div id='quiz-wrap'><div class='section-title'>❓ "+t("Quiz Tsubasa","Quiz Tsubasa")+"</div><button class='btn-primary' onclick='startQuiz(1,2,QUIZ_S2)'>"+t("Commencer le quiz","Empezar quiz")+"</button></div>";
+}
+
+// S3 — Nina
+function renderS3(ln){
+  if(ln===0){
+    return charBubble("nina",t("Miaou ! C'est moi Nina ! Regarde comme je suis mignonne ! Dessine-moi !","¡Miau! ¡Soy Nina! ¡Mira qué mona soy! ¡Dibújame!"))+
+    "<div class='section-title'>🐱 "+t("Tête & oreilles de Nina","Cabeza y orejas de Nina")+"</div>"+
+    renderSteps([
+      {icon:"⭕",fr:"Grand cercle = tête ronde de chatte",es:"Círculo grande = cabeza redonda de gata"},
+      {icon:"🔺",fr:"2 triangles pointus sur le dessus = oreilles",es:"2 triángulos puntiagudos arriba = orejas"},
+      {icon:"😺",fr:"Yeux en amande avec pupilles fendues",es:"Ojos almendrados con pupilas verticales"},
+      {icon:"👃",fr:"Petit nez en Y ou triangle minuscule",es:"Nariz pequeña en Y o triángulo minúsculo"},
+      {icon:"〰️",fr:"Moustaches : 3 longues lignes de chaque côté",es:"Bigotes: 3 líneas largas de cada lado"},
+      {icon:"😸",fr:"Bouche en W ou sourire de chat",es:"Boca en W o sonrisa de gato"}
+    ])+
+    buildCanvas("s3l0a",520,260,t("Dessine le visage de Nina","Dibuja la cara de Nina"));
+  }
+  if(ln===1){
+    return charBubble("nina",t("Miaou ! Mon corps est tout doux et arrondi ! Dessine ma belle queue !","¡Miau! ¡Mi cuerpo es suave y redondeado! ¡Dibuja mi linda cola!"))+
+    "<div class='section-title'>🐾 "+t("Corps & queue de Nina","Cuerpo y cola de Nina")+"</div>"+
+    renderSteps([
+      {icon:"🥚",fr:"Ovale arrondi = corps de chatte",es:"Óvalo redondeado = cuerpo de gata"},
+      {icon:"🐾",fr:"4 pattes : petits ovales arrondis",es:"4 patas: pequeños óvalos redondeados"},
+      {icon:"〰️",fr:"Queue longue et recourbée vers le haut",es:"Cola larga y curvada hacia arriba"},
+      {icon:"🌸",fr:"Petits coussinets sous les pattes",es:"Pequeñas almohadillas bajo las patas"},
+      {icon:"🎀",fr:"Option : nœud mignon sur la tête",es:"Opción: lazo lindo en la cabeza"}
+    ])+
+    buildCanvas("s3l1a",520,280,t("Dessine le corps complet de Nina","Dibuja el cuerpo completo de Nina"));
+  }
+  return charBubble("nina",t("Miaou !! Je suis si jolie dans tes dessins Aziz ! Maintenant dessine-moi en entier !","¡Miau!! ¡Soy tan bonita en tus dibujos Aziz! ¡Ahora dibújame entera!"))+
+  "<div class='section-title'>😸 "+t("Nina complète","Nina completa")+"</div>"+
+  renderSteps([
+    {icon:"⭕",fr:"Tête ronde avec oreilles triangulaires",es:"Cabeza redonda con orejas triangulares"},
+    {icon:"🥚",fr:"Corps ovale légèrement plus grand",es:"Cuerpo ovalado ligeramente más grande"},
+    {icon:"🐾",fr:"4 petites pattes arrondies",es:"4 pequeñas patas redondeadas"},
+    {icon:"〰️",fr:"Queue serpentine vers le haut",es:"Cola sinuosa hacia arriba"},
+    {icon:"😺",fr:"Détails : yeux, nez, moustaches",es:"Detalles: ojos, nariz, bigotes"},
+    {icon:"🎨",fr:"Colorie Nina en blanc !",es:"¡Colorea a Nina de blanco!"}
+  ])+
+  buildCanvas("s3l2a",520,320,t("Dessine Nina complète de A à Z !","¡Dibuja a Nina completa de A a Z!"))+
+  "<div id='quiz-wrap'><div class='section-title'>❓ "+t("Quiz Nina","Quiz Nina")+"</div><button class='btn-primary' onclick='startQuiz(2,2,QUIZ_S3)'>"+t("Commencer le quiz","Empezar quiz")+"</button></div>";
+}
+
+// S4 — Astro Bot
+function renderS4(ln){
+  if(ln===0){
+    return charBubble("tsubasa",t("Astro Bot est mon ami robot ! Il a des formes carrées, c'est facile à dessiner !","¡Astro Bot es mi amigo robot! ¡Tiene formas cuadradas, es fácil de dibujar!"))+
+    "<div class='section-title'>🤖 "+t("Tête robotique d'Astro Bot","Cabeza robótica de Astro Bot")+"</div>"+
+    renderSteps([
+      {icon:"⬛",fr:"Carré arrondi = tête cubique d'Astro Bot",es:"Cuadrado redondeado = cabeza cúbica de Astro Bot"},
+      {icon:"🔵",fr:"2 grands cercles bleus = yeux lumineux",es:"2 grandes círculos azules = ojos luminosos"},
+      {icon:"📡",fr:"Antenne sur le dessus de la tête",es:"Antena en la parte superior de la cabeza"},
+      {icon:"🎮",fr:"Petits boutons et détails sur le casque",es:"Pequeños botones y detalles en el casco"},
+      {icon:"⚡",fr:"Lignes d'énergie cyan autour des yeux",es:"Líneas de energía cian alrededor de los ojos"}
+    ])+
+    buildCanvas("s4l0a",520,260,t("Dessine la tête d'Astro Bot","Dibuja la cabeza de Astro Bot"));
+  }
+  if(ln===1){
+    return charBubble("nina",t("Miaou ! Astro Bot a un corps tout mignon et arrondi ! Comme le mien !","¡Miau! ¡Astro Bot tiene un cuerpo todo mono y redondeado! ¡Como el mío!"))+
+    "<div class='section-title'>🦾 "+t("Corps & bras d'Astro Bot","Cuerpo y brazos de Astro Bot")+"</div>"+
+    renderSteps([
+      {icon:"🥚",fr:"Corps ovale arrondi sous la tête",es:"Cuerpo ovalado redondeado bajo la cabeza"},
+      {icon:"🦾",fr:"Bras courts avec petites pinces rondes",es:"Brazos cortos con pequeñas pinzas redondas"},
+      {icon:"🦿",fr:"Jambes courtes avec bottes rondes",es:"Piernas cortas con botas redondas"},
+      {icon:"⚡",fr:"Motifs et lumières sur le corps",es:"Motivos y luces en el cuerpo"},
+      {icon:"🔵",fr:"Détails bleus / cyan caractéristiques",es:"Detalles azules / cian característicos"}
+    ])+
+    buildCanvas("s4l1a",520,300,t("Dessine le corps d'Astro Bot","Dibuja el cuerpo de Astro Bot"));
+  }
+  return charBubble("tsubasa",t("Astro Bot complet ! Il est prêt pour une mission spatiale — ou un match de foot !","¡Astro Bot completo! ¡Está listo para una misión espacial — o un partido de fútbol!"))+
+  "<div class='section-title'>🤖 "+t("Astro Bot complet","Astro Bot completo")+"</div>"+
+  renderSteps([
+    {icon:"⬛",fr:"Tête carrée arrondie + antenne",es:"Cabeza cuadrada redondeada + antena"},
+    {icon:"🥚",fr:"Corps capsule ovale",es:"Cuerpo cápsula oval"},
+    {icon:"🦾",fr:"Bras + pinces de chaque côté",es:"Brazos + pinzas a cada lado"},
+    {icon:"🦿",fr:"Petites jambes avec bottes rondes",es:"Pequeñas piernas con botas redondas"},
+    {icon:"🔵",fr:"Yeux lumineux bleus + détails cyan",es:"Ojos luminosos azules + detalles cian"},
+    {icon:"⚡",fr:"Colorie en bleu, blanc et cyan !",es:"¡Colorea en azul, blanco y cian!"}
+  ])+
+  buildCanvas("s4l2a",520,320,t("Dessine Astro Bot complet !","¡Dibuja a Astro Bot completo!"))+
+  "<div id='quiz-wrap'><div class='section-title'>❓ "+t("Quiz Astro Bot","Quiz Astro Bot")+"</div><button class='btn-primary' onclick='startQuiz(3,2,QUIZ_S4)'>"+t("Commencer le quiz","Empezar quiz")+"</button></div>";
+}
+
+// S5 — Steve
+function renderS5(ln){
+  if(ln===0){
+    return charBubble("tsubasa",t("Steve vient du jeu Minecraft ! Tout est en cubes et en pixels — super original !","¡Steve viene del juego Minecraft! ¡Todo son cubos y píxeles — súper original!"))+
+    "<div class='section-title'>🎮 "+t("Pixel Art & cubes","Pixel Art y cubos")+"</div>"+
+    renderSteps([
+      {icon:"⬛",fr:"En Pixel Art, tout est fait de petits carrés",es:"En Pixel Art, todo está hecho de pequeños cuadrados"},
+      {icon:"🧱",fr:"Un cube = 3 faces carrées (haut, face, côté)",es:"Un cubo = 3 caras cuadradas (arriba, frente, lado)"},
+      {icon:"📐",fr:"Dessine une grille pour les pixels",es:"Dibuja una cuadrícula para los píxeles"},
+      {icon:"🎨",fr:"Couleurs plates, pas de dégradé",es:"Colores planos, sin degradados"}
+    ])+
+    buildCanvas("s5l0a",480,240,t("Dessine une grille pixel et colorie-la !","¡Dibuja una cuadrícula pixel y coloréala!"))+
+    buildCanvas("s5l0b",480,200,t("Dessine un cube 3D simple","Dibuja un cubo 3D simple"));
+  }
+  if(ln===1){
+    return charBubble("nina",t("Miaou ! Steve est tout carré mais il est trop fort ! Regarde comment le dessiner !","¡Miau! ¡Steve es todo cuadrado pero es genial! ¡Mira cómo dibujarlo!"))+
+    "<div class='section-title'>⛏️ "+t("Steve étape par étape","Steve paso a paso")+"</div>"+
+    renderSteps([
+      {icon:"⬛",fr:"Grand carré = tête de Steve (brun)",es:"Cuadrado grande = cabeza de Steve (marrón)"},
+      {icon:"👀",fr:"Yeux : 2 petits rectangles noirs",es:"Ojos: 2 pequeños rectángulos negros"},
+      {icon:"📦",fr:"Corps : rectangle plus large que la tête",es:"Cuerpo: rectángulo más ancho que la cabeza"},
+      {icon:"👕",fr:"Chemise bleu clair + pantalon marron",es:"Camisa azul claro + pantalón marrón"},
+      {icon:"💪",fr:"Bras : 2 rectangles fins de chaque côté",es:"Brazos: 2 rectángulos finos a cada lado"},
+      {icon:"⛏️",fr:"Option : ajouter une pioche dans la main",es:"Opción: añadir un pico en la mano"}
+    ])+
+    buildCanvas("s5l1a",520,320,t("Dessine Steve de A à Z !","¡Dibuja a Steve de A a Z!"));
+  }
+  return charBubble("tsubasa",t("Maintenant dessine le paysage de Steve ! Des blocs partout !","¡Ahora dibuja el paisaje de Steve! ¡Bloques por todas partes!"))+
+  "<div class='section-title'>🌿 "+t("Paysage Minecraft","Paisaje Minecraft")+"</div>"+
+  renderSteps([
+    {icon:"🌍",fr:"Sol : rangée de blocs verts (herbe)",es:"Suelo: fila de bloques verdes (hierba)"},
+    {icon:"🌳",fr:"Arbre : tronc marron + feuilles en blocs verts",es:"Árbol: tronco marrón + hojas en bloques verdes"},
+    {icon:"🧱",fr:"Mur de pierre / construction en blocs gris",es:"Muro de piedra / construcción en bloques grises"},
+    {icon:"☀️",fr:"Soleil carré dans le ciel bleu",es:"Sol cuadrado en el cielo azul"},
+    {icon:"⛏️",fr:"Steve au milieu avec sa pioche",es:"Steve en el centro con su pico"}
+  ])+
+  buildCanvas("s5l2a",520,300,t("Dessine un paysage Minecraft !","¡Dibuja un paisaje Minecraft!"))+
+  "<div id='quiz-wrap'><div class='section-title'>❓ "+t("Quiz Steve","Quiz Steve")+"</div><button class='btn-primary' onclick='startQuiz(4,2,QUIZ_S5)'>"+t("Commencer le quiz","Empezar quiz")+"</button></div>";
+}
+
+// S6 — Composition
+function renderS6(ln){
+  if(ln===0){
+    return charBubble("tsubasa",t("On va mettre 2 personnages ensemble ! Tsubasa + Nina = super équipe !","¡Vamos a poner 2 personajes juntos! ¡Tsubasa + Nina = súper equipo!"))+
+    "<div class='section-title'>👥 "+t("2 personnages ensemble","2 personajes juntos")+"</div>"+
+    renderSteps([
+      {icon:"📏",fr:"Trace une ligne de sol commune",es:"Traza una línea de suelo común"},
+      {icon:"👤",fr:"Dessine Tsubasa à gauche",es:"Dibuja a Tsubasa a la izquierda"},
+      {icon:"🐱",fr:"Dessine Nina à droite (plus petite)",es:"Dibuja a Nina a la derecha (más pequeña)"},
+      {icon:"👀",fr:"Ils se regardent ou interagissent",es:"Se miran o interactúan"},
+      {icon:"💬",fr:"Optionnel : bulle de dialogue !",es:"Opcional: ¡burbuja de diálogo!"}
+    ])+
+    buildCanvas("s6l0a",580,300,t("Dessine Tsubasa et Nina ensemble !","¡Dibuja a Tsubasa y Nina juntos!"));
+  }
+  if(ln===1){
+    return charBubble("nina",t("Miaou ! Mettons tous les 4 dans un décor de Palma !","¡Miau! ¡Pongamos a los 4 en un decorado de Palma!"))+
+    "<div class='section-title'>🏖️ "+t("Décor + personnages","Decorado + personajes")+"</div>"+
+    renderSteps([
+      {icon:"🌊",fr:"D'abord : fond (mer, ciel, soleil)",es:"Primero: fondo (mar, cielo, sol)"},
+      {icon:"🌴",fr:"Quelques palmiers sur la plage",es:"Algunas palmeras en la playa"},
+      {icon:"👥",fr:"Ajoute les personnages par-dessus",es:"Añade los personajes encima"},
+      {icon:"⚽",fr:"Détails : ballon, accessoires de plage",es:"Detalles: balón, accesorios de playa"},
+      {icon:"🎨",fr:"Colorie le tout harmonieusement",es:"Colorea todo armoniosamente"}
+    ])+
+    buildCanvas("s6l1a",580,320,t("Dessine un décor de Palma avec les personnages","Dibuja un decorado de Palma con los personajes"));
+  }
+  return charBubble("tsubasa",t("La scène complète ! Tsubasa, Nina, Astro Bot et Steve tous ensemble à Palma !","¡La escena completa! ¡Tsubasa, Nina, Astro Bot y Steve todos juntos en Palma!"))+
+  "<div class='section-title'>🎬 "+t("Scène complète","Escena completa")+"</div>"+
+  renderSteps([
+    {icon:"🌅",fr:"Fond : coucher de soleil sur la mer de Palma",es:"Fondo: puesta de sol en el mar de Palma"},
+    {icon:"🌴",fr:"Palmiers + cathédrale en arrière-plan",es:"Palmeras + catedral al fondo"},
+    {icon:"⚽",fr:"Tsubasa qui jongle avec le ballon",es:"Tsubasa haciendo malabares con el balón"},
+    {icon:"🐱",fr:"Nina qui regarde sur un rocher",es:"Nina mirando desde una roca"},
+    {icon:"🤖",fr:"Astro Bot qui vole au-dessus",es:"Astro Bot volando por encima"},
+    {icon:"⛏️",fr:"Steve qui construit un château de sable",es:"Steve construyendo un castillo de arena"}
+  ])+
+  buildCanvas("s6l2a",580,340,t("La grande scène complète de Palma !","¡La gran escena completa de Palma!"))+
+  "<div id='quiz-wrap'><div class='section-title'>❓ "+t("Quiz Composition","Quiz Composición")+"</div><button class='btn-primary' onclick='startQuiz(5,2,QUIZ_S6)'>"+t("Commencer le quiz","Empezar quiz")+"</button></div>";
+}
+
+// S7 — Nature
+function renderS7(ln){
+  if(ln===0){
+    return charBubble("nina",t("Miaou ! J'adore grimper aux arbres ! Dessine-moi un bel arbre !","¡Miau! ¡Me encanta trepar a los árboles! ¡Dibújame un árbol bonito!"))+
+    charBubble("tsubasa",t("À Palma il y a des palmiers magnifiques ! Apprends à les dessiner !","¡En Palma hay palmeras magníficas! ¡Aprende a dibujarlas!"))+
+    "<div class='section-title'>🌳 "+t("Les 4 types d'arbres","Los 4 tipos de árboles")+"</div>"+
+    "<div style='background:rgba(124,58,237,.06);border:2px solid rgba(124,58,237,.2);border-radius:14px;padding:14px;margin-bottom:12px'>"+
+    "<div style='color:#C4B5FD;margin-bottom:8px;font-size:1rem'>🌳 "+t("Arbre simple","Árbol simple")+"</div>"+
+    renderSteps([
+      {icon:"📏",fr:"Tronc : rectangle marron vertical",es:"Tronco: rectángulo marrón vertical"},
+      {icon:"💚",fr:"Feuillage : grand cercle vert sur le dessus",es:"Follaje: gran círculo verde encima"},
+      {icon:"🌳",fr:"Ajoute des petits cercles pour l'effet feuilles",es:"Añade pequeños círculos para efecto hojas"},
+      {icon:"🌱",fr:"Racines : courtes lignes au bas du tronc",es:"Raíces: líneas cortas al pie del tronco"}
+    ])+"</div>"+
+    "<div style='background:rgba(124,58,237,.06);border:2px solid rgba(124,58,237,.2);border-radius:14px;padding:14px;margin-bottom:12px'>"+
+    "<div style='color:#C4B5FD;margin-bottom:8px;font-size:1rem'>🌴 "+t("Palmier de Palma","Palmera de Palma")+"</div>"+
+    renderSteps([
+      {icon:"〰️",fr:"Tronc courbé et fin (pas droit !)",es:"Tronco curvo y delgado (¡no recto!)"},
+      {icon:"🌴",fr:"Feuilles en éventail : longues courbes vers le bas",es:"Hojas en abanico: curvas largas hacia abajo"},
+      {icon:"🥥",fr:"Optionnel : quelques noix de coco",es:"Opcional: algunos cocos"},
+      {icon:"🏖️",fr:"Petites lignes horizontales sur le tronc",es:"Pequeñas líneas horizontales en el tronco"}
+    ])+"</div>"+
+    buildCanvas("s7l0a",520,200,t("Dessine un arbre simple","Dibuja un árbol simple"))+
+    buildCanvas("s7l0b",520,200,t("Dessine un palmier de Palma !","¡Dibuja una palmera de Palma!"))+
+    "<div style='background:rgba(124,58,237,.06);border:2px solid rgba(124,58,237,.2);border-radius:14px;padding:14px;margin:12px 0'>"+
+    "<div style='color:#C4B5FD;margin-bottom:8px;font-size:1rem'>🍊 "+t("Arbre fruitier","Árbol frutal")+"</div>"+
+    renderSteps([
+      {icon:"🌳",fr:"Arbre simple de base",es:"Árbol simple de base"},
+      {icon:"🍊",fr:"Ajoute des cercles oranges/jaunes dans le feuillage",es:"Añade círculos naranjas/amarillos en el follaje"},
+      {icon:"🍋",fr:"Orangers et citronniers = fruits de Majorque !",es:"Naranjos y limoneros = ¡frutos de Mallorca!"}
+    ])+"</div>"+
+    buildCanvas("s7l0c",520,200,t("Dessine un arbre fruitier de Majorque","Dibuja un árbol frutal de Mallorca"));
+  }
+  if(ln===1){
+    return charBubble("nina",t("Miaou ! Les fleurs sentent si bon ! Dessine-les pour moi !","¡Miau! ¡Las flores huelen tan bien! ¡Dibújalas para mí!"))+
+    "<div class='section-title'>🌸 "+t("Fleurs & éléments de nature","Flores y elementos de naturaleza")+"</div>"+
+    "<div style='background:rgba(124,58,237,.06);border:2px solid rgba(124,58,237,.2);border-radius:14px;padding:14px;margin-bottom:12px'>"+
+    "<div style='color:#C4B5FD;margin-bottom:8px'>🌻 "+t("Tournesol","Girasol")+"</div>"+
+    renderSteps([
+      {icon:"⭕",fr:"Grand cercle brun au centre",es:"Gran círculo marrón en el centro"},
+      {icon:"🌻",fr:"Pétales ovales jaunes tout autour",es:"Pétalos ovales amarillos alrededor"},
+      {icon:"📏",fr:"Tige longue et verte",es:"Tallo largo y verde"}
+    ])+"</div>"+
+    buildCanvas("s7l1a",480,200,t("Dessine un tournesol et une marguerite","Dibuja un girasol y una margarita"))+
+    "<div style='background:rgba(124,58,237,.06);border:2px solid rgba(124,58,237,.2);border-radius:14px;padding:14px;margin:12px 0'>"+
+    "<div style='color:#C4B5FD;margin-bottom:8px'>🌊 "+t("Mer & vagues de Palma","Mar y olas de Palma")+"</div>"+
+    renderSteps([
+      {icon:"〰️",fr:"Ligne d'horizon : droite",es:"Línea de horizonte: recta"},
+      {icon:"🌊",fr:"Vagues : courbes ondulées superposées",es:"Olas: curvas onduladas superpuestas"},
+      {icon:"🫧",fr:"Quelques petits cercles = écume",es:"Algunos pequeños círculos = espuma"},
+      {icon:"🔵",fr:"Colorie en bleu dégradé clair → foncé",es:"Colorea en azul degradado claro → oscuro"}
+    ])+"</div>"+
+    buildCanvas("s7l1b",480,160,t("Dessine la mer de Palma avec des vagues","Dibuja el mar de Palma con olas"))+
+    "<div style='background:rgba(124,58,237,.06);border:2px solid rgba(124,58,237,.2);border-radius:14px;padding:14px;margin:12px 0'>"+
+    "<div style='color:#C4B5FD;margin-bottom:8px'>☀️ "+t("Soleil & nuages","Sol y nubes")+"</div>"+
+    renderSteps([
+      {icon:"☀️",fr:"Soleil : cercle + rayons en lignes courtes",es:"Sol: círculo + rayos en líneas cortas"},
+      {icon:"🌥️",fr:"Nuage : plusieurs petits cercles assemblés",es:"Nube: varios pequeños círculos ensamblados"}
+    ])+"</div>"+
+    buildCanvas("s7l1c",480,140,t("Dessine le ciel de Palma","Dibuja el cielo de Palma"));
+  }
+  // S7 L3 — Paysage complet
+  return charBubble("tsubasa",t("Maintenant combine tout ! Dessine un paysage de Palma avec la mer, les palmiers, la cathédrale et le soleil !","¡Ahora combina todo! ¡Dibuja un paisaje de Palma con el mar, las palmeras, la catedral y el sol!"))+
+  "<div class='section-title'>🏖️ "+t("Paysage complet de Palma","Paisaje completo de Palma")+"</div>"+
+  renderSteps([
+    {icon:"📏",fr:"Étape 1 : Ligne d'horizon (mer + ciel)",es:"Paso 1: Línea de horizonte (mar + cielo)"},
+    {icon:"⛪",fr:"Étape 2 : La cathédrale de Palma en arrière-plan (rectangles + arches + tours)",es:"Paso 2: La catedral de Palma al fondo (rectángulos + arcos + torres)"},
+    {icon:"🌴",fr:"Étape 3 : Palmiers sur la plage",es:"Paso 3: Palmeras en la playa"},
+    {icon:"☀️",fr:"Étape 4 : Soleil + nuages",es:"Paso 4: Sol + nubes"},
+    {icon:"🌊",fr:"Étape 5 : Vagues sur la mer",es:"Paso 5: Olas en el mar"},
+    {icon:"👥",fr:"Étape 6 : Ajoute Nina et Tsubasa dans le paysage",es:"Paso 6: Añade a Nina y Tsubasa en el paisaje"}
+  ])+
+  buildCanvas("s7l2big",680,380,t("Grand canvas : Paysage de Palma (tous les éléments !)","Gran canvas: Paisaje de Palma (¡todos los elementos!"))+
+  "<div id='quiz-wrap'><div class='section-title'>❓ "+t("Quiz Nature & Palma","Quiz Naturaleza y Palma")+"</div><button class='btn-primary' onclick='startQuiz(6,2,QUIZ_S7)'>"+t("Commencer le quiz","Empezar quiz")+"</button></div>";
+}
+
+// S8 — Flipbook + Storyboard + Certificat
+function renderS8(ln){
+  if(ln===0){
+    var pages=[
+      {label:t("Page 1 : personnage à gauche","Página 1: personaje a la izquierda"),icon:"🚶"},
+      {label:t("Page 2 : premier pas","Página 2: primer paso"),icon:"🚶"},
+      {label:t("Page 3 : levée de jambe","Página 3: pierna levantada"),icon:"🧍"},
+      {label:t("Page 4 : au milieu","Página 4: en el medio"),icon:"🏃"},
+      {label:t("Page 5 : accélération","Página 5: aceleración"),icon:"🏃"},
+      {label:t("Page 6 : saut","Página 6: salto"),icon:"🤸"},
+      {label:t("Page 7 : vol","Página 7: vuelo"),icon:"🦸"},
+      {label:t("Page 8 : atterrissage","Página 8: aterrizaje"),icon:"🧍"},
+      {label:t("Page 9 : presque arrivé","Página 9: casi llegado"),icon:"🚶"},
+      {label:t("Page 10 : personnage à droite","Página 10: personaje a la derecha"),icon:"🚶"}
+    ];
+    return charBubble("tsubasa",t("24 images par seconde = le cinéma ! Toi tu vas en faire 10. Et elles vont bouger !","¡24 imágenes por segundo = el cine! Tú vas a hacer 10. ¡Y van a moverse!"))+
+    "<div class='section-title'>🎬 "+t("Animation : cycle de marche","Animación: ciclo de marcha")+"</div>"+
+    "<div class='flipbook-anim'>"+
+      "<div class='frame-box playing'>🚶</div>"+
+      "<div class='frame-box playing' style='animation-delay:.1s'>🧍</div>"+
+      "<div class='frame-box playing' style='animation-delay:.2s'>🏃</div>"+
+      "<div class='frame-box'>→</div>"+
+      "<div class='frame-box playing' style='animation-delay:.3s'>🤸</div>"+
+      "<div class='frame-box playing' style='animation-delay:.4s'>🏃</div>"+
+      "<div class='frame-box playing' style='animation-delay:.5s'>🚶</div>"+
+    "</div>"+
+    "<p style='color:#888;font-size:.9rem;text-align:center;margin-bottom:14px'>"+t("Chaque image = un petit mouvement. Ensemble = animation !","¡Cada imagen = un pequeño movimiento. ¡Juntas = animación!")+"</p>"+
+    "<div class='section-title'>📖 "+t("Mon Flipbook — 10 pages","Mi Flipbook — 10 páginas")+"</div>"+
+    "<div class='page-list' id='flipbook-pages'>"+
+    pages.map(function(p,i){
+      var pid="dessin-flip-p"+(i+1);
+      var done=getChecked(pid);
+      return "<div class='page-item"+(done?" done":"")+"' id='fp"+i+"' onclick='markFlipPage("+i+",\""+pid+"\")'><span>"+p.icon+"</span><div class='pg-label'>"+(done?"✅ ":"")+p.label+"</div></div>";
+    }).join("")+
+    "</div>"+
+    buildCanvas("s8l0a",520,280,t("Canvas Flipbook — dessine les poses une par une !","Canvas Flipbook — ¡dibuja las poses una a una!"));
+  }
+  if(ln===1){
+    var cases=[
+      {n:1,title:t("Tsubasa joue au foot à Palma","Tsubasa juega al fútbol en Palma"),emoji:"⚽"},
+      {n:2,title:t("Nina se perd dans la ville","Nina se pierde en la ciudad"),emoji:"🐱"},
+      {n:3,title:t("Tsubasa part la chercher","Tsubasa va a buscarla"),emoji:"🏃"},
+      {n:4,title:t("Aziz et Astro Bot les aident","Aziz y Astro Bot les ayudan"),emoji:"🤖"},
+      {n:5,title:t("Réunis — happy end à la plage !","¡Reunidos — happy end en la playa!"),emoji:"🏖️"}
+    ];
+    return charBubble("nina",t("Miaou ! Tous les grands réalisateurs font un storyboard avant de tourner !","¡Miau! ¡Todos los grandes directores hacen un storyboard antes de rodar!"))+
+    "<div class='section-title'>🎬 "+t("Mon Storyboard : le film de l'été","Mi Storyboard: la película del verano")+"</div>"+
+    "<div class='storyboard'>"+
+    cases.map(function(c){
+      var sid="story-canvas-"+c.n;
+      return "<div class='story-case'>"+
+        "<div class='story-case-num'>"+t("Case","Viñeta")+" "+c.n+"</div>"+
+        "<div class='story-case-title'>"+c.emoji+" "+c.title+"</div>"+
+        "<canvas class='story-canvas' id='"+sid+"' width='200' height='100'></canvas>"+
+        "<div style='display:flex;gap:6px;margin-top:6px'>"+
+          "<button class='tool-btn' onclick='setTool(\""+sid+"\",\"pen\")' style='font-size:.75rem;padding:4px 8px'>✏️</button>"+
+          "<button class='tool-btn' onclick='setTool(\""+sid+"\",\"erase\")' style='font-size:.75rem;padding:4px 8px'>🧹</button>"+
+          "<button class='btn-secondary' onclick='clearCanvas(\""+sid+"\")' style='font-size:.75rem;padding:4px 8px'>🗑️</button>"+
+        "</div>"+
+      "</div>";
+    }).join("")+
+    "</div>";
+  }
+  // S8 L3 — Grand Quiz Final + Certificat
+  return charBubble("tsubasa",t("Le Grand Quiz Final ! Prouve que tu es le meilleur artiste de l'été !","¡El Gran Quiz Final! ¡Demuestra que eres el mejor artista del verano!"))+
+  charBubble("nina",t("Miaou ! Je suis tellement fière de toi Aziz ! أَنا فَخُورة بِكَ !","¡Miau! ¡Estoy tan orgullosa de ti Aziz! أَنا فَخُورة بِكَ !"))+
+  "<div class='section-title'>🎨 "+t("Scène finale — Dessine les 4 personnages à Palma","Escena final — Dibuja los 4 personajes en Palma")+"</div>"+
+  buildCanvas("s8l2final",680,340,t("Tsubasa + Nina + Astro Bot + Steve dans le paysage de Palma !","¡Tsubasa + Nina + Astro Bot + Steve en el paisaje de Palma!"))+
+  "<div id='quiz-wrap'><div class='section-title'>🏆 "+t("Grand Quiz Final (30 questions)","Gran Quiz Final (30 preguntas)")+"</div><button class='btn-primary' onclick='startQuiz(7,2,QUIZ_S8)'>"+t("Commencer le Grand Quiz !","¡Empezar el Gran Quiz!")+"</button></div>";
+}
+
+function markFlipPage(idx,pid){
+  setChecked(pid);
+  var el=document.getElementById("fp"+idx);
+  if(el){el.classList.add("done");el.querySelector(".pg-label").textContent="✅ "+el.querySelector(".pg-label").textContent.replace("✅ ","");}
+  var allDone=true;
+  for(var i=1;i<=10;i++){if(!getChecked("dessin-flip-p"+i)){allDone=false;break;}}
+  if(allDone)showToast("🎬 "+t("Flipbook terminé ! Bravo Aziz !","¡Flipbook terminado! ¡Bravo Aziz!"));
+}
+
+// ── WEEK / LESSON RENDERER ───────────────────────────────────────────────
+function renderCurrentWeek(){
+  renderWeekNav();
+  document.getElementById("lang-btn").textContent=LANG==="fr"?"🇫🇷 FR":"🇪🇸 ES";
+  var wi=currentWeek+1;
+  var area=document.getElementById("content-area");
+
+  var html="<div class='week-header'><h2>"+t("Semaine "+wi,"Semana "+wi)+" — "+t(WEEK_THEMES[currentWeek][0],WEEK_THEMES[currentWeek][1])+"</h2><p>3 "+t("leçons","lecciones")+"</p></div>";
+  html+="<div class='lesson-tabs'>";
+  LESSON_TITLES[currentWeek].forEach(function(lt,li){
+    var lid="dessin-s"+wi+"-l"+(li+1);
+    var done=getChecked(lid);
+    html+="<button class='lesson-tab"+(li===currentLesson?" active":"")+(done?" done":"")+"' onclick='switchLesson("+li+")'>"+(done?"✅ ":"")+"L"+(li+1)+" "+t(lt[0],lt[1])+"</button>";
+  });
+  html+="</div>";
+
+  for(var li=0;li<3;li++){
+    var lid="dessin-s"+wi+"-l"+(li+1);
+    var done=getChecked(lid);
+    var bon=getBonusUnlocked(wi,li+1);
+    html+="<div class='lesson-panel' id='lp-"+li+"' style='display:"+(li===currentLesson?"block":"none")+"'>";
+    html+=renderLessonBody(currentWeek,li);
+    if(bon){html+="<div class='bonus-box visible'><div style='color:#C4B5FD;margin-bottom:6px'>🔓 BONUS "+t("DÉBLOQUÉ","DESBLOQUEADO")+" !</div><div style='font-size:.9rem;line-height:1.6;color:#f0e6ff'>"+getBonusText(currentWeek,li)+"</div></div>";}
+    html+="<button class='btn-done"+(done?" checked":"")+"' onclick='markDone(\""+lid+"\")'>"+(done?"✅ "+t("Leçon faite !","¡Lección hecha!"):"✓ "+t("Marquer comme fait","Marcar como hecho"))+"</button>";
+    html+="</div>";
+  }
+  area.innerHTML=html;
+  initAllCanvas();
+}
+
+function renderWeekNav(){
+  var nav=document.getElementById("week-nav");nav.innerHTML="";
+  for(var i=0;i<8;i++){
+    var done=getChecked("dessin-s"+(i+1)+"-l1")&&getChecked("dessin-s"+(i+1)+"-l2")&&getChecked("dessin-s"+(i+1)+"-l3");
+    var btn=document.createElement("button");
+    btn.className="week-btn"+(i===currentWeek?" active":"")+(done?" done":"");
+    btn.textContent=(done?"✅ ":"")+"S"+(i+1);
+    btn.onclick=(function(idx){return function(){currentWeek=idx;currentLesson=0;renderCurrentWeek();};})(i);
+    nav.appendChild(btn);
+  }
+}
+
+function switchLesson(l){currentLesson=l;renderCurrentWeek();}
+function markDone(id){setChecked(id);showToast("⭐ "+t("Leçon terminée ! Bravo Aziz !","¡Lección terminada! ¡Bravo Aziz!"));renderCurrentWeek();}
+function closeModal(id){document.getElementById(id).classList.remove("active");}
+
+function showToast(msg){
+  var el=document.createElement("div");
+  el.style.cssText="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#7C3AED,#C4B5FD);color:#0d0020;padding:12px 22px;border-radius:14px;font-family:'Fredoka One',cursive;font-size:1.05rem;z-index:9998;box-shadow:0 4px 20px rgba(124,58,237,.5);text-align:center;max-width:90vw;font-weight:bold";
+  el.textContent=msg;document.body.appendChild(el);
+  setTimeout(function(){el.remove();},3000);
+}
+
+function launchConfetti(){
+  var c=["#7C3AED","#C4B5FD","#60a5fa","#f472b6","#34d399","#fbbf24","#f87171","#fff"];
+  for(var i=0;i<80;i++){
+    (function(j){setTimeout(function(){
+      var el=document.createElement("div");el.className="confetti-p";
+      el.style.cssText="left:"+(Math.random()*100)+"vw;top:-20px;background:"+c[j%c.length]+";width:"+(5+Math.random()*9)+"px;height:"+(5+Math.random()*9)+"px;border-radius:"+(Math.random()>.5?"50%":"2px")+";animation-duration:"+(2.5+Math.random()*2)+"s";
+      document.body.appendChild(el);setTimeout(function(){el.remove();},5000);
+    },j*35);})(i);
+  }
+}
+
+function showCertificate(){
+  var html="<div style='text-align:center'><div style='font-size:3.5rem'>🎨</div>";
+  html+="<div style='font-size:1.8rem;color:#C4B5FD;margin:10px 0'>"+t("ARTISTE DE L'ÉTÉ","ARTISTA DEL VERANO")+"</div>";
+  html+="<div class='cert-inner'>";
+  html+="<div style='color:#888;font-size:.9rem'>"+t("Ce certificat est décerné à","Este certificado se otorga a")+"</div>";
+  html+="<div style='font-size:2rem;color:#7C3AED;margin:10px 0'>🎨 AZIZ 🎨</div>";
+  html+="<div style='font-size:1rem;color:#C4B5FD;line-height:1.8'>"+t("Artiste de l'Été","Artista del Verano")+"<br>Tsubasa, Nina, Astro Bot, Steve et Palma<br>DAK Summer à Palma — Été 2026</div>";
+  html+="<div style='margin:14px 0;font-size:1rem;color:#f0e6ff'>⚽ "+t("Tsubasa : Tu es un champion du dessin ET du foot !","Tsubasa: ¡Eres un campeón del dibujo Y del fútbol!")+"</div>";
+  html+="<div style='font-size:1rem;color:#f0e6ff'>🐱 Nina : "+t("Miaou ! Je suis tellement fière de toi Aziz ! أَنا فَخُورة بِكَ !","¡Miau! ¡Estoy tan orgullosa de ti Aziz! أَنا فَخُورة بِكَ !")+"</div>";
+  html+="</div>";
+  html+="<button class='btn-primary' style='margin-top:14px' onclick='closeModal(\"cert-modal\")'>"+t("Super !","¡Genial!")+"</button></div>";
+  document.getElementById("cert-inner").innerHTML=html;
+  document.getElementById("cert-modal").classList.add("active");
+  launchConfetti();
+}
+
+// ── INIT ────────────────────────────────────────────────────────────────
+document.getElementById("lang-btn").textContent=LANG==="fr"?"🇫🇷 FR":"🇪🇸 ES";
+renderCurrentWeek();
+</script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js");</script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📖 Coran — DAK Summer à Palma</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00B4D8">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+  #app-header.coran-header{ background:linear-gradient(135deg,#051a05,#1B5E20 60%,#0a1f0a); border-bottom:4px solid #111; position:relative; overflow:hidden; }
+  #app-header.coran-header::after{ content:''; position:absolute; inset:0; opacity:.12; pointer-events:none;
+    background-image: repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 40px), repeating-linear-gradient(-45deg,#fff 0 2px,transparent 2px 40px); }
+  .back-home{ display:inline-block; margin:10px auto 0; background:var(--blanc); color:#FFD700; font-weight:900; border-radius:999px; padding:8px 18px; text-decoration:none; box-shadow:0 4px 0 #001a13; }
+  main{ max-width:760px; margin:0 auto; padding:14px; }
+  .riwaya-note{ background:#FFD700; color:#222; border-radius:12px; padding:10px 14px; text-align:center; font-weight:800; margin:14px 0; }
+  .plan-box{ background:#fff; color:#222; border-radius:16px; padding:14px; margin:14px 0; font-size:.9rem; }
+  .surah-card{ background:#fff; color:#222; border-radius:18px; padding:16px; margin:14px 0; }
+  .surah-head{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .surah-name-ar{ font-family:'Amiri',serif; font-size:1.8rem; direction:rtl; unicode-bidi:isolate; color:#004D40; }
+  .surah-meta{ font-size:.78rem; color:#666; }
+  .btn-audio-coran{ display:inline-block; margin-top:8px; background:linear-gradient(135deg,#1B5E20,#FFD700); color:#fff; padding:8px 16px; border-radius:999px; text-decoration:none; font-weight:800; font-size:.85rem; }
+  .verset-row{ display:flex; align-items:center; gap:10px; border-top:1px solid #eee; padding:8px 0; }
+  .verset-ar{ font-family:'Amiri',serif; font-size:1.3rem; direction:rtl; unicode-bidi:isolate; flex:1; }
+  .verset-tr{ font-size:.72rem; color:#888; }
+  .badge-mastered{ display:none; background:#FFD700; color:#222; padding:6px 12px; border-radius:999px; font-weight:800; text-align:center; margin-top:8px; }
+  .surah-card.mastered .badge-mastered{ display:block; }
+  .doua-card{ background:#fff; color:#222; border-radius:16px; padding:16px; margin:14px 0; text-align:center; }
+  .doua-ar{ font-family:'Amiri',serif; font-size:1.5rem; direction:rtl; unicode-bidi:isolate; color:#004D40; }
+  .section-title.small{ font-size:1.1rem; margin-top:22px; }
+  body::before{content:'☪ ★ ☪ ★ ☪ ★ ☪ ★ ☪ ★ ☪ ★ ☪ ★ ☪ ★';position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;font-size:1.5rem;color:rgba(255,215,0,.06);word-wrap:break-word;line-height:3rem;overflow:hidden}
+  #app-header::before{content:'🌙 ☪ ⭐ 🕌 ⚽';font-size:2.5rem;position:absolute;bottom:-5px;right:10px;opacity:.2;letter-spacing:8px}
+  .lang-toggle-btn{position:fixed;top:10px;right:10px;z-index:9999;background:linear-gradient(135deg,#0077B6,#00B4D8);color:#fff;border:none;border-radius:20px;padding:8px 14px;font-family:inherit;font-weight:900;font-size:.95rem;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.4);letter-spacing:.5px}
+  .lang-toggle-btn:hover{transform:scale(1.05)}
+</style>
+</head>
+<body>
+
+<header id="app-header" class="coran-header">
+  <h1>📖 CORAN — Mémorisation</h1>
+  <div class="subtitle">Été 2026 avec Maman Houda</div>
+  <a class="back-home" href="index.html">🏠 Accueil</a>
+</header>
+
+<div id="toast-container"></div>
+
+<main>
+  <div class="riwaya-note">⚠️ Riwayat WARCH 'an Nafi' — méthode marocaine</div>
+
+  <div class="plan-box">
+    <b>📅 Plan suggéré de l'été (libre, à réorganiser)</b><br>
+    Semaines 1-2 : An-Nas → Al-Kawthar (consolidation)<br>
+    Semaines 3-4 : Al-Ma'oun → Al-Qadr (nouvelles courtes)<br>
+    Semaines 5-6 : Al-Alaq → Al-Buruj<br>
+    Semaine 7 : An-Naba (groupes) + Al-Mulk (groupes)<br>
+    Semaine 8 : Ar-Rahman (groupes, avec le refrain) — clôture de l'été
+  </div>
+
+  <h3 class="section-title small">🌟 Verset du jour</h3>
+  <div class="surah-card">
+    <div class="verset-ar" style="font-size:1.6rem;text-align:center;">وَبِالْوَالِدَيْنِ إِحْسَانًا</div>
+    <div class="verset-tr" style="text-align:center;">"Wa bil-wâlidayni ihsânâ" — "Et de bien traiter ses parents" (Al-Isra, v.23)</div>
+  </div>
+
+  <h3 class="section-title small">📚 Sourates courtes (Juz Amma)</h3>
+  <div id="sourates-list"></div>
+
+  <h3 class="section-title small">🤲 Doua matin et soir</h3>
+  <div class="doua-card">
+    <div>🌅 MATIN</div>
+    <div class="doua-ar">اللَّهُمَّ بِكَ أَصْبَحْنَا</div>
+    <div>"Ya Allah, c'est grâce à Toi que nous vivons ce matin"</div>
+    <button class="btn-fait" data-id="coran-matin">Doua du matin faite <span>✓</span></button>
+  </div>
+  <div class="doua-card">
+    <div>🌙 SOIR</div>
+    <div class="doua-ar">اللَّهُمَّ بِكَ أَمْسَيْنَا</div>
+    <div>"Ya Allah, c'est grâce à Toi que nous vivons ce soir"</div>
+    <button class="btn-fait" data-id="coran-soir">Doua du soir faite <span>✓</span></button>
+  </div>
+
+  <h3 class="section-title small">🌙 Sunnah du coucher</h3>
+  <div class="doua-card">
+    <button class="btn-fait" data-id="coucher-ayat">Ayat Al-Kursi <span>✓</span></button>
+    <button class="btn-fait" data-id="coucher-ikhlas">Al-Ikhlas × 3 <span>✓</span></button>
+    <button class="btn-fait" data-id="coucher-muww">Al-Falaq + An-Nas <span>✓</span></button>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+// Texte Warch — sourates courtes du Juz Amma (graphie/lecture Warch)
+const SOURATES = [
+  { id:'annas', nom:'An-Nas', ar:'النَّاس', num:114, lieu:'Mecque',
+    audio:'https://www.al-feqh.com/ar/quran-tajweed',
+    versets:[
+      ['قُلْ أَعُوذُ بِرَبِّ النَّاسِ','Qul a\'oudhou bi-rabbi-n-nas','Dis : Je cherche refuge auprès du Seigneur des hommes'],
+      ['مَلِكِ النَّاسِ','Maliki-n-nas','Le Souverain des hommes'],
+      ['إِلَهِ النَّاسِ','Ilahi-n-nas','Le Dieu des hommes'],
+      ['مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ','Min sharri-l-waswasi-l-khannas','Contre le mal du chuchoteur, le furtif'],
+      ['الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ','Alladhi youwaswisou fi soudouri-n-nas','Qui souffle le mal dans les poitrines des hommes'],
+      ['مِنَ الْجِنَّةِ وَالنَّاسِ','Mina-l-jinnati wa-n-nas','Qu\'il soit des djinns ou des hommes'],
+    ]},
+  { id:'alfalaq', nom:'Al-Falaq', ar:'الفَلَق', num:113, lieu:'Mecque',
+    audio:'https://www.al-feqh.com/ar/quran-tajweed',
+    versets:[
+      ['قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ','Qul a\'oudhou bi-rabbi-l-falaq','Dis : Je cherche refuge auprès du Seigneur de l\'aube naissante'],
+      ['مِن شَرِّ مَا خَلَقَ','Min sharri ma khalaq','Contre le mal des êtres qu\'Il a créés'],
+      ['وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ','Wa min sharri ghasiqin idha waqab','Contre le mal de l\'obscurité quand elle s\'étend'],
+      ['وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ','Wa min sharri-n-naffathati fi-l-uqad','Contre le mal de celles qui soufflent sur les nœuds'],
+      ['وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ','Wa min sharri hasidin idha hasad','Contre le mal de l\'envieux quand il envie'],
+    ]},
+  { id:'alikhlas', nom:'Al-Ikhlas', ar:'الإِخلَاص', num:112, lieu:'Mecque',
+    audio:'https://www.al-feqh.com/ar/quran-tajweed',
+    versets:[
+      ['قُلْ هُوَ اللَّهُ أَحَدٌ','Qul houwa-llahou ahad','Dis : Il est Allah, Unique'],
+      ['اللَّهُ الصَّمَدُ','Allahou-s-samad','Allah, Le Refuge Absolu'],
+      ['لَمْ يَلِدْ وَلَمْ يُولَدْ','Lam yalid wa lam youlad','Il n\'a jamais engendré et n\'a pas été engendré'],
+      ['وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ','Wa lam yakun lahou koufouwan ahad','Et nul n\'est égal à Lui'],
+    ]},
+  { id:'annasr', nom:'An-Nasr', ar:'النَّصر', num:110, lieu:'Médine',
+    audio:'https://www.al-feqh.com/ar/quran-tajweed',
+    versets:[
+      ['إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ','Idha jaa nasrou-llahi wa-l-fath','Quand vient le secours d\'Allah et la victoire'],
+      ['وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا','Wa raayta-n-nasa yadkhouloun fi dini-llahi afwaja','Et que tu vois les hommes entrer en foule dans la religion d\'Allah'],
+      ['فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا','Fasabbih bi-hamdi rabbika wa-staghfirh, innahou kana tawwaba','Glorifie ton Seigneur par Sa louange et implore Son pardon, Il est Celui qui accueille le repentir'],
+    ]},
+  { id:'alkawthar', nom:'Al-Kawthar', ar:'الكَوثَر', num:108, lieu:'Mecque',
+    audio:'https://www.al-feqh.com/ar/quran-tajweed',
+    versets:[
+      ['إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ','Inna a\'taynaka-l-kawthar','Nous t\'avons donné al-Kawthar'],
+      ['فَصَلِّ لِرَبِّكَ وَانْحَرْ','Fasalli li-rabbika wa-nhar','Accomplis donc la prière pour ton Seigneur et sacrifie'],
+      ['إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ','Inna shani\'aka houwa-l-abtar','C\'est celui qui te hait qui est privé de tout bien'],
+    ]},
+];
+
+function renderSourates(){
+  const c = document.getElementById('sourates-list');
+  c.innerHTML = SOURATES.map(s=>`
+    <div class="surah-card" id="card-${s.id}">
+      <div class="surah-head">
+        <div><div class="surah-name-ar">${s.ar}</div><div class="surah-meta">${s.nom} — n°${s.num} — ${s.lieu} — ${s.versets.length} versets</div></div>
+        <a class="btn-audio-coran" href="${s.audio}" target="_blank">🎧 Écouter (Warch)</a>
+      </div>
+      ${s.versets.map((v,i)=>`
+        <div class="verset-row">
+          <button class="btn-fait" data-id="coran-${s.id}-v${i+1}" style="margin:0;width:auto;padding:8px 12px;">v${i+1} ✓</button>
+          <div>
+            <div class="verset-ar">${v[0]}</div>
+            <div class="verset-tr">${v[1]} — ${v[2]}</div>
+          </div>
+        </div>`).join('')}
+      <div class="badge-mastered">🌟 Sourate maîtrisée !</div>
+      <button class="btn-fait" data-id="lecon-coran-${s.id}" style="margin-top:10px;">Sourate ${s.nom} terminée <span>✓</span></button>
+    </div>`).join('');
+}
+renderSourates();
+
+function checkMastery(){
+  SOURATES.forEach(s=>{
+    const allDone = s.versets.every((_,i)=>state.checked['coran-'+s.id+'-v'+(i+1)]);
+    const card = document.getElementById('card-'+s.id);
+    if (allDone && card && !card.classList.contains('mastered')){
+      card.classList.add('mastered');
+      launchConfetti(50);
+    } else if (allDone && card){
+      card.classList.add('mastered');
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded', ()=>{ setTimeout(checkMastery, 300); });
+document.getElementById('sourates-list').addEventListener('click', ()=>{ setTimeout(checkMastery, 200); });
+</script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-worker.js');</script>
+<script>
+(function(){
+var DICT = {
+  fr:{
+    'btn_home':'🏠 Accueil',
+    'page_title':'📖 Coran — DAK Summer à Palma',
+    'h1_text':'📖 CORAN — MÉMORISATION',
+    'subtitle':'Mémorise avec Tsubasa — Riwayat Warch'
+  },
+  es:{
+    'btn_home':'🏠 Inicio',
+    'page_title':'📖 Corán — DAK Summer à Palma',
+    'h1_text':'📖 CORÁN — MEMORIZACIÓN',
+    'subtitle':'Memoriza con Tsubasa — Riwayat Warch'
+  }
+};
+var lang = localStorage.getItem('aziz-lang') || 'fr';
+function applyLang(l){
+  lang = l; localStorage.setItem('aziz-lang', l);
+  var d = DICT[l];
+  document.title = d.page_title;
+  var h1 = document.querySelector('#app-header h1');
+  if(h1) h1.textContent = d.h1_text;
+  var sub = document.querySelector('#app-header .subtitle');
+  if(sub) sub.textContent = d.subtitle;
+  var home = document.querySelector('.back-home');
+  if(home) home.textContent = d.btn_home;
+  var btn = document.getElementById('lang-btn');
+  if(btn) btn.textContent = l==='fr'?'🇫🇷 FR':'🇪🇸 ES';
+}
+document.addEventListener('DOMContentLoaded', function(){
+  var btn = document.createElement('button');
+  btn.id='lang-btn'; btn.className='lang-toggle-btn';
+  btn.onclick=function(){applyLang(lang==='fr'?'es':'fr');};
+  document.body.appendChild(btn);
+  applyLang(lang);
+});
+})();
+</script>
+</body>
+</html>

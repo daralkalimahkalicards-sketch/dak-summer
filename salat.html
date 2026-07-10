@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🕌 Salat — DAK Summer à Palma</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00B4D8">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Fredoka One",cursive;background:#000814;color:#fff;min-height:100vh;padding-bottom:40px}
+body::before{content:'⚡ ★ ⚡ ✦ ⚡ ★ ⚡ ✦ ⚡ ★ ⚡ ✦ ⚡ ★ ⚡ ✦ ⚡ ★ ⚡ ✦';position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;font-size:1.3rem;color:rgba(100,181,246,.07);word-wrap:break-word;line-height:2.5rem;overflow:hidden}
+
+/* TOP BAR */
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#0d1b2a;border-bottom:3px solid #00B4D8;position:sticky;top:0;z-index:100}
+.top-bar h1{font-size:1.1rem;color:#00B4D8;text-shadow:0 0 10px #00B4D870;letter-spacing:1px}
+.top-bar h1 span{color:#FFD700}
+.btn-home{background:linear-gradient(135deg,#0077B6,#00B4D8);color:#fff;border:none;border-radius:10px;padding:8px 14px;font-family:"Fredoka One",cursive;font-size:.9rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-lang{background:linear-gradient(135deg,#FF8F00,#F4A261);color:#fff;border:none;border-radius:10px;padding:8px 14px;font-family:"Fredoka One",cursive;font-size:.95rem;cursor:pointer}
+
+/* SECTIONS */
+.section{padding:16px;margin:16px;background:#0d1b2a;border-radius:18px;border:2px solid #00B4D830}
+.section-title{font-size:1.3rem;color:#FFD700;margin-bottom:14px;text-align:center;text-shadow:0 0 12px #FFD70050}
+
+/* PRAYER CARDS */
+.prayer-card{border-radius:16px;padding:18px;margin-bottom:16px;border:2px solid transparent;transition:all .3s;position:relative;overflow:hidden}
+.prayer-card.done{opacity:.75;border-color:#56C02B !important}
+.prayer-card.done::after{content:"✅ FAIT";position:absolute;top:10px;right:12px;font-size:.8rem;background:#56C02B;color:#fff;padding:4px 10px;border-radius:20px;font-family:"Fredoka One",cursive}
+
+.prayer-fajr{background:linear-gradient(135deg,#0a0e3d,#1a3a6b,#2d6a8f);border-color:#4FC3F7}
+.prayer-dhuhr{background:linear-gradient(135deg,#7B3F00,#FF8F00,#F4A261);border-color:#FFD700}
+.prayer-asr{background:linear-gradient(135deg,#4a1500,#E65100,#FF8F00);border-color:#FF8F00}
+.prayer-maghrib{background:linear-gradient(135deg,#4a0020,#c62828,#FF7043);border-color:#FFB74D}
+.prayer-icha{background:linear-gradient(135deg,#000814,#0a0e3d,#1a1a4e);border-color:#9C27B0}
+
+.prayer-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.prayer-emoji{font-size:2.2rem;line-height:1}
+.prayer-info h2{font-size:1.8rem;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.5)}
+.prayer-info .prayer-time{font-size:1.2rem;color:rgba(255,255,255,.8)}
+.prayer-info .prayer-rakat{font-size:1.05rem;color:rgba(255,255,255,.65)}
+.prayer-streak{margin-left:auto;background:rgba(0,0,0,.3);border-radius:20px;padding:6px 14px;font-size:1.05rem;color:#FFD700;white-space:nowrap}
+
+.douaa-block{background:rgba(0,0,0,.3);border-radius:12px;padding:16px;margin:12px 0;border-left:3px solid rgba(255,255,255,.3)}
+.douaa-arabic{font-size:2rem;color:#FFD700;direction:rtl;text-align:right;line-height:2.2;margin-bottom:8px;font-family:"Fredoka One",cursive}
+.douaa-translit{font-size:1.2rem;color:#B2EBF2;font-style:italic;margin-bottom:6px}
+.douaa-traduction{font-size:1.1rem;color:rgba(255,255,255,.8)}
+
+.message-char{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:1.1rem;color:#fff;border-left:3px solid #FFD700;font-style:italic}
+
+.btn-fait{display:block;width:100%;background:linear-gradient(135deg,#56C02B,#2E7D32);color:#fff;border:none;border-radius:12px;padding:14px;font-family:"Fredoka One",cursive;font-size:1.25rem;cursor:pointer;margin-top:14px;transition:all .3s;letter-spacing:1px}
+.btn-fait:hover{transform:scale(1.02);box-shadow:0 4px 16px rgba(86,192,43,.5)}
+.btn-fait.already-done{background:linear-gradient(135deg,#388E3C,#1B5E20);cursor:default}
+
+/* BADGES */
+.badges-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.badge-card{background:rgba(255,255,255,.05);border-radius:14px;padding:14px;text-align:center;border:2px solid rgba(255,255,255,.1);transition:all .3s}
+.badge-card.unlocked{border-color:#FFD700;background:rgba(255,215,0,.1);box-shadow:0 0 16px rgba(255,215,0,.3)}
+.badge-emoji{font-size:2.5rem;display:block;margin-bottom:6px}
+.badge-name{font-size:.9rem;color:#FFD700;display:block;margin-bottom:4px}
+.badge-req{font-size:.75rem;color:rgba(255,255,255,.5)}
+.badge-card.unlocked .badge-req{color:#56C02B}
+
+/* WUDU */
+.wudu-steps{display:flex;flex-direction:column;gap:10px}
+.wudu-step{display:flex;align-items:center;gap:14px;background:rgba(0,119,182,.15);border-radius:12px;padding:12px 14px;border:2px solid rgba(0,180,216,.2);transition:all .3s}
+.wudu-step.done-wudu{background:rgba(86,192,43,.15);border-color:#56C02B}
+.wudu-num{background:#0077B6;color:#fff;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.wudu-emoji{font-size:1.8rem;flex-shrink:0}
+.wudu-text{flex:1;font-size:.95rem;color:rgba(255,255,255,.9)}
+.wudu-check{width:28px;height:28px;border-radius:6px;border:2px solid #00B4D8;background:transparent;cursor:pointer;flex-shrink:0;transition:all .3s;font-size:1rem;color:#fff}
+.wudu-check.checked{background:#56C02B;border-color:#56C02B}
+.wudu-done-msg{display:none;text-align:center;padding:16px;background:rgba(0,180,216,.2);border-radius:14px;border:2px solid #00B4D8;color:#00B4D8;font-size:1.05rem;margin-top:12px}
+
+/* HISTORY */
+.history-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.hist-day{border-radius:10px;padding:8px 4px;text-align:center;border:2px solid rgba(255,255,255,.1)}
+.hist-day .hist-label{font-size:.6rem;color:rgba(255,255,255,.6);display:block;margin-bottom:4px}
+.hist-day .hist-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.hist-dot{width:8px;height:8px;border-radius:2px;background:rgba(255,255,255,.2)}
+.hist-dot.filled{background:#56C02B}
+.hist-day.full{background:rgba(86,192,43,.2);border-color:#56C02B}
+.hist-day.partial{background:rgba(244,162,97,.15);border-color:#F4A261}
+.hist-day.empty{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08)}
+
+/* HADITH */
+.hadith-card{background:linear-gradient(135deg,rgba(0,119,182,.2),rgba(0,180,216,.1));border-radius:16px;padding:20px;border:2px solid rgba(0,180,216,.3);text-align:center}
+.hadith-arabic{font-size:1.2rem;direction:rtl;color:#FFD700;line-height:2;margin-bottom:12px}
+.hadith-translit{font-style:italic;color:#B2EBF2;margin-bottom:8px;font-size:.95rem}
+.hadith-fr,.hadith-es{color:rgba(255,255,255,.85);font-size:.95rem}
+.hadith-es{display:none}
+.hadith-source{font-size:.75rem;color:rgba(255,255,255,.4);margin-top:10px}
+
+/* PERFECT DAY */
+.perfect-day-banner{display:none;text-align:center;padding:20px;background:linear-gradient(135deg,rgba(255,215,0,.2),rgba(86,192,43,.2));border-radius:18px;border:3px solid #FFD700;margin:16px;animation:glow-pulse 2s infinite}
+@keyframes glow-pulse{0%,100%{box-shadow:0 0 20px rgba(255,215,0,.4)}50%{box-shadow:0 0 40px rgba(255,215,0,.8)}}
+.perfect-day-banner .big-emoji{font-size:3rem;display:block;margin-bottom:8px}
+.perfect-day-banner h3{color:#FFD700;font-size:1.4rem;margin-bottom:6px}
+.perfect-day-banner p{color:rgba(255,255,255,.9)}
+
+/* CONFETTI */
+.confetti-piece{position:fixed;width:10px;height:10px;border-radius:2px;animation:confetti-fall 3s ease-in forwards;pointer-events:none;z-index:9999}
+@keyframes confetti-fall{0%{transform:translateY(-100px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+@media(max-width:480px){
+  .badges-grid{grid-template-columns:1fr 1fr}
+  .history-grid{grid-template-columns:repeat(7,1fr)}
+  .hist-label{font-size:.5rem !important}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="index.html" class="btn-home">🏠 <span class="t" data-fr="Accueil" data-es="Inicio">Accueil</span></a>
+  <h1>🕌 <span class="t" data-fr="MES 5 PRIÈRES" data-es="MIS 5 ORACIONES">MES 5 PRIÈRES</span></h1>
+  <button class="btn-lang" onclick="toggleLang()">🇫🇷/🇪🇸</button>
+</div>
+
+<!-- PERFECT DAY BANNER -->
+<div class="perfect-day-banner" id="perfect-banner">
+  <span class="big-emoji">🌟</span>
+  <h3 class="t" data-fr="MashAllah Aziz ! Journée parfaite !" data-es="¡MashAllah Aziz! ¡Día perfecto!">MashAllah Aziz ! Journée parfaite !</h3>
+  <p class="t" data-fr="Tu as accompli les 5 prières aujourd'hui ! Allah est fier de toi 🤲" data-es="¡Has cumplido las 5 oraciones hoy! Allah está orgulloso de ti 🤲">Tu as accompli les 5 prières aujourd'hui ! Allah est fier de toi 🤲</p>
+</div>
+
+<!-- SECTION 1 : 5 PRIÈRES -->
+<div class="section">
+  <div class="section-title">🕌 <span class="t" data-fr="LES 5 PRIÈRES DU JOUR" data-es="LAS 5 ORACIONES DEL DÍA">LES 5 PRIÈRES DU JOUR</span></div>
+
+  <!-- FAJR -->
+  <div class="prayer-card prayer-fajr" id="card-fajr">
+    <div class="prayer-header">
+      <span class="prayer-emoji">🌅</span>
+      <div class="prayer-info">
+        <h2>FAJR</h2>
+        <div class="prayer-time">⏰ 05:36</div>
+        <div class="prayer-rakat">2 <span class="t" data-fr="rak'a" data-es="raka'at">rak'a</span></div>
+      </div>
+      <div class="prayer-streak" id="streak-fajr">🔥 0 <span class="t" data-fr="jours" data-es="días">jours</span></div>
+    </div>
+    <div class="douaa-block">
+      <div class="douaa-arabic">اللَّهُمَّ بِكَ أَصْبَحْنَا</div>
+      <div class="douaa-translit">Allahumma bika asbahna</div>
+      <div class="t douaa-traduction" data-fr="Ya Allah, c'est grâce à Toi que nous vivons ce matin" data-es="Oh Allah, es gracias a Ti que vivimos esta mañana">Ya Allah, c'est grâce à Toi que nous vivons ce matin</div>
+    </div>
+    <div class="message-char">🍃 <span class="t" data-fr='"Le vrai ninja se lève avec Allah ! La journée commence maintenant !"' data-es='"¡El verdadero ninja se despierta con Allah! ¡El día empieza ahora!"'>"Le vrai ninja se lève avec Allah ! La journée commence maintenant !"</span></div>
+    <button class="btn-fait" id="btn-fajr" onclick="doFait('fajr')">
+      <span class="t" data-fr="✓ J'ai fait Fajr !" data-es="✓ ¡Hice Fajr!">✓ J'ai fait Fajr !</span>
+    </button>
+  </div>
+
+  <!-- DHUHR -->
+  <div class="prayer-card prayer-dhuhr" id="card-dhuhr">
+    <div class="prayer-header">
+      <span class="prayer-emoji">☀️</span>
+      <div class="prayer-info">
+        <h2>DHUHR</h2>
+        <div class="prayer-time">⏰ 13:47</div>
+        <div class="prayer-rakat">4 <span class="t" data-fr="rak'a" data-es="raka'at">rak'a</span></div>
+      </div>
+      <div class="prayer-streak" id="streak-dhuhr">🔥 0 <span class="t" data-fr="jours" data-es="días">jours</span></div>
+    </div>
+    <div class="douaa-block">
+      <div class="douaa-arabic">سُبْحَانَ اللَّهِ × ٣٣</div>
+      <div class="douaa-translit">Subhana Allah × 33</div>
+      <div class="t douaa-traduction" data-fr="Gloire à Allah (33 fois)" data-es="Gloria a Allah (33 veces)">Gloire à Allah (33 fois)</div>
+    </div>
+    <div class="douaa-block">
+      <div class="douaa-arabic">اَلْحَمْدُ لِلَّهِ × ٣٣</div>
+      <div class="douaa-translit">Alhamdulillah × 33</div>
+      <div class="t douaa-traduction" data-fr="Louange à Allah (33 fois)" data-es="Alabanza a Allah (33 veces)">Louange à Allah (33 fois)</div>
+    </div>
+    <div class="douaa-block">
+      <div class="douaa-arabic">اَللَّهُ أَكْبَرُ × ٣٣</div>
+      <div class="douaa-translit">Allahu Akbar × 33</div>
+      <div class="t douaa-traduction" data-fr="Allah est le plus Grand (33 fois)" data-es="Allah es el más Grande (33 veces)">Allah est le plus Grand (33 fois)</div>
+    </div>
+    <div class="message-char">🧱 <span class="t" data-fr='"Pause blocs ! Allah d'abord, construction après !" — Steve' data-es='"¡Pausa de bloques! ¡Allah primero, construcción después!" — Steve'>"Pause blocs ! Allah d'abord, construction après !" — Steve</span></div>
+    <button class="btn-fait" id="btn-dhuhr" onclick="doFait('dhuhr')">
+      <span class="t" data-fr="✓ J'ai fait Dhuhr !" data-es="✓ ¡Hice Dhuhr!">✓ J'ai fait Dhuhr !</span>
+    </button>
+  </div>
+
+  <!-- ASR -->
+  <div class="prayer-card prayer-asr" id="card-asr">
+    <div class="prayer-header">
+      <span class="prayer-emoji">🌤️</span>
+      <div class="prayer-info">
+        <h2>ASR</h2>
+        <div class="prayer-time">⏰ 17:37</div>
+        <div class="prayer-rakat">4 <span class="t" data-fr="rak'a" data-es="raka'at">rak'a</span></div>
+      </div>
+      <div class="prayer-streak" id="streak-asr">🔥 0 <span class="t" data-fr="jours" data-es="días">jours</span></div>
+    </div>
+    <div class="douaa-block">
+      <div class="douaa-arabic">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+      <div class="douaa-translit">Subhana Allahi wa bihamdihi</div>
+      <div class="t douaa-traduction" data-fr="Gloire et louange à Allah" data-es="Gloria y alabanza a Allah">Gloire et louange à Allah</div>
+    </div>
+    <div class="message-char">🕷️ <span class="t" data-fr='"Même Peter Parker s'arrête pour Allah. 4 rak'a et on repart !" — Spiderman' data-es='"Incluso Peter Parker se para para Allah. ¡4 raka'at y seguimos!" — Spiderman'>"Même Peter Parker s'arrête pour Allah. 4 rak'a et on repart !" — Spiderman</span></div>
+    <button class="btn-fait" id="btn-asr" onclick="doFait('asr')">
+      <span class="t" data-fr="✓ J'ai fait Asr !" data-es="✓ ¡Hice Asr!">✓ J'ai fait Asr !</span>
+    </button>
+  </div>
+
+  <!-- MAGHRIB -->
+  <div class="prayer-card prayer-maghrib" id="card-maghrib">
+    <div class="prayer-header">
+      <span class="prayer-emoji">🌇</span>
+      <div class="prayer-info">
+        <h2>MAGHRIB</h2>
+        <div class="prayer-time">⏰ 20:40</div>
+        <div class="prayer-rakat">3 <span class="t" data-fr="rak'a" data-es="raka'at">rak'a</span></div>
+      </div>
+      <div class="prayer-streak" id="streak-maghrib">🔥 0 <span class="t" data-fr="jours" data-es="días">jours</span></div>
+    </div>
+    <div class="douaa-block">
+      <div class="douaa-arabic">اللَّهُمَّ بِكَ أَمْسَيْنَا</div>
+      <div class="douaa-translit">Allahumma bika amsayna</div>
+      <div class="t douaa-traduction" data-fr="Ya Allah, c'est grâce à Toi que nous vivons ce soir" data-es="Oh Allah, es gracias a Ti que vivimos esta tarde">Ya Allah, c'est grâce à Toi que nous vivons ce soir</div>
+    </div>
+    <div class="douaa-block">
+      <div class="douaa-arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً</div>
+      <div class="douaa-translit">Rabbana atina fid dunya hasana</div>
+      <div class="t douaa-traduction" data-fr="Notre Seigneur, donne-nous le bien ici-bas et dans l'au-delà" data-es="Señor nuestro, danos el bien en esta vida y en la otra">Notre Seigneur, donne-nous le bien ici-bas et dans l'au-delà</div>
+    </div>
+    <div class="message-char">🔥 <span class="t" data-fr='"Le soleil se couche sur Palma. Alhamdulillah pour cette belle journée !" — Kai Ninjago' data-es='"El sol se pone en Palma. ¡Alhamdulillah por este hermoso día!" — Kai Ninjago'>"Le soleil se couche sur Palma. Alhamdulillah pour cette belle journée !" — Kai Ninjago</span></div>
+    <button class="btn-fait" id="btn-maghrib" onclick="doFait('maghrib')">
+      <span class="t" data-fr="✓ J'ai fait Maghrib !" data-es="✓ ¡Hice Maghrib!">✓ J'ai fait Maghrib !</span>
+    </button>
+  </div>
+
+  <!-- ICHA -->
+  <div class="prayer-card prayer-icha" id="card-icha">
+    <div class="prayer-header">
+      <span class="prayer-emoji">🌙</span>
+      <div class="prayer-info">
+        <h2>ICHA</h2>
+        <div class="prayer-time">⏰ 21:59</div>
+        <div class="prayer-rakat">4 <span class="t" data-fr="rak'a" data-es="raka'at">rak'a</span></div>
+      </div>
+      <div class="prayer-streak" id="streak-icha">🔥 0 <span class="t" data-fr="jours" data-es="días">jours</span></div>
+    </div>
+    <div class="douaa-block">
+      <div class="douaa-arabic">اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا</div>
+      <div class="douaa-translit">Allahumma bismika amutu wa ahya</div>
+      <div class="t douaa-traduction" data-fr="Ya Allah, en Ton nom je meurs et je vis" data-es="Oh Allah, en Tu nombre muero y vivo">Ya Allah, en Ton nom je meurs et je vis</div>
+    </div>
+    <div class="message-char">❄️ <span class="t" data-fr='"Dernière mission de la journée accomplie ! Allah est avec toi cette nuit." — Zane Ninjago' data-es='"¡Última misión del día cumplida! Allah está contigo esta noche." — Zane Ninjago'>"Dernière mission de la journée accomplie ! Allah est avec toi cette nuit." — Zane Ninjago</span></div>
+    <button class="btn-fait" id="btn-icha" onclick="doFait('icha')">
+      <span class="t" data-fr="✓ J'ai fait Icha !" data-es="✓ ¡Hice Icha!">✓ J'ai fait Icha !</span>
+    </button>
+  </div>
+</div>
+
+<!-- SECTION 2 : BADGES -->
+<div class="section">
+  <div class="section-title">🏅 <span class="t" data-fr="MES BADGES MOTIVATION" data-es="MIS MEDALLAS MOTIVACIÓN">MES BADGES MOTIVATION</span></div>
+  <div class="badges-grid">
+    <div class="badge-card" id="badge-ninja">
+      <span class="badge-emoji">🥋</span>
+      <span class="badge-name" data-fr="Ninja de la Salat" data-es="Ninja de la Salat">Ninja de la Salat</span>
+      <span class="badge-req t" data-fr="7 jours de 5 prières complètes" data-es="7 días de 5 oraciones completas">7 jours de 5 prières complètes</span>
+    </div>
+    <div class="badge-card" id="badge-guerrier">
+      <span class="badge-emoji">⭐</span>
+      <span class="badge-name t" data-fr="Guerrier d'Allah" data-es="Guerrero de Allah">Guerrier d'Allah</span>
+      <span class="badge-req t" data-fr="15 jours consécutifs" data-es="15 días consecutivos">15 jours consécutifs</span>
+    </div>
+    <div class="badge-card" id="badge-champion">
+      <span class="badge-emoji">🏆</span>
+      <span class="badge-name t" data-fr="Champion des 5 Piliers" data-es="Campeón de los 5 Pilares">Champion des 5 Piliers</span>
+      <span class="badge-req t" data-fr="30 jours consécutifs" data-es="30 días consecutivos">30 jours consécutifs</span>
+    </div>
+    <div class="badge-card" id="badge-legende">
+      <span class="badge-emoji">🌟</span>
+      <span class="badge-name t" data-fr="Légende de Palma" data-es="Leyenda de Palma">Légende de Palma</span>
+      <span class="badge-req t" data-fr="60 jours — tout l'été !" data-es="60 días — ¡todo el verano!">60 jours — tout l'été !</span>
+    </div>
+  </div>
+  <div id="streak-perfect-display" style="text-align:center;margin-top:14px;font-size:.95rem;color:#FFD700;"></div>
+</div>
+
+<!-- SECTION 3 : WUDU -->
+<div class="section">
+  <div class="section-title">🚿 <span class="t" data-fr="Le Woudhou du Ninja" data-es="El Wudhu del Ninja">Le Woudhou du Ninja</span></div>
+  <div class="wudu-steps" id="wudu-steps">
+    <div class="wudu-step" id="wstep-0">
+      <div class="wudu-num">1</div>
+      <span class="wudu-emoji">🤲</span>
+      <div class="wudu-text t" data-fr="Intention (Niyya) — Je fais le Woudhou pour Allah" data-es="Intención (Niyya) — Hago el Wudhu por Allah">Intention (Niyya) — Je fais le Woudhou pour Allah</div>
+      <button class="wudu-check" onclick="checkWudu(0)">✓</button>
+    </div>
+    <div class="wudu-step" id="wstep-1">
+      <div class="wudu-num">2</div>
+      <span class="wudu-emoji">🙌</span>
+      <div class="wudu-text t" data-fr="Se laver les mains 3 fois" data-es="Lavarse las manos 3 veces">Se laver les mains 3 fois</div>
+      <button class="wudu-check" onclick="checkWudu(1)">✓</button>
+    </div>
+    <div class="wudu-step" id="wstep-2">
+      <div class="wudu-num">3</div>
+      <span class="wudu-emoji">💧</span>
+      <div class="wudu-text t" data-fr="Se rincer la bouche 3 fois" data-es="Enjuagarse la boca 3 veces">Se rincer la bouche 3 fois</div>
+      <button class="wudu-check" onclick="checkWudu(2)">✓</button>
+    </div>
+    <div class="wudu-step" id="wstep-3">
+      <div class="wudu-num">4</div>
+      <span class="wudu-emoji">👃</span>
+      <div class="wudu-text t" data-fr="Aspirer de l'eau dans le nez 3 fois" data-es="Aspirar agua por la nariz 3 veces">Aspirer de l'eau dans le nez 3 fois</div>
+      <button class="wudu-check" onclick="checkWudu(3)">✓</button>
+    </div>
+    <div class="wudu-step" id="wstep-4">
+      <div class="wudu-num">5</div>
+      <span class="wudu-emoji">😊</span>
+      <div class="wudu-text t" data-fr="Se laver le visage 3 fois" data-es="Lavarse la cara 3 veces">Se laver le visage 3 fois</div>
+      <button class="wudu-check" onclick="checkWudu(4)">✓</button>
+    </div>
+    <div class="wudu-step" id="wstep-5">
+      <div class="wudu-num">6</div>
+      <span class="wudu-emoji">💪</span>
+      <div class="wudu-text t" data-fr="Bras droit jusqu'au coude 3×, puis bras gauche 3×" data-es="Brazo derecho hasta el codo 3×, luego izquierdo 3×">Bras droit jusqu'au coude 3×, puis bras gauche 3×</div>
+      <button class="wudu-check" onclick="checkWudu(5)">✓</button>
+    </div>
+    <div class="wudu-step" id="wstep-6">
+      <div class="wudu-num">7</div>
+      <span class="wudu-emoji">🤚</span>
+      <div class="wudu-text t" data-fr="Passer les mains mouillées sur la tête (1 fois)" data-es="Pasar las manos mojadas por la cabeza (1 vez)">Passer les mains mouillées sur la tête (1 fois)</div>
+      <button class="wudu-check" onclick="checkWudu(6)">✓</button>
+    </div>
+    <div class="wudu-step" id="wstep-7">
+      <div class="wudu-num">8</div>
+      <span class="wudu-emoji">👂</span>
+      <div class="wudu-text t" data-fr="Nettoyer les oreilles" data-es="Limpiar las orejas">Nettoyer les oreilles</div>
+      <button class="wudu-check" onclick="checkWudu(7)">✓</button>
+    </div>
+    <div class="wudu-step" id="wstep-8">
+      <div class="wudu-num">9</div>
+      <span class="wudu-emoji">🦶</span>
+      <div class="wudu-text t" data-fr="Pied droit jusqu'à la cheville 3×, puis pied gauche 3×" data-es="Pie derecho hasta el tobillo 3×, luego izquierdo 3×">Pied droit jusqu'à la cheville 3×, puis pied gauche 3×</div>
+      <button class="wudu-check" onclick="checkWudu(8)">✓</button>
+    </div>
+  </div>
+  <div class="wudu-done-msg" id="wudu-done">
+    <span style="font-size:2rem">💧</span><br>
+    <span class="t" data-fr="Woudhou terminé ! Tu es pur comme l'eau de Palma 💧 Allons prier !" data-es="¡Wudhu terminado! Eres puro como el agua de Palma 💧 ¡Vamos a rezar!">Woudhou terminé ! Tu es pur comme l'eau de Palma 💧 Allons prier !</span>
+  </div>
+</div>
+
+<!-- SECTION 4 : HISTORIQUE 7 JOURS -->
+<div class="section">
+  <div class="section-title">📅 <span class="t" data-fr="MES 7 DERNIERS JOURS" data-es="MIS ÚLTIMOS 7 DÍAS">MES 7 DERNIERS JOURS</span></div>
+  <div class="history-grid" id="history-grid"></div>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:12px;font-size:.8rem;flex-wrap:wrap">
+    <span>🟢 <span class="t" data-fr="Journée parfaite (5/5)" data-es="Día perfecto (5/5)">Journée parfaite (5/5)</span></span>
+    <span>🟠 <span class="t" data-fr="Partiel" data-es="Parcial">Partiel</span></span>
+    <span>⚫ <span class="t" data-fr="Manqué" data-es="Perdido">Manqué</span></span>
+  </div>
+</div>
+
+<!-- SECTION 5 : HADITH DU JOUR -->
+<div class="section">
+  <div class="section-title">📖 <span class="t" data-fr="HADITH DU JOUR" data-es="HADITH DEL DÍA">HADITH DU JOUR</span></div>
+  <div class="hadith-card" id="hadith-card"></div>
+</div>
+
+<script>
+const PRAYERS = ["fajr","dhuhr","asr","maghrib","icha"];
+const TODAY = new Date().toISOString().slice(0,10);
+const DAY_NAMES_FR = ["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
+const DAY_NAMES_ES = ["Dom","Lun","Mar","Mie","Jue","Vie","Sab"];
+
+const HADITHS = [
+  {
+    arabic:"عَمُودُ الدِّينِ الصَّلَاةُ",
+    translit:"Amoud ad-dini as-salat",
+    fr:"La prière est le pilier de la religion.",
+    es:"La oración es el pilar de la religión.",
+    source:"Tirmidhi"
+  },
+  {
+    arabic:"أَوَّلُ مَا يُحَاسَبُ بِهِ الْعَبْدُ الصَّلَاةُ",
+    translit:"Awwalu ma yuhasabu bihil abdu as-salat",
+    fr:"La première chose dont le serviteur sera jugé le Jour du Jugement est la prière.",
+    es:"Lo primero por lo que el siervo será juzgado el Día del Juicio es la oración.",
+    source:"Nasai"
+  },
+  {
+    arabic:"مَنْ صَلَّى الْفَجْرَ فَهُوَ فِي ذِمَّةِ اللَّهِ",
+    translit:"Man salla al-fajra fa huwa fi dhimmatillah",
+    fr:"Qui fait Fajr est sous la protection d'Allah toute la journée.",
+    es:"Quien hace Fajr está bajo la protección de Allah todo el día.",
+    source:"Muslim"
+  },
+  {
+    arabic:"الصَّلَوَاتُ الْخَمْسُ تُكَفِّرُ مَا بَيْنَهُنَّ",
+    translit:"As-salawat al-khamsu tukaffiru ma baynahunna",
+    fr:"La prière efface les péchés comme l'eau éteint le feu.",
+    es:"La oración borra los pecados como el agua apaga el fuego.",
+    source:"Muslim"
+  },
+  {
+    arabic:"بَيْنَنَا وَبَيْنَهُمُ الصَّلَاةُ",
+    translit:"Baynana wa baynahum as-salat",
+    fr:"Entre nous et eux il y a la prière, celui qui l'abandonne a mécru.",
+    es:"Entre nosotros y ellos está la oración, quien la abandona ha descrído.",
+    source:"Ahmad"
+  },
+  {
+    arabic:"صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي",
+    translit:"Sallu kama ra'aytumouni ousalli",
+    fr:"Priez comme vous m'avez vu prier. (Prophète ﷺ)",
+    es:"Rezad como me habéis visto rezar. (Profeta ﷺ)",
+    source:"Bukhari"
+  },
+  {
+    arabic:"رَكْعَتَا الْفَجْرِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا",
+    translit:"Rakatan al-fajri khayrun mina d-dunya wa ma fiha",
+    fr:"Les deux rak'a de Fajr valent mieux que le monde et ce qu'il contient.",
+    es:"Las dos raka'at del Fajr valen más que el mundo y lo que contiene.",
+    source:"Muslim"
+  }
+];
+
+// ---- LANG ----
+let currentLang = localStorage.getItem("aziz-salat-lang") || "fr";
+function toggleLang() {
+  currentLang = currentLang === "fr" ? "es" : "fr";
+  localStorage.setItem("aziz-salat-lang", currentLang);
+  applyLang();
+}
+function applyLang() {
+  document.querySelectorAll(".t[data-" + currentLang + "]").forEach(function(el) {
+    el.textContent = el.getAttribute("data-" + currentLang);
+  });
+  document.querySelectorAll("[data-" + currentLang + "]").forEach(function(el) {
+    if (el.classList.contains("badge-name") || el.classList.contains("badge-req")) {
+      el.textContent = el.getAttribute("data-" + currentLang);
+    }
+  });
+  document.querySelector(".hadith-fr").style.display = currentLang === "fr" ? "block" : "none";
+  document.querySelector(".hadith-es").style.display = currentLang === "es" ? "block" : "none";
+}
+
+// ---- STORAGE HELPERS ----
+function getTodayDone() {
+  var raw = localStorage.getItem("aziz-salat-done");
+  return raw ? JSON.parse(raw) : {};
+}
+function saveTodayDone(obj) {
+  localStorage.setItem("aziz-salat-done", JSON.stringify(obj));
+}
+function getStreakData() {
+  var raw = localStorage.getItem("aziz-salat-streaks");
+  if (!raw) {
+    var d = {};
+    PRAYERS.forEach(function(p) { d[p] = {count:0, last:""}; });
+    return d;
+  }
+  return JSON.parse(raw);
+}
+function saveStreakData(obj) {
+  localStorage.setItem("aziz-salat-streaks", JSON.stringify(obj));
+}
+function getPerfectStreak() {
+  var raw = localStorage.getItem("aziz-salat-perfect");
+  return raw ? JSON.parse(raw) : {count:0, last:""};
+}
+function savePerfectStreak(obj) {
+  localStorage.setItem("aziz-salat-perfect", JSON.stringify(obj));
+}
+function getHistoryData() {
+  var raw = localStorage.getItem("aziz-salat-history");
+  return raw ? JSON.parse(raw) : {};
+}
+function saveHistoryData(obj) {
+  localStorage.setItem("aziz-salat-history", JSON.stringify(obj));
+}
+function getWuduDone() {
+  var raw = localStorage.getItem("aziz-wudu-done-" + TODAY);
+  return raw ? JSON.parse(raw) : Array(9).fill(false);
+}
+function saveWuduDone(arr) {
+  localStorage.setItem("aziz-wudu-done-" + TODAY, JSON.stringify(arr));
+}
+
+// ---- PRAYER DONE ----
+function doFait(prayer) {
+  var done = getTodayDone();
+  if (done[prayer]) return;
+  done[prayer] = TODAY;
+  saveTodayDone(done);
+
+  // Update streak
+  var streaks = getStreakData();
+  var s = streaks[prayer];
+  var yesterday = getYesterday();
+  if (s.last === yesterday) {
+    s.count += 1;
+  } else if (s.last === TODAY) {
+    // already counted, skip
+  } else {
+    s.count = 1;
+  }
+  s.last = TODAY;
+  streaks[prayer] = s;
+  saveStreakData(streaks);
+
+  // Update history
+  var hist = getHistoryData();
+  if (!hist[TODAY]) hist[TODAY] = [];
+  if (hist[TODAY].indexOf(prayer) === -1) hist[TODAY].push(prayer);
+  saveHistoryData(hist);
+
+  // Check perfect day
+  var allDone = PRAYERS.every(function(p) { return !!done[p]; });
+  if (allDone) {
+    var perf = getPerfectStreak();
+    if (perf.last !== TODAY) {
+      var yest = getYesterday();
+      perf.count = perf.last === yest ? perf.count + 1 : 1;
+      perf.last = TODAY;
+      savePerfectStreak(perf);
+      checkBadges(perf.count);
+      showPerfectDay(perf.count);
+    }
+  }
+
+  renderAll();
+}
+
+// ---- WUDU ----
+function checkWudu(idx) {
+  var arr = getWuduDone();
+  arr[idx] = !arr[idx];
+  saveWuduDone(arr);
+  renderWudu();
+}
+
+// ---- RENDER ----
+function renderAll() {
+  renderPrayers();
+  renderStreaks();
+  renderHistory();
+  renderHadith();
+  renderBadges();
+  renderWudu();
+  applyLang();
+}
+
+function renderPrayers() {
+  var done = getTodayDone();
+  PRAYERS.forEach(function(p) {
+    var card = document.getElementById("card-" + p);
+    var btn = document.getElementById("btn-" + p);
+    if (done[p]) {
+      card.classList.add("done");
+      btn.classList.add("already-done");
+      btn.disabled = true;
+    } else {
+      card.classList.remove("done");
+      btn.classList.remove("already-done");
+      btn.disabled = false;
+    }
+  });
+}
+
+function renderStreaks() {
+  var streaks = getStreakData();
+  var lang = currentLang;
+  PRAYERS.forEach(function(p) {
+    var el = document.getElementById("streak-" + p);
+    var c = streaks[p] ? streaks[p].count : 0;
+    var label = lang === "es" ? "días" : "jours";
+    el.textContent = "🔥 " + c + " " + label;
+  });
+  var perf = getPerfectStreak();
+  var display = document.getElementById("streak-perfect-display");
+  if (perf.count > 0) {
+    display.textContent = (currentLang === "es")
+      ? "🌟 " + perf.count + " días perfectos consecutivos"
+      : "🌟 " + perf.count + " journées parfaites de suite";
+  }
+}
+
+function renderHistory() {
+  var grid = document.getElementById("history-grid");
+  grid.innerHTML = "";
+  var hist = getHistoryData();
+  var lang = currentLang;
+  for (var i = 6; i >= 0; i--) {
+    var d = new Date();
+    d.setDate(d.getDate() - i);
+    var dateStr = d.toISOString().slice(0,10);
+    var dayName = lang === "es" ? DAY_NAMES_ES[d.getDay()] : DAY_NAMES_FR[d.getDay()];
+    var prayers = hist[dateStr] || [];
+    var count = prayers.length;
+    var cls = count === 5 ? "full" : count > 0 ? "partial" : "empty";
+    var dots = "";
+    PRAYERS.forEach(function(p) {
+      var filled = prayers.indexOf(p) !== -1 ? " filled" : "";
+      dots += "<div class='hist-dot" + filled + "'></div>";
+    });
+    grid.innerHTML += "<div class='hist-day " + cls + "'><span class='hist-label'>" + dayName + "</span><div class='hist-dots'>" + dots + "</div><div style='font-size:.65rem;margin-top:3px;color:rgba(255,255,255,.5)'>" + count + "/5</div></div>";
+  }
+}
+
+function renderHadith() {
+  var dayOfWeek = new Date().getDay();
+  var h = HADITHS[dayOfWeek];
+  var card = document.getElementById("hadith-card");
+  card.innerHTML = "<div class='hadith-arabic'>" + h.arabic + "</div>"
+    + "<div class='hadith-translit'>" + h.translit + "</div>"
+    + "<div class='hadith-fr'>" + h.fr + "</div>"
+    + "<div class='hadith-es'>" + h.es + "</div>"
+    + "<div class='hadith-source'>— " + h.source + "</div>";
+}
+
+function renderBadges() {
+  var perf = getPerfectStreak();
+  var n = perf.count;
+  setBadge("badge-ninja", n >= 7);
+  setBadge("badge-guerrier", n >= 15);
+  setBadge("badge-champion", n >= 30);
+  setBadge("badge-legende", n >= 60);
+}
+
+function setBadge(id, unlocked) {
+  var el = document.getElementById(id);
+  if (unlocked) el.classList.add("unlocked");
+  else el.classList.remove("unlocked");
+}
+
+function renderWudu() {
+  var arr = getWuduDone();
+  var allDone = true;
+  for (var i = 0; i < 9; i++) {
+    var step = document.getElementById("wstep-" + i);
+    var btn = step.querySelector(".wudu-check");
+    if (arr[i]) {
+      step.classList.add("done-wudu");
+      btn.classList.add("checked");
+    } else {
+      step.classList.remove("done-wudu");
+      btn.classList.remove("checked");
+      allDone = false;
+    }
+  }
+  document.getElementById("wudu-done").style.display = allDone ? "block" : "none";
+}
+
+// ---- PERFECT DAY ----
+function showPerfectDay(streakCount) {
+  var banner = document.getElementById("perfect-banner");
+  banner.style.display = "block";
+  launchConfetti();
+  setTimeout(function() { banner.style.display = "none"; }, 6000);
+}
+
+// ---- BADGES CHECK ----
+function checkBadges(streakCount) {
+  var messages = {
+    7: {fr:"🥋 BADGE DÉBLOQUÉ : Ninja de la Salat ! 7 jours parfaits ! Naruto serait fier !", es:"🥋 ¡MEDALLA DESBLOQUEADA: Ninja de la Salat! ¡7 días perfectos! ¡Naruto estaría orgulloso!"},
+    15:{fr:"⭐ BADGE DÉBLOQUÉ : Guerrier d'Allah ! 15 jours ! Tu es invincible !", es:"⭐ ¡MEDALLA DESBLOQUEADA: Guerrero de Allah! ¡15 días! ¡Eres invencible!"},
+    30:{fr:"🏆 BADGE DÉBLOQUÉ : Champion des 5 Piliers ! 30 jours ! MASHALLAH !", es:"🏆 ¡MEDALLA DESBLOQUEADA: Campeón de los 5 Pilares! ¡30 días! ¡MASHALLAH!"},
+    60:{fr:"🌟 LÉGENDE DE PALMA ! 60 jours ! Tu es une LÉGENDE !", es:"🌟 ¡LEYENDA DE PALMA! ¡60 días! ¡Eres una LEYENDA!"}
+  };
+  if (messages[streakCount]) {
+    var msg = currentLang === "es" ? messages[streakCount].es : messages[streakCount].fr;
+    showToast(msg);
+  }
+}
+
+function showToast(msg) {
+  var t = document.createElement("div");
+  t.style.cssText = "position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#0077B6,#00B4D8);color:#fff;padding:14px 22px;border-radius:14px;font-family:Fredoka One,cursive;font-size:1rem;z-index:9998;box-shadow:0 4px 20px rgba(0,0,0,.5);text-align:center;max-width:90vw";
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function() { t.remove(); }, 4000);
+}
+
+function launchConfetti() {
+  var colors = ["#FFD700","#00B4D8","#56C02B","#FF8F00","#E91E63","#fff"];
+  for (var i = 0; i < 60; i++) {
+    (function(idx) {
+      setTimeout(function() {
+        var el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.style.cssText = "left:" + (Math.random()*100) + "vw;top:-20px;background:" + colors[Math.floor(Math.random()*colors.length)] + ";width:" + (6+Math.random()*8) + "px;height:" + (6+Math.random()*8) + "px;border-radius:" + (Math.random()>0.5?"50%":"2px") + ";animation-duration:" + (2+Math.random()*2) + "s;animation-delay:0s";
+        document.body.appendChild(el);
+        setTimeout(function() { el.remove(); }, 4000);
+      }, idx * 50);
+    })(i);
+  }
+}
+
+function getYesterday() {
+  var d = new Date();
+  d.setDate(d.getDate() - 1);
+  return d.toISOString().slice(0,10);
+}
+
+// ---- INIT ----
+renderAll();
+</script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js");</script>
+</body>
+</html>

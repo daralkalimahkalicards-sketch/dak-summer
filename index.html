@@ -1,0 +1,1883 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌊 DAK Summer à Palma</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00B4D8">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.ico">
+</head>
+<body>
+
+<header id="app-header">
+  <img src="icon-512.png" alt="DAK Summer à Palma" style="width:96px;height:96px;image-rendering:pixelated;border-radius:12px;border:3px solid #00B4D8;box-shadow:0 0 18px #00B4D8,0 0 6px #FFD700;margin-bottom:8px;">
+  <h1>🌊 DAK SUMMER À PALMA</h1>
+  <div class="subtitle">Palma de Mallorca • Été 2026 🏖️</div>
+  <div id="progress-bar-container">
+    <div id="progress-bar-fill" style="width:0%"></div>
+    <div id="progress-label">0% ACCOMPLI</div>
+  </div>
+  <div class="xp-display" style="max-width:300px;margin:8px auto 0;">
+    <span class="xp-icon">⚡</span>
+    <span class="xp-value">0 XP</span>
+    <span class="xp-label">— continue comme ça !</span>
+  </div>
+</header>
+
+<nav id="nav-tabs">
+  <button class="nav-tab" data-tab="planning">📅 PLANNING</button>
+  <button class="nav-tab" data-tab="lessons">📚 LEÇONS</button>
+  <button class="nav-tab" data-tab="coran">📖 CORAN</button>
+  <button class="nav-tab" data-tab="salat">🤲 SALAT</button>
+  <button class="nav-tab" data-tab="trophees">🏆 TROPHÉES</button>
+</nav>
+
+<div id="toast-container"></div>
+
+<main id="main-content">
+
+<!-- ===== ONGLET PLANNING ===== -->
+<section id="tab-planning" class="tab-section">
+  <h2 class="section-title">📅 PLANNING DE L'ÉTÉ</h2>
+  <p class="section-subtitle">7 jours • Palma de Mallorca • Été 2026</p>
+  <div style="text-align:center;padding:20px 14px;">
+    <a href="planning.html" style="display:inline-block;background:linear-gradient(135deg,#0077B6,#00B4D8);color:#fff;font-family:'Press Start 2P',cursive;font-size:clamp(.6rem,2.5vw,.85rem);border:4px solid #000;border-radius:14px;padding:18px 28px;text-decoration:none;box-shadow:0 6px 0 #023e8a;line-height:1.6;">
+      📅 OUVRIR LE PLANNING<br><span style="font-size:.7em;color:#FFD700;">Lundi → Dimanche</span>
+    </a>
+    <p style="margin-top:16px;font-family:'Fredoka One',sans-serif;font-size:1rem;color:rgba(255,255,255,.8);">Planning complet avec horaires réels de Palma,<br>streak Fajr 🔥, barre de progression et langue FR/ES !</p>
+  </div>
+  <div style="display:none">
+
+  <!-- JOUR 1 -->
+  <div class="day-content" data-day="1">
+    <div class="card card-vert">
+      <div class="card-title"><span class="emoji">🌅</span> JOUR 1 — Le Grand Départ</div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j1_reveil">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">⏰ MATIN</div>
+          <div class="activity-text">Réveil + Fajr 🤲 — Tu commences la journée avec Allah. Dis "Bismillah" et lève-toi !</div>
+          <div class="activity-duration">⏱ 15 min</div>
+          <button class="btn-fait" data-id="j1_reveil">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j1_lecon1">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">📚 MATIN</div>
+          <div class="activity-text">Leçon 1 avec Steve de Minecraft 🟫 — <a href="#" onclick="document.querySelector('[data-tab=lessons]').click();switchTab('lessons');return false;">Ouvrir la leçon</a> — "Hello ! What's your name ?"</div>
+          <div class="activity-duration">⏱ 30 min</div>
+          <button class="btn-fait" data-id="j1_lecon1">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j1_coran1">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">🌟 APRÈS-MIDI</div>
+          <div class="activity-text">Révise Al-Fatiha versets 1-3 📖 — Écoute, répète, coche chaque verset dans l'onglet Coran</div>
+          <div class="activity-duration">⏱ 20 min</div>
+          <button class="btn-fait" data-id="j1_coran1">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j1_lecon2">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">📚 APRÈS-MIDI</div>
+          <div class="activity-text">Leçon 2 avec Naruto 🍥 — "How are you ? I'm fine !" — Fais le quiz à la fin !</div>
+          <div class="activity-duration">⏱ 30 min</div>
+          <button class="btn-fait" data-id="j1_lecon2">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j1_sport">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">⚽ SOIR</div>
+          <div class="activity-text">30 min de sport ou jeu dehors — Football, vélo, marche... bouge ton corps !</div>
+          <div class="activity-duration">⏱ 30 min</div>
+          <button class="btn-fait" data-id="j1_sport">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j1_isha">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">🌙 SOIR</div>
+          <div class="activity-text">Isha + Doua du soir 🤲 — Termine ta journée avec Allah. Tu as été incroyable aujourd'hui !</div>
+          <div class="activity-duration">⏱ 15 min</div>
+          <button class="btn-fait" data-id="j1_isha">☐ FAIT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOUR 2 -->
+  <div class="day-content" data-day="2">
+    <div class="card card-bleu" style="border-color:#0074d9;">
+      <div class="card-title"><span class="emoji">🗺️</span> JOUR 2 — L'Explorateur</div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j2_fajr">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">⏰ MATIN</div>
+          <div class="activity-text">Fajr + révision rapide d'hier 🤲 — Rappelle-toi : "Hello, my name is Aziz. I'm fine !"</div>
+          <div class="activity-duration">⏱ 15 min</div>
+          <button class="btn-fait" data-id="j2_fajr">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j2_lecon3">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">📚 MATIN</div>
+          <div class="activity-text">Leçon 3 avec Spider-Man 🕷️ — Les couleurs en anglais ! "Red, blue, green…"</div>
+          <div class="activity-duration">⏱ 30 min</div>
+          <button class="btn-fait" data-id="j2_lecon3">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j2_lecon4">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">📚 APRÈS-MIDI</div>
+          <div class="activity-text">Leçon 4 avec Zane (Ninjago) ❄️ — Les chiffres 1-20 ! "One, two, three…"</div>
+          <div class="activity-duration">⏱ 30 min</div>
+          <button class="btn-fait" data-id="j2_lecon4">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j2_coran">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">🌟 APRÈS-MIDI</div>
+          <div class="activity-text">Al-Fatiha versets 4-7 📖 — Écoute et répète avec ta voix forte !</div>
+          <div class="activity-duration">⏱ 20 min</div>
+          <button class="btn-fait" data-id="j2_coran">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j2_dessin">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">🎨 SOIR</div>
+          <div class="activity-text">Dessine un personnage Minecraft ou Ninjago et écris son nom en anglais !</div>
+          <div class="activity-duration">⏱ 20 min</div>
+          <button class="btn-fait" data-id="j2_dessin">☐ FAIT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOUR 3 -->
+  <div class="day-content" data-day="3">
+    <div class="card card-orange">
+      <div class="card-title"><span class="emoji">🔥</span> JOUR 3 — Le Ninja</div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j3_fajr">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">⏰ MATIN</div>
+          <div class="activity-text">Fajr + récite Al-Fatiha entière de mémoire 🤲 — Tu peux le faire !</div>
+          <div class="activity-duration">⏱ 20 min</div>
+          <button class="btn-fait" data-id="j3_fajr">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j3_lecon5">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">📚 MATIN</div>
+          <div class="activity-text">Leçon 5 avec Steve 🟫 — La famille ! "mother, father, brother, sister…"</div>
+          <div class="activity-duration">⏱ 30 min</div>
+          <button class="btn-fait" data-id="j3_lecon5">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j3_lecon6">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">📚 APRÈS-MIDI</div>
+          <div class="activity-text">Leçon 6 avec Naruto 🍥 — Les animaux ! "cat, dog, lion, dragon…"</div>
+          <div class="activity-duration">⏱ 30 min</div>
+          <button class="btn-fait" data-id="j3_lecon6">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j3_al_ikhlas">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">🌟 APRÈS-MIDI</div>
+          <div class="activity-text">Commence Al-Ikhlas 📖 — Verset 1 seulement. Répète 10 fois !</div>
+          <div class="activity-duration">⏱ 15 min</div>
+          <button class="btn-fait" data-id="j3_al_ikhlas">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j3_sport">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">⚽ SOIR</div>
+          <div class="activity-text">Sport + dit les chiffres en anglais en faisant des pompes ! "One… two… three…"</div>
+          <div class="activity-duration">⏱ 25 min</div>
+          <button class="btn-fait" data-id="j3_sport">☐ FAIT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOUR 4 -->
+  <div class="day-content" data-day="4">
+    <div class="card card-violet">
+      <div class="card-title"><span class="emoji">⚡</span> JOUR 4 — Le Super-Héros</div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j4_fajr">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">⏰ MATIN</div>
+          <div class="activity-text">Fajr + Doua pour la famille 🤲 — Demande à Allah de protéger tout le monde</div>
+          <div class="activity-duration">⏱ 15 min</div>
+          <button class="btn-fait" data-id="j4_fajr">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j4_lecon7">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">📚 MATIN</div>
+          <div class="activity-text">Leçon 7 avec Spider-Man 🕷️ — Le corps humain ! "head, hands, legs, eyes…"</div>
+          <div class="activity-duration">⏱ 30 min</div>
+          <button class="btn-fait" data-id="j4_lecon7">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j4_lecon8">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">📚 APRÈS-MIDI</div>
+          <div class="activity-text">Leçon 8 avec Zane ❄️ — La nourriture ! "apple, bread, water, pizza…"</div>
+          <div class="activity-duration">⏱ 30 min</div>
+          <button class="btn-fait" data-id="j4_lecon8">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j4_ikhlas">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">🌟 APRÈS-MIDI</div>
+          <div class="activity-text">Al-Ikhlas en entier 📖 — Toute la sourate ! Tu mérites 3 étoiles ⭐⭐⭐</div>
+          <div class="activity-duration">⏱ 20 min</div>
+          <button class="btn-fait" data-id="j4_ikhlas">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j4_jeu">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">🎮 SOIR</div>
+          <div class="activity-text">Jeu de révision : dis 20 mots anglais appris cette semaine sans t'arrêter !</div>
+          <div class="activity-duration">⏱ 15 min</div>
+          <button class="btn-fait" data-id="j4_jeu">☐ FAIT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOUR 5 -->
+  <div class="day-content" data-day="5">
+    <div class="card card-rouge">
+      <div class="card-title"><span class="emoji">🌟</span> JOUR 5 — Le Champion</div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j5_fajr">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">⏰ MATIN</div>
+          <div class="activity-text">Fajr + récite Al-Fatiha ET Al-Ikhlas 🤲 — Tu maîtrises les deux !</div>
+          <div class="activity-duration">⏱ 20 min</div>
+          <button class="btn-fait" data-id="j5_fajr">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j5_lecon9">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">📚 MATIN</div>
+          <div class="activity-text">Leçon 9 avec Steve 🟫 — Les vêtements ! "shirt, shoes, hat, jacket…"</div>
+          <div class="activity-duration">⏱ 30 min</div>
+          <button class="btn-fait" data-id="j5_lecon9">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j5_lecon10">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">📚 APRÈS-MIDI</div>
+          <div class="activity-text">Leçon 10 avec Naruto 🍥 — Les actions ! "run, jump, eat, sleep, play…"</div>
+          <div class="activity-duration">⏱ 30 min</div>
+          <button class="btn-fait" data-id="j5_lecon10">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j5_falaq">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">🌟 APRÈS-MIDI</div>
+          <div class="activity-text">Commence Al-Falaq 📖 — Versets 1-2. Écoute et répète doucement.</div>
+          <div class="activity-duration">⏱ 20 min</div>
+          <button class="btn-fait" data-id="j5_falaq">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j5_sport">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">⚽ SOIR</div>
+          <div class="activity-text">Sport + invente une phrase anglaise sur ton sport préféré !</div>
+          <div class="activity-duration">⏱ 30 min</div>
+          <button class="btn-fait" data-id="j5_sport">☐ FAIT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOUR 6 -->
+  <div class="day-content" data-day="6">
+    <div class="card card-jaune">
+      <div class="card-title"><span class="emoji">🏆</span> JOUR 6 — La Finale !</div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j6_fajr">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">⏰ MATIN</div>
+          <div class="activity-text">Fajr + Hamd pour tout ce que tu as accompli 🤲 — "Alhamdulillah !" 🌟</div>
+          <div class="activity-duration">⏱ 20 min</div>
+          <button class="btn-fait" data-id="j6_fajr">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j6_revision">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">📚 MATIN</div>
+          <div class="activity-text">Grand quiz de révision — Ouvre les leçons et refais tous les quiz !</div>
+          <div class="activity-duration">⏱ 45 min</div>
+          <button class="btn-fait" data-id="j6_revision">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j6_coran_final">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">🌟 APRÈS-MIDI</div>
+          <div class="activity-text">Récite Al-Fatiha + Al-Ikhlas + Al-Falaq devant quelqu'un 📖 — Tu es un champion !</div>
+          <div class="activity-duration">⏱ 20 min</div>
+          <button class="btn-fait" data-id="j6_coran_final">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j6_presentation">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">🎤 APRÈS-MIDI</div>
+          <div class="activity-text">Présente-toi EN ANGLAIS à quelqu'un : "Hello ! My name is Aziz. I am [âge]. I like [sport]. Nice to meet you !"</div>
+          <div class="activity-duration">⏱ 15 min</div>
+          <button class="btn-fait" data-id="j6_presentation">☐ FAIT</button>
+        </div>
+      </div>
+
+      <div class="activity-block">
+        <button class="activity-check-btn" data-id="j6_celebration">☐</button>
+        <div class="activity-info">
+          <div class="activity-time">🎉 SOIR</div>
+          <div class="activity-text">CÉLÈBRE TA VICTOIRE ! Tu as terminé le Plan Été. Tu mérites TOUS les trophées ! 🏆🌟⚡</div>
+          <div class="activity-duration">⏱ ∞ min</div>
+          <button class="btn-fait" data-id="j6_celebration">☐ FAIT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ONGLET LEÇONS ===== -->
+<section id="tab-lessons" class="tab-section">
+  <h2 class="section-title">📚 24 LEÇONS D'ANGLAIS</h2>
+  <p class="section-subtitle">Clique sur une leçon pour l'ouvrir !</p>
+
+  <!-- LEÇON 1 -->
+  <div class="lesson-card" data-lesson="1">
+    <div class="lesson-header">
+      <div class="lesson-number">L01</div>
+      <div class="lesson-char">🟫</div>
+      <div class="lesson-title-text">Hello ! — Se présenter avec Steve</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="dialogue">
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🟫</div>
+          <div>
+            <div class="dialogue-speaker">Steve (Minecraft)</div>
+            <div class="dialogue-bubble">Hello ! My name is Steve. I'm from the Overworld. What's your name ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">Hello Steve ! My name is Aziz !</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🟫</div>
+          <div>
+            <div class="dialogue-speaker">Steve</div>
+            <div class="dialogue-bubble">Nice to meet you Aziz ! How old are you ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">I am [ton âge] years old !</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🟫</div>
+          <div>
+            <div class="dialogue-speaker">Steve</div>
+            <div class="dialogue-bubble">Wow ! That's great ! Where are you from ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">I am from France !</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🟫</div>
+          <div>
+            <div class="dialogue-speaker">Steve</div>
+            <div class="dialogue-bubble">Amazing ! Let's build something together ! See you later Aziz !</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🎯 MOTS À RETENIR</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2">
+          <strong>Hello</strong> = Bonjour &nbsp;|&nbsp;
+          <strong>My name is</strong> = Je m'appelle &nbsp;|&nbsp;
+          <strong>Nice to meet you</strong> = Enchanté &nbsp;|&nbsp;
+          <strong>How old are you ?</strong> = Quel âge as-tu ? &nbsp;|&nbsp;
+          <strong>I am … years old</strong> = J'ai … ans &nbsp;|&nbsp;
+          <strong>Where are you from ?</strong> = D'où viens-tu ? &nbsp;|&nbsp;
+          <strong>I am from …</strong> = Je viens de …
+        </p>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ — Choisis la bonne réponse !</div>
+        <p class="quiz-question">Comment dit-on "Enchanté" en anglais ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l1q1" data-correct="false">Good morning</li>
+          <li class="quiz-option" data-quiz="l1q1" data-correct="true">Nice to meet you</li>
+          <li class="quiz-option" data-quiz="l1q1" data-correct="false">See you later</li>
+          <li class="quiz-option" data-quiz="l1q1" data-correct="false">Where are you from ?</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEÇON 2 -->
+  <div class="lesson-card" data-lesson="2">
+    <div class="lesson-header">
+      <div class="lesson-number">L02</div>
+      <div class="lesson-char">🍥</div>
+      <div class="lesson-title-text">How are you ? — Les émotions avec Naruto</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="dialogue">
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🍥</div>
+          <div>
+            <div class="dialogue-speaker">Naruto</div>
+            <div class="dialogue-bubble">Hey Aziz ! How are you today ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">I'm great ! And you, Naruto ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🍥</div>
+          <div>
+            <div class="dialogue-speaker">Naruto</div>
+            <div class="dialogue-bubble">I'm happy ! I trained so hard today ! Are you tired ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">No ! I'm excited ! I'm learning English today !</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🍥</div>
+          <div>
+            <div class="dialogue-speaker">Naruto</div>
+            <div class="dialogue-bubble">Believe it ! You will be the best ! Dattebayo !</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">😊 LES ÉMOTIONS EN ANGLAIS</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>happy</strong> = heureux &nbsp;|&nbsp;
+          <strong>sad</strong> = triste &nbsp;|&nbsp;
+          <strong>tired</strong> = fatigué &nbsp;|&nbsp;
+          <strong>excited</strong> = excité &nbsp;|&nbsp;
+          <strong>angry</strong> = en colère &nbsp;|&nbsp;
+          <strong>scared</strong> = effrayé &nbsp;|&nbsp;
+          <strong>great / fine</strong> = bien / très bien &nbsp;|&nbsp;
+          <strong>hungry</strong> = j'ai faim
+        </p>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "fatigué" en anglais ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l2q1" data-correct="false">happy</li>
+          <li class="quiz-option" data-quiz="l2q1" data-correct="false">angry</li>
+          <li class="quiz-option" data-quiz="l2q1" data-correct="true">tired</li>
+          <li class="quiz-option" data-quiz="l2q1" data-correct="false">excited</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEÇON 3 -->
+  <div class="lesson-card" data-lesson="3">
+    <div class="lesson-header">
+      <div class="lesson-number">L03</div>
+      <div class="lesson-char">🕷️</div>
+      <div class="lesson-title-text">Les couleurs — Spider-Man peint la ville !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="dialogue">
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🕷️</div>
+          <div>
+            <div class="dialogue-speaker">Spider-Man</div>
+            <div class="dialogue-bubble">Hey Aziz ! Look at my suit ! What colour is it ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">It's red and blue !</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🕷️</div>
+          <div>
+            <div class="dialogue-speaker">Spider-Man</div>
+            <div class="dialogue-bubble">Perfect ! And the sky ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">The sky is blue !</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🕷️</div>
+          <div>
+            <div class="dialogue-speaker">Spider-Man</div>
+            <div class="dialogue-bubble">And the grass in the park ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">The grass is green !</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🕷️</div>
+          <div>
+            <div class="dialogue-speaker">Spider-Man</div>
+            <div class="dialogue-bubble">Amazing Aziz ! You're a true hero of English !</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🎨 LES COULEURS</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>red</strong> = rouge &nbsp;|&nbsp; <strong>blue</strong> = bleu &nbsp;|&nbsp; <strong>green</strong> = vert &nbsp;|&nbsp;
+          <strong>yellow</strong> = jaune &nbsp;|&nbsp; <strong>orange</strong> = orange &nbsp;|&nbsp;
+          <strong>purple</strong> = violet &nbsp;|&nbsp; <strong>black</strong> = noir &nbsp;|&nbsp;
+          <strong>white</strong> = blanc &nbsp;|&nbsp; <strong>pink</strong> = rose &nbsp;|&nbsp; <strong>brown</strong> = marron
+        </p>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Quelle couleur est "yellow" ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l3q1" data-correct="false">Rouge</li>
+          <li class="quiz-option" data-quiz="l3q1" data-correct="false">Vert</li>
+          <li class="quiz-option" data-quiz="l3q1" data-correct="true">Jaune</li>
+          <li class="quiz-option" data-quiz="l3q1" data-correct="false">Bleu</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEÇON 4 -->
+  <div class="lesson-card" data-lesson="4">
+    <div class="lesson-header">
+      <div class="lesson-number">L04</div>
+      <div class="lesson-char">❄️</div>
+      <div class="lesson-title-text">Les chiffres 1-20 — Zane compte les ennemis !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="dialogue">
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">❄️</div>
+          <div>
+            <div class="dialogue-speaker">Zane (Ninjago)</div>
+            <div class="dialogue-bubble">Aziz ! I need your help ! How many enemies are there ? Count with me !</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">One, two, three, four, five… ten ! There are ten enemies !</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">❄️</div>
+          <div>
+            <div class="dialogue-speaker">Zane</div>
+            <div class="dialogue-bubble">More are coming ! Keep counting !</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">Eleven, twelve, thirteen, fourteen, fifteen… twenty ! Twenty enemies !</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">❄️</div>
+          <div>
+            <div class="dialogue-speaker">Zane</div>
+            <div class="dialogue-bubble">Excellent, ninja ! Your English is as sharp as ice !</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🔢 LES CHIFFRES</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          1=one · 2=two · 3=three · 4=four · 5=five · 6=six · 7=seven · 8=eight · 9=nine · 10=ten ·
+          11=eleven · 12=twelve · 13=thirteen · 14=fourteen · 15=fifteen · 16=sixteen · 17=seventeen · 18=eighteen · 19=nineteen · 20=twenty
+        </p>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "quinze" en anglais ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l4q1" data-correct="false">twelve</li>
+          <li class="quiz-option" data-quiz="l4q1" data-correct="true">fifteen</li>
+          <li class="quiz-option" data-quiz="l4q1" data-correct="false">thirteen</li>
+          <li class="quiz-option" data-quiz="l4q1" data-correct="false">seventeen</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEÇON 5 -->
+  <div class="lesson-card" data-lesson="5">
+    <div class="lesson-header">
+      <div class="lesson-number">L05</div>
+      <div class="lesson-char">🟫</div>
+      <div class="lesson-title-text">La famille — Steve présente sa famille Minecraft !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="dialogue">
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🟫</div>
+          <div>
+            <div class="dialogue-speaker">Steve</div>
+            <div class="dialogue-bubble">Aziz ! This is my family ! This is my mother. She is kind.</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">Hello ! And who is that ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🟫</div>
+          <div>
+            <div class="dialogue-speaker">Steve</div>
+            <div class="dialogue-bubble">That's my father. He is strong ! And she is my sister. She is funny !</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">I have a brother and a sister too ! And my mother and father are the best !</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🟫</div>
+          <div>
+            <div class="dialogue-speaker">Steve</div>
+            <div class="dialogue-bubble">Family is everything, Aziz ! In Minecraft and in real life !</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">👨‍👩‍👧‍👦 LA FAMILLE</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>mother / mum</strong> = maman &nbsp;|&nbsp; <strong>father / dad</strong> = papa &nbsp;|&nbsp;
+          <strong>brother</strong> = frère &nbsp;|&nbsp; <strong>sister</strong> = sœur &nbsp;|&nbsp;
+          <strong>grandfather</strong> = grand-père &nbsp;|&nbsp; <strong>grandmother</strong> = grand-mère &nbsp;|&nbsp;
+          <strong>uncle</strong> = oncle &nbsp;|&nbsp; <strong>aunt</strong> = tante &nbsp;|&nbsp; <strong>cousin</strong> = cousin(e)
+        </p>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "grand-mère" en anglais ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l5q1" data-correct="false">aunt</li>
+          <li class="quiz-option" data-quiz="l5q1" data-correct="false">mother</li>
+          <li class="quiz-option" data-quiz="l5q1" data-correct="true">grandmother</li>
+          <li class="quiz-option" data-quiz="l5q1" data-correct="false">sister</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEÇON 6 -->
+  <div class="lesson-card" data-lesson="6">
+    <div class="lesson-header">
+      <div class="lesson-number">L06</div>
+      <div class="lesson-char">🍥</div>
+      <div class="lesson-title-text">Les animaux — Naruto et ses compagnons !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="dialogue">
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🍥</div>
+          <div>
+            <div class="dialogue-speaker">Naruto</div>
+            <div class="dialogue-bubble">Aziz ! Do you have a pet ? I have a fox inside me — the nine-tailed fox !</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">Wow ! A fox ! I like dogs and cats !</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🍥</div>
+          <div>
+            <div class="dialogue-speaker">Naruto</div>
+            <div class="dialogue-bubble">What is your favourite animal ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">My favourite animal is the lion ! It's strong and brave !</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🍥</div>
+          <div>
+            <div class="dialogue-speaker">Naruto</div>
+            <div class="dialogue-bubble">Just like you, Aziz ! A lion of English ! Dattebayo !</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🦁 LES ANIMAUX</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>cat</strong> = chat &nbsp;|&nbsp; <strong>dog</strong> = chien &nbsp;|&nbsp; <strong>lion</strong> = lion &nbsp;|&nbsp;
+          <strong>fox</strong> = renard &nbsp;|&nbsp; <strong>bird</strong> = oiseau &nbsp;|&nbsp; <strong>fish</strong> = poisson &nbsp;|&nbsp;
+          <strong>horse</strong> = cheval &nbsp;|&nbsp; <strong>rabbit</strong> = lapin &nbsp;|&nbsp; <strong>snake</strong> = serpent &nbsp;|&nbsp;
+          <strong>elephant</strong> = éléphant &nbsp;|&nbsp; <strong>dragon</strong> = dragon 🐉
+        </p>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "lapin" en anglais ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l6q1" data-correct="false">horse</li>
+          <li class="quiz-option" data-quiz="l6q1" data-correct="true">rabbit</li>
+          <li class="quiz-option" data-quiz="l6q1" data-correct="false">snake</li>
+          <li class="quiz-option" data-quiz="l6q1" data-correct="false">fish</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEÇON 7 -->
+  <div class="lesson-card" data-lesson="7">
+    <div class="lesson-header">
+      <div class="lesson-number">L07</div>
+      <div class="lesson-char">🕷️</div>
+      <div class="lesson-title-text">Le corps humain — Spider-Man s'entraîne !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="dialogue">
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🕷️</div>
+          <div>
+            <div class="dialogue-speaker">Spider-Man</div>
+            <div class="dialogue-bubble">Aziz ! To be a hero you need a strong body ! Touch your head !</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div><div class="dialogue-bubble">Head ! ✋</div></div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🕷️</div>
+          <div>
+            <div class="dialogue-speaker">Spider-Man</div>
+            <div class="dialogue-bubble">Now your shoulders ! Then your knees and your toes !</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div><div class="dialogue-bubble">Head, shoulders, knees and toes ! 🎵</div></div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🕷️</div>
+          <div>
+            <div class="dialogue-speaker">Spider-Man</div>
+            <div class="dialogue-bubble">Now touch your eyes, ears, mouth and nose ! Perfect Aziz !</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">💪 LE CORPS</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>head</strong>=tête · <strong>eyes</strong>=yeux · <strong>ears</strong>=oreilles · <strong>nose</strong>=nez ·
+          <strong>mouth</strong>=bouche · <strong>neck</strong>=cou · <strong>shoulders</strong>=épaules ·
+          <strong>arms</strong>=bras · <strong>hands</strong>=mains · <strong>fingers</strong>=doigts ·
+          <strong>legs</strong>=jambes · <strong>knees</strong>=genoux · <strong>feet</strong>=pieds · <strong>toes</strong>=orteils
+        </p>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "genoux" en anglais ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l7q1" data-correct="false">shoulders</li>
+          <li class="quiz-option" data-quiz="l7q1" data-correct="false">toes</li>
+          <li class="quiz-option" data-quiz="l7q1" data-correct="true">knees</li>
+          <li class="quiz-option" data-quiz="l7q1" data-correct="false">fingers</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEÇON 8 -->
+  <div class="lesson-card" data-lesson="8">
+    <div class="lesson-header">
+      <div class="lesson-number">L08</div>
+      <div class="lesson-char">❄️</div>
+      <div class="lesson-title-text">La nourriture — Zane prépare le dîner !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="dialogue">
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">❄️</div>
+          <div>
+            <div class="dialogue-speaker">Zane</div>
+            <div class="dialogue-bubble">Aziz ! Are you hungry ? What do you want to eat ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div><div class="dialogue-bubble">Yes ! I want bread and chicken please !</div></div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">❄️</div>
+          <div>
+            <div class="dialogue-speaker">Zane</div>
+            <div class="dialogue-bubble">Do you like fruit ? I have apples and bananas !</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div><div class="dialogue-bubble">I love apples ! And water please !</div></div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">❄️</div>
+          <div>
+            <div class="dialogue-speaker">Zane</div>
+            <div class="dialogue-bubble">Good choice ninja ! Water gives you energy for training !</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🍎 LA NOURRITURE</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>bread</strong>=pain · <strong>rice</strong>=riz · <strong>chicken</strong>=poulet · <strong>meat</strong>=viande ·
+          <strong>fish</strong>=poisson · <strong>apple</strong>=pomme · <strong>banana</strong>=banane · <strong>orange</strong>=orange ·
+          <strong>water</strong>=eau · <strong>milk</strong>=lait · <strong>pizza</strong>=pizza · <strong>cake</strong>=gâteau ·
+          <strong>cheese</strong>=fromage · <strong>egg</strong>=œuf
+        </p>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "fromage" en anglais ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l8q1" data-correct="false">cake</li>
+          <li class="quiz-option" data-quiz="l8q1" data-correct="true">cheese</li>
+          <li class="quiz-option" data-quiz="l8q1" data-correct="false">bread</li>
+          <li class="quiz-option" data-quiz="l8q1" data-correct="false">rice</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEÇON 9 -->
+  <div class="lesson-card" data-lesson="9">
+    <div class="lesson-header">
+      <div class="lesson-number">L09</div>
+      <div class="lesson-char">🟫</div>
+      <div class="lesson-title-text">Les vêtements — Steve fait du shopping !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="dialogue">
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🟫</div>
+          <div>
+            <div class="dialogue-speaker">Steve</div>
+            <div class="dialogue-bubble">Aziz ! I'm going to the shop ! What are you wearing today ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div><div class="dialogue-bubble">I'm wearing a blue shirt, black trousers and white shoes !</div></div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🟫</div>
+          <div>
+            <div class="dialogue-speaker">Steve</div>
+            <div class="dialogue-bubble">Cool ! I need a new jacket. It's cold outside !</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div><div class="dialogue-bubble">Take your hat too Steve ! And maybe some gloves !</div></div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🟫</div>
+          <div>
+            <div class="dialogue-speaker">Steve</div>
+            <div class="dialogue-bubble">Great idea ! You really know your fashion, Aziz !</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">👕 LES VÊTEMENTS</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>shirt</strong>=chemise · <strong>t-shirt</strong>=t-shirt · <strong>trousers/pants</strong>=pantalon ·
+          <strong>shoes</strong>=chaussures · <strong>jacket</strong>=veste · <strong>hat</strong>=chapeau ·
+          <strong>socks</strong>=chaussettes · <strong>dress</strong>=robe · <strong>coat</strong>=manteau ·
+          <strong>gloves</strong>=gants · <strong>scarf</strong>=écharpe · <strong>shorts</strong>=short
+        </p>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "chaussettes" en anglais ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l9q1" data-correct="false">gloves</li>
+          <li class="quiz-option" data-quiz="l9q1" data-correct="false">shoes</li>
+          <li class="quiz-option" data-quiz="l9q1" data-correct="true">socks</li>
+          <li class="quiz-option" data-quiz="l9q1" data-correct="false">hat</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEÇON 10 -->
+  <div class="lesson-card" data-lesson="10">
+    <div class="lesson-header">
+      <div class="lesson-number">L10</div>
+      <div class="lesson-char">🍥</div>
+      <div class="lesson-title-text">Les actions — Naruto s'entraîne !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="dialogue">
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🍥</div>
+          <div>
+            <div class="dialogue-speaker">Naruto</div>
+            <div class="dialogue-bubble">Aziz ! Let's train ! Can you run fast ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div><div class="dialogue-bubble">Yes ! I can run, jump and swim !</div></div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🍥</div>
+          <div>
+            <div class="dialogue-speaker">Naruto</div>
+            <div class="dialogue-bubble">Amazing ! Can you also fight like a ninja ?</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div><div class="dialogue-bubble">I can try ! I like to play football and ride my bike !</div></div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🍥</div>
+          <div>
+            <div class="dialogue-speaker">Naruto</div>
+            <div class="dialogue-bubble">Excellent ! A true ninja trains every day ! Let's go !</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">⚡ LES ACTIONS</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>run</strong>=courir · <strong>jump</strong>=sauter · <strong>swim</strong>=nager · <strong>eat</strong>=manger ·
+          <strong>sleep</strong>=dormir · <strong>play</strong>=jouer · <strong>read</strong>=lire · <strong>write</strong>=écrire ·
+          <strong>draw</strong>=dessiner · <strong>sing</strong>=chanter · <strong>dance</strong>=danser ·
+          <strong>fly</strong>=voler · <strong>fight</strong>=se battre · <strong>ride</strong>=faire du vélo/cheval
+        </p>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "chanter" en anglais ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l10q1" data-correct="false">dance</li>
+          <li class="quiz-option" data-quiz="l10q1" data-correct="true">sing</li>
+          <li class="quiz-option" data-quiz="l10q1" data-correct="false">run</li>
+          <li class="quiz-option" data-quiz="l10q1" data-correct="false">draw</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEÇONS 11-24 (condensées) -->
+  <div class="lesson-card" data-lesson="11">
+    <div class="lesson-header">
+      <div class="lesson-number">L11</div>
+      <div class="lesson-char">🕷️</div>
+      <div class="lesson-title-text">Les jours et mois — Spider-Man et le calendrier !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="exercise-box">
+        <div class="exercise-title">📅 LES JOURS</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          Monday · Tuesday · Wednesday · Thursday · Friday · Saturday · Sunday<br>
+          (Lundi · Mardi · Mercredi · Jeudi · Vendredi · Samedi · Dimanche)
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🗓️ LES MOIS</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          January · February · March · April · May · June · July · August · September · October · November · December
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Quel est le 7ème mois ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l11q1" data-correct="false">June</li>
+          <li class="quiz-option" data-quiz="l11q1" data-correct="true">July</li>
+          <li class="quiz-option" data-quiz="l11q1" data-correct="false">August</li>
+          <li class="quiz-option" data-quiz="l11q1" data-correct="false">September</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card" data-lesson="12">
+    <div class="lesson-header">
+      <div class="lesson-number">L12</div>
+      <div class="lesson-char">❄️</div>
+      <div class="lesson-title-text">La météo — Zane prédit le temps !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="exercise-box">
+        <div class="exercise-title">🌤️ LA MÉTÉO</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>sunny</strong>=ensoleillé · <strong>rainy</strong>=pluvieux · <strong>cloudy</strong>=nuageux ·
+          <strong>windy</strong>=venteux · <strong>snowy</strong>=neigeux · <strong>hot</strong>=chaud · <strong>cold</strong>=froid ·
+          <strong>warm</strong>=tiède · <strong>stormy</strong>=orageux<br><br>
+          "What's the weather like today ?" = Quel temps fait-il aujourd'hui ?<br>
+          "It's sunny and hot !" = Il fait soleil et chaud !
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "il neige" ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l12q1" data-correct="false">It's rainy</li>
+          <li class="quiz-option" data-quiz="l12q1" data-correct="true">It's snowy</li>
+          <li class="quiz-option" data-quiz="l12q1" data-correct="false">It's windy</li>
+          <li class="quiz-option" data-quiz="l12q1" data-correct="false">It's cloudy</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card" data-lesson="13">
+    <div class="lesson-header">
+      <div class="lesson-number">L13</div>
+      <div class="lesson-char">🟫</div>
+      <div class="lesson-title-text">La maison — Steve construit sa maison !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="exercise-box">
+        <div class="exercise-title">🏠 LA MAISON</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>bedroom</strong>=chambre · <strong>kitchen</strong>=cuisine · <strong>bathroom</strong>=salle de bain ·
+          <strong>living room</strong>=salon · <strong>garden</strong>=jardin · <strong>door</strong>=porte ·
+          <strong>window</strong>=fenêtre · <strong>table</strong>=table · <strong>chair</strong>=chaise · <strong>bed</strong>=lit
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "fenêtre" ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l13q1" data-correct="false">door</li>
+          <li class="quiz-option" data-quiz="l13q1" data-correct="true">window</li>
+          <li class="quiz-option" data-quiz="l13q1" data-correct="false">chair</li>
+          <li class="quiz-option" data-quiz="l13q1" data-correct="false">table</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card" data-lesson="14">
+    <div class="lesson-header">
+      <div class="lesson-number">L14</div>
+      <div class="lesson-char">🍥</div>
+      <div class="lesson-title-text">L'école — Naruto va au ninja-school !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="exercise-box">
+        <div class="exercise-title">🏫 L'ÉCOLE</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>school</strong>=école · <strong>teacher</strong>=professeur · <strong>student</strong>=élève ·
+          <strong>pen</strong>=stylo · <strong>pencil</strong>=crayon · <strong>book</strong>=livre ·
+          <strong>bag</strong>=sac · <strong>board</strong>=tableau · <strong>class</strong>=classe · <strong>homework</strong>=devoir
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "devoir" (scolaire) ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l14q1" data-correct="false">book</li>
+          <li class="quiz-option" data-quiz="l14q1" data-correct="false">teacher</li>
+          <li class="quiz-option" data-quiz="l14q1" data-correct="true">homework</li>
+          <li class="quiz-option" data-quiz="l14q1" data-correct="false">pencil</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card" data-lesson="15">
+    <div class="lesson-header">
+      <div class="lesson-number">L15</div>
+      <div class="lesson-char">🕷️</div>
+      <div class="lesson-title-text">Les sports — Spider-Man fait du sport !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="exercise-box">
+        <div class="exercise-title">⚽ LES SPORTS</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>football</strong>=football · <strong>basketball</strong>=basketball · <strong>swimming</strong>=natation ·
+          <strong>running</strong>=course · <strong>tennis</strong>=tennis · <strong>boxing</strong>=boxe ·
+          <strong>cycling</strong>=cyclisme · <strong>martial arts</strong>=arts martiaux ·
+          "I play football" = Je joue au football &nbsp;|&nbsp; "I like sport" = J'aime le sport
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "natation" ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l15q1" data-correct="false">running</li>
+          <li class="quiz-option" data-quiz="l15q1" data-correct="true">swimming</li>
+          <li class="quiz-option" data-quiz="l15q1" data-correct="false">boxing</li>
+          <li class="quiz-option" data-quiz="l15q1" data-correct="false">tennis</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card" data-lesson="16">
+    <div class="lesson-header">
+      <div class="lesson-number">L16</div>
+      <div class="lesson-char">❄️</div>
+      <div class="lesson-title-text">Les transports — Zane voyage !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="exercise-box">
+        <div class="exercise-title">🚗 LES TRANSPORTS</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>car</strong>=voiture · <strong>bus</strong>=bus · <strong>train</strong>=train · <strong>plane</strong>=avion ·
+          <strong>bike</strong>=vélo · <strong>boat</strong>=bateau · <strong>helicopter</strong>=hélicoptère ·
+          <strong>motorcycle</strong>=moto · <strong>taxi</strong>=taxi
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "avion" ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l16q1" data-correct="false">boat</li>
+          <li class="quiz-option" data-quiz="l16q1" data-correct="false">train</li>
+          <li class="quiz-option" data-quiz="l16q1" data-correct="true">plane</li>
+          <li class="quiz-option" data-quiz="l16q1" data-correct="false">bus</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card" data-lesson="17">
+    <div class="lesson-header">
+      <div class="lesson-number">L17</div>
+      <div class="lesson-char">🟫</div>
+      <div class="lesson-title-text">Les métiers — Steve choisit son métier !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="exercise-box">
+        <div class="exercise-title">👷 LES MÉTIERS</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>doctor</strong>=médecin · <strong>teacher</strong>=professeur · <strong>police officer</strong>=policier ·
+          <strong>firefighter</strong>=pompier · <strong>engineer</strong>=ingénieur · <strong>chef</strong>=cuisinier ·
+          <strong>pilot</strong>=pilote · <strong>footballer</strong>=footballeur · <strong>soldier</strong>=soldat ·
+          "What do you want to be ?" = Que veux-tu faire comme métier ?
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "pompier" ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l17q1" data-correct="false">police officer</li>
+          <li class="quiz-option" data-quiz="l17q1" data-correct="true">firefighter</li>
+          <li class="quiz-option" data-quiz="l17q1" data-correct="false">pilot</li>
+          <li class="quiz-option" data-quiz="l17q1" data-correct="false">chef</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card" data-lesson="18">
+    <div class="lesson-header">
+      <div class="lesson-number">L18</div>
+      <div class="lesson-char">🍥</div>
+      <div class="lesson-title-text">Les adjectifs — Naruto décrit ses amis !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="exercise-box">
+        <div class="exercise-title">✨ LES ADJECTIFS</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>big/small</strong>=grand/petit · <strong>tall/short</strong>=grand/petit (taille) ·
+          <strong>fast/slow</strong>=rapide/lent · <strong>strong/weak</strong>=fort/faible ·
+          <strong>kind</strong>=gentil · <strong>brave</strong>=courageux · <strong>smart</strong>=intelligent ·
+          <strong>funny</strong>=drôle · <strong>beautiful</strong>=beau/belle · <strong>ugly</strong>=laid(e)
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "courageux" ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l18q1" data-correct="false">smart</li>
+          <li class="quiz-option" data-quiz="l18q1" data-correct="false">funny</li>
+          <li class="quiz-option" data-quiz="l18q1" data-correct="true">brave</li>
+          <li class="quiz-option" data-quiz="l18q1" data-correct="false">kind</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card" data-lesson="19">
+    <div class="lesson-header">
+      <div class="lesson-number">L19</div>
+      <div class="lesson-char">🕷️</div>
+      <div class="lesson-title-text">Les questions — Spider-Man interroge Aziz !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="exercise-box">
+        <div class="exercise-title">❓ LES QUESTIONS</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.4">
+          <strong>What ?</strong> = Quoi ? &nbsp;|&nbsp; <strong>Who ?</strong> = Qui ? &nbsp;|&nbsp;
+          <strong>Where ?</strong> = Où ? &nbsp;|&nbsp; <strong>When ?</strong> = Quand ? &nbsp;|&nbsp;
+          <strong>Why ?</strong> = Pourquoi ? &nbsp;|&nbsp; <strong>How ?</strong> = Comment ? &nbsp;|&nbsp;
+          <strong>How many ?</strong> = Combien ? &nbsp;|&nbsp; <strong>Can you… ?</strong> = Peux-tu… ?
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "Pourquoi ?" ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l19q1" data-correct="false">Who</li>
+          <li class="quiz-option" data-quiz="l19q1" data-correct="false">Where</li>
+          <li class="quiz-option" data-quiz="l19q1" data-correct="true">Why</li>
+          <li class="quiz-option" data-quiz="l19q1" data-correct="false">When</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card" data-lesson="20">
+    <div class="lesson-header">
+      <div class="lesson-number">L20</div>
+      <div class="lesson-char">❄️</div>
+      <div class="lesson-title-text">L'heure — Zane lit l'horloge !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="exercise-box">
+        <div class="exercise-title">🕐 L'HEURE</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.4">
+          "What time is it ?" = Quelle heure est-il ?<br>
+          "It's three o'clock" = Il est trois heures<br>
+          "It's half past five" = Il est cinq heures et demie<br>
+          "It's quarter to eight" = Il est huit heures moins le quart<br>
+          <strong>morning</strong>=matin · <strong>afternoon</strong>=après-midi · <strong>evening</strong>=soir · <strong>night</strong>=nuit
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">"It's half past five" = ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l20q1" data-correct="false">5h15</li>
+          <li class="quiz-option" data-quiz="l20q1" data-correct="true">5h30</li>
+          <li class="quiz-option" data-quiz="l20q1" data-correct="false">5h45</li>
+          <li class="quiz-option" data-quiz="l20q1" data-correct="false">6h00</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card" data-lesson="21">
+    <div class="lesson-header">
+      <div class="lesson-number">L21</div>
+      <div class="lesson-char">🟫</div>
+      <div class="lesson-title-text">Les opposés — Steve explore les contraires !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="exercise-box">
+        <div class="exercise-title">↔️ LES OPPOSÉS</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.4">
+          <strong>hot ↔ cold</strong> &nbsp;|&nbsp; <strong>big ↔ small</strong> &nbsp;|&nbsp; <strong>up ↔ down</strong> &nbsp;|&nbsp;
+          <strong>left ↔ right</strong> &nbsp;|&nbsp; <strong>day ↔ night</strong> &nbsp;|&nbsp;
+          <strong>open ↔ closed</strong> &nbsp;|&nbsp; <strong>happy ↔ sad</strong> &nbsp;|&nbsp;
+          <strong>fast ↔ slow</strong> &nbsp;|&nbsp; <strong>yes ↔ no</strong> &nbsp;|&nbsp; <strong>black ↔ white</strong>
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Quel est l'opposé de "fast" ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l21q1" data-correct="false">big</li>
+          <li class="quiz-option" data-quiz="l21q1" data-correct="true">slow</li>
+          <li class="quiz-option" data-quiz="l21q1" data-correct="false">cold</li>
+          <li class="quiz-option" data-quiz="l21q1" data-correct="false">night</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card" data-lesson="22">
+    <div class="lesson-header">
+      <div class="lesson-number">L22</div>
+      <div class="lesson-char">🍥</div>
+      <div class="lesson-title-text">La nature — Naruto dans la forêt !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="exercise-box">
+        <div class="exercise-title">🌲 LA NATURE</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.2">
+          <strong>tree</strong>=arbre · <strong>flower</strong>=fleur · <strong>river</strong>=rivière ·
+          <strong>mountain</strong>=montagne · <strong>sea/ocean</strong>=mer/océan · <strong>forest</strong>=forêt ·
+          <strong>sky</strong>=ciel · <strong>sun</strong>=soleil · <strong>moon</strong>=lune · <strong>star</strong>=étoile ·
+          <strong>rain</strong>=pluie · <strong>cloud</strong>=nuage
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "montagne" ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l22q1" data-correct="false">river</li>
+          <li class="quiz-option" data-quiz="l22q1" data-correct="false">forest</li>
+          <li class="quiz-option" data-quiz="l22q1" data-correct="true">mountain</li>
+          <li class="quiz-option" data-quiz="l22q1" data-correct="false">cloud</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card" data-lesson="23">
+    <div class="lesson-header">
+      <div class="lesson-number">L23</div>
+      <div class="lesson-char">🕷️</div>
+      <div class="lesson-title-text">Phrases complètes — Spider-Man parle !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="exercise-box">
+        <div class="exercise-title">💬 PHRASES UTILES</div>
+        <p style="color:#7fdbff;font-size:13px;line-height:2.4">
+          "I like…" = J'aime… &nbsp;|&nbsp; "I don't like…" = Je n'aime pas… &nbsp;|&nbsp;
+          "I want…" = Je veux… &nbsp;|&nbsp; "I can…" = Je peux / Je sais… &nbsp;|&nbsp;
+          "I have…" = J'ai… &nbsp;|&nbsp; "I am…" = Je suis… &nbsp;|&nbsp;
+          "Can you help me ?" = Peux-tu m'aider ? &nbsp;|&nbsp;
+          "Thank you very much !" = Merci beaucoup ! &nbsp;|&nbsp;
+          "You're welcome !" = De rien !
+        </p>
+      </div>
+      <div class="exercise-box">
+        <div class="exercise-title">🧠 QUIZ</div>
+        <p class="quiz-question">Comment dit-on "Je n'aime pas" ?</p>
+        <ul class="quiz-options">
+          <li class="quiz-option" data-quiz="l23q1" data-correct="false">I want</li>
+          <li class="quiz-option" data-quiz="l23q1" data-correct="true">I don't like</li>
+          <li class="quiz-option" data-quiz="l23q1" data-correct="false">I can</li>
+          <li class="quiz-option" data-quiz="l23q1" data-correct="false">I have</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card" data-lesson="24">
+    <div class="lesson-header">
+      <div class="lesson-number">L24</div>
+      <div class="lesson-char">🏆</div>
+      <div class="lesson-title-text">GRAND FINAL — Aziz présente tout ce qu'il sait !</div>
+      <div class="lesson-arrow">▼</div>
+    </div>
+    <div class="lesson-body">
+      <div class="dialogue">
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🟫</div>
+          <div>
+            <div class="dialogue-speaker">Steve + Naruto + Spider-Man + Zane</div>
+            <div class="dialogue-bubble">Aziz ! You have completed ALL 24 lessons ! You are incredible !</div>
+          </div>
+        </div>
+        <div class="dialogue-line right">
+          <div class="dialogue-avatar">👦</div>
+          <div>
+            <div class="dialogue-speaker">Aziz</div>
+            <div class="dialogue-bubble">Thank you all ! I am Aziz. I am from France. I am happy, brave and smart ! I love English, Quran and my family ! Nice to meet you all !</div>
+          </div>
+        </div>
+        <div class="dialogue-line">
+          <div class="dialogue-avatar">🏆</div>
+          <div>
+            <div class="dialogue-speaker">Tout le monde</div>
+            <div class="dialogue-bubble">AMAZING AZIZ ! You are a TRUE CHAMPION ! 🎉🌟⚡🏆</div>
+          </div>
+        </div>
+      </div>
+      <div class="trophy-banner">
+        <span class="trophy-icon">🏆</span>
+        <div class="trophy-text">FÉLICITATIONS AZIZ !</div>
+        <div class="trophy-sub">Tu as terminé les 24 leçons d'anglais ! Tu es un champion ! 🌟</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== ONGLET CORAN ===== -->
+<section id="tab-coran" class="tab-section">
+  <h2 class="section-title">📖 CORAN</h2>
+  <p class="section-subtitle">Coche chaque verset quand tu le maîtrises !</p>
+
+  <div class="card card-vert">
+    <div class="card-title"><span class="emoji">📖</span> AL-FATIHA — La Ouverture</div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="fatiha_1">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.1</div>
+        <div class="ayah-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="ayah-transliteration">Bismillāhi r-raḥmāni r-raḥīm</div>
+        <div class="ayah-translation">Au nom d'Allah, le Très Miséricordieux, le Tout Miséricordieux</div>
+      </div>
+    </div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="fatiha_2">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.2</div>
+        <div class="ayah-arabic">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div>
+        <div class="ayah-transliteration">Al-ḥamdu lillāhi rabbi l-'ālamīn</div>
+        <div class="ayah-translation">Louange à Allah, Seigneur des mondes</div>
+      </div>
+    </div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="fatiha_3">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.3</div>
+        <div class="ayah-arabic">الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="ayah-transliteration">Ar-raḥmāni r-raḥīm</div>
+        <div class="ayah-translation">Le Très Miséricordieux, le Tout Miséricordieux</div>
+      </div>
+    </div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="fatiha_4">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.4</div>
+        <div class="ayah-arabic">مَالِكِ يَوْمِ الدِّينِ</div>
+        <div class="ayah-transliteration">Māliki yawmi d-dīn</div>
+        <div class="ayah-translation">Maître du Jour de la Rétribution</div>
+      </div>
+    </div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="fatiha_5">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.5</div>
+        <div class="ayah-arabic">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</div>
+        <div class="ayah-transliteration">Iyyāka na'budu wa iyyāka nasta'īn</div>
+        <div class="ayah-translation">C'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons le secours</div>
+      </div>
+    </div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="fatiha_6">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.6</div>
+        <div class="ayah-arabic">اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ</div>
+        <div class="ayah-transliteration">Ihdinā ṣ-ṣirāṭa l-mustaqīm</div>
+        <div class="ayah-translation">Guide-nous dans le droit chemin</div>
+      </div>
+    </div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="fatiha_7">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.7</div>
+        <div class="ayah-arabic">صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ</div>
+        <div class="ayah-transliteration">Ṣirāṭa lladhīna an'amta 'alayhim ghayri l-maghḍūbi 'alayhim wa lā ḍ-ḍāllīn</div>
+        <div class="ayah-translation">Le chemin de ceux que Tu as comblés de bienfaits, non pas celui des égarés</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-vert">
+    <div class="card-title"><span class="emoji">☝️</span> AL-IKHLAS — Le Monothéisme pur</div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="ikhlas_1">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.1</div>
+        <div class="ayah-arabic">قُلْ هُوَ اللَّهُ أَحَدٌ</div>
+        <div class="ayah-transliteration">Qul huwa llāhu aḥad</div>
+        <div class="ayah-translation">Dis : "Il est Allah, Unique"</div>
+      </div>
+    </div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="ikhlas_2">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.2</div>
+        <div class="ayah-arabic">اللَّهُ الصَّمَدُ</div>
+        <div class="ayah-transliteration">Allāhu ṣ-ṣamad</div>
+        <div class="ayah-translation">Allah, le Seul à être imploré pour ce que nous désirons</div>
+      </div>
+    </div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="ikhlas_3">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.3</div>
+        <div class="ayah-arabic">لَمْ يَلِدْ وَلَمْ يُولَدْ</div>
+        <div class="ayah-transliteration">Lam yalid wa lam yūlad</div>
+        <div class="ayah-translation">Il n'a pas engendré, et n'a pas été engendré</div>
+      </div>
+    </div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="ikhlas_4">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.4</div>
+        <div class="ayah-arabic">وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ</div>
+        <div class="ayah-transliteration">Wa lam yakun lahū kufuwan aḥad</div>
+        <div class="ayah-translation">Et il n'a pas d'égal</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-vert">
+    <div class="card-title"><span class="emoji">🌅</span> AL-FALAQ — L'Aube</div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="falaq_1">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.1</div>
+        <div class="ayah-arabic">قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ</div>
+        <div class="ayah-transliteration">Qul a'ūdhu bi-rabbi l-falaq</div>
+        <div class="ayah-translation">Dis : "Je cherche refuge auprès du Seigneur de l'aube naissante"</div>
+      </div>
+    </div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="falaq_2">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.2</div>
+        <div class="ayah-arabic">مِن شَرِّ مَا خَلَقَ</div>
+        <div class="ayah-transliteration">Min sharri mā khalaq</div>
+        <div class="ayah-translation">Contre le mal de ce qu'Il a créé</div>
+      </div>
+    </div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="falaq_3">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.3</div>
+        <div class="ayah-arabic">وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ</div>
+        <div class="ayah-transliteration">Wa min sharri ghāsiqin idhā waqab</div>
+        <div class="ayah-translation">Contre le mal de l'obscurité quand elle s'étend</div>
+      </div>
+    </div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="falaq_4">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.4</div>
+        <div class="ayah-arabic">وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ</div>
+        <div class="ayah-transliteration">Wa min sharri n-naffāthāti fī l-'uqad</div>
+        <div class="ayah-translation">Contre le mal des souffleuses sur les nœuds</div>
+      </div>
+    </div>
+
+    <div class="surah-ayah">
+      <button class="ayah-check" data-ayah="falaq_5">☐</button>
+      <div class="ayah-content">
+        <div class="ayah-number">V.5</div>
+        <div class="ayah-arabic">وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ</div>
+        <div class="ayah-transliteration">Wa min sharri ḥāsidin idhā ḥasad</div>
+        <div class="ayah-translation">Contre le mal de l'envieux quand il envie</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ONGLET SALAT ===== -->
+<section id="tab-salat" class="tab-section">
+  <h2 class="section-title">🤲 MES 5 PRIÈRES</h2>
+  <p class="section-subtitle">Coche chaque prière accomplie aujourd'hui !</p>
+
+  <div class="card card-vert">
+    <div class="card-title"><span class="emoji">📅</span> AUJOURD'HUI</div>
+
+    <div class="prayer-card">
+      <div class="prayer-emoji">🌙</div>
+      <div class="prayer-info">
+        <div class="prayer-name">FAJR</div>
+        <div class="prayer-time">🕐 05:15</div>
+        <div class="prayer-countdown" id="countdown-Fajr">…</div>
+      </div>
+      <button class="prayer-btn" data-prayer="Fajr">🤲 Prier</button>
+    </div>
+
+    <div class="prayer-card">
+      <div class="prayer-emoji">☀️</div>
+      <div class="prayer-info">
+        <div class="prayer-name">DHUHR</div>
+        <div class="prayer-time">🕐 13:30</div>
+        <div class="prayer-countdown" id="countdown-Dhuhr">…</div>
+      </div>
+      <button class="prayer-btn" data-prayer="Dhuhr">🤲 Prier</button>
+    </div>
+
+    <div class="prayer-card">
+      <div class="prayer-emoji">🌤️</div>
+      <div class="prayer-info">
+        <div class="prayer-name">ASR</div>
+        <div class="prayer-time">🕐 17:00</div>
+        <div class="prayer-countdown" id="countdown-Asr">…</div>
+      </div>
+      <button class="prayer-btn" data-prayer="Asr">🤲 Prier</button>
+    </div>
+
+    <div class="prayer-card">
+      <div class="prayer-emoji">🌅</div>
+      <div class="prayer-info">
+        <div class="prayer-name">MAGHRIB</div>
+        <div class="prayer-time">🕐 21:15</div>
+        <div class="prayer-countdown" id="countdown-Maghrib">…</div>
+      </div>
+      <button class="prayer-btn" data-prayer="Maghrib">🤲 Prier</button>
+    </div>
+
+    <div class="prayer-card">
+      <div class="prayer-emoji">🌙</div>
+      <div class="prayer-info">
+        <div class="prayer-name">ISHA</div>
+        <div class="prayer-time">🕐 23:00</div>
+        <div class="prayer-countdown" id="countdown-Isha">…</div>
+      </div>
+      <button class="prayer-btn" data-prayer="Isha">🤲 Prier</button>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#ffdc00;">
+    <div class="card-title"><span class="emoji">⭐</span> RAPPELS IMPORTANTS</div>
+    <div style="font-size:13px;line-height:2;color:#ccc;">
+      🌟 <strong style="color:#ffdc00;">Fajr</strong> — Avant le lever du soleil. Commence ta journée avec Allah !<br>
+      ☀️ <strong style="color:#ffdc00;">Dhuhr</strong> — À midi. Pause Allah au milieu de ta journée !<br>
+      🌤️ <strong style="color:#ffdc00;">Asr</strong> — L'après-midi. Remercie Allah pour ta journée !<br>
+      🌅 <strong style="color:#ffdc00;">Maghrib</strong> — Au coucher du soleil. La plus belle prière !<br>
+      🌙 <strong style="color:#ffdc00;">Isha</strong> — Le soir. Termine ta journée avec Allah. Bonne nuit ninja !
+    </div>
+  </div>
+</section>
+
+<!-- ===== ONGLET TROPHÉES ===== -->
+<section id="tab-trophees" class="tab-section">
+  <h2 class="section-title">🏆 MES TROPHÉES</h2>
+
+  <div class="xp-display" style="margin-bottom:20px;">
+    <span class="xp-icon">⚡</span>
+    <div>
+      <div class="xp-value">0 XP</div>
+      <div class="xp-label">Total accumulé</div>
+    </div>
+  </div>
+
+  <div class="card card-jaune">
+    <div class="card-title"><span class="emoji">🏆</span> BADGES À DÉBLOQUER</div>
+
+    <div style="margin-bottom:16px;">
+      <div class="badge badge-gold">⭐ FIRST STAR</div>
+      <p style="font-size:12px;color:#ccc;margin-top:6px;">Complète ta première activité — <strong style="color:#ffdc00;">10 XP</strong></p>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div class="badge badge-silver">📚 BOOKWORM</div>
+      <p style="font-size:12px;color:#ccc;margin-top:6px;">Ouvre 5 leçons — <strong style="color:#7fdbff;">125 XP</strong></p>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div class="badge badge-green">🤲 PRAYER HERO</div>
+      <p style="font-size:12px;color:#ccc;margin-top:6px;">Accomplis les 5 prières en un jour — <strong style="color:#2ecc40;">150 XP</strong></p>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div class="badge badge-gold">📖 QURAN STAR</div>
+      <p style="font-size:12px;color:#ccc;margin-top:6px;">Mémorise Al-Fatiha en entier — <strong style="color:#ffdc00;">140 XP</strong></p>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div class="badge badge-silver">🎮 QUIZ MASTER</div>
+      <p style="font-size:12px;color:#ccc;margin-top:6px;">Réussis 10 quiz — <strong style="color:#7fdbff;">150 XP</strong></p>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div class="badge badge-gold">🏆 CHAMPION</div>
+      <p style="font-size:12px;color:#ccc;margin-top:6px;">Complète le Jour 6 — <strong style="color:#ffdc00;">500 XP</strong></p>
+    </div>
+  </div>
+
+  <div class="trophy-banner">
+    <span class="trophy-icon">🌟</span>
+    <div class="trophy-text">TU ES INCROYABLE AZIZ !</div>
+    <div class="trophy-sub">Chaque point XP = un effort réel. Continue ! Allah est avec toi 🤲</div>
+  </div>
+</section>
+
+</main>
+
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-worker.js');</script>
+</body>
+</html>

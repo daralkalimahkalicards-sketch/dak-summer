@@ -1,0 +1,401 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤖 Robotique — DAK Summer à Palma</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00B4D8">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.ico">
+<style>
+  #app-header.robot-header{ background:linear-gradient(135deg,#0e0a04,#1c1407 60%,#2d2010); border-bottom:4px solid #111; position:relative; overflow:hidden; }
+  #app-header.robot-header::after{ content:''; position:absolute; inset:0; opacity:.12; pointer-events:none;
+    background-image: repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 40px), repeating-linear-gradient(-45deg,#fff 0 2px,transparent 2px 40px); }
+  .back-home{ display:inline-block; margin:10px auto 0; background:var(--blanc); color:#8D6E63; font-weight:900; border-radius:999px; padding:8px 18px; text-decoration:none; box-shadow:0 4px 0 #3E2723; }
+  .lesson-nav{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; padding:14px; }
+  .lesson-tab{ flex:1 1 110px; max-width:140px; padding:12px 8px; border-radius:14px; border:3px solid #5D4037; background:#fff; color:#4E342E; font-family:'Press Start 2P',cursive; font-size:.55rem; cursor:pointer; box-shadow:0 4px 0 #3E2723; }
+  .lesson-tab.active{ background:linear-gradient(135deg,#4E342E,#5D4037); color:#fff; }
+  .lesson-panel{ display:none; max-width:760px; margin:0 auto; padding:14px; }
+  .lesson-panel.active{ display:block; }
+  .dialogue-bubble{ background:#fff; color:#222; border-radius:18px; border:3px solid #5D4037; padding:16px 18px; margin:14px 0; position:relative; font-weight:700; }
+  .dialogue-bubble::before{ content:'🧱'; font-size:1.6rem; position:absolute; top:-18px; left:14px; background:#2E7D32; border-radius:50%; padding:6px; }
+  .concept-card{ background:#fff; color:#222; border-radius:16px; padding:14px; margin:10px 0; }
+  .concept-demo{ background:#fff; color:#222; border-radius:18px; padding:16px; margin:14px 0; }
+  .concept-demo h4{ margin-bottom:6px; }
+  .demo-text{ font-size:.92rem; color:#333; margin-bottom:10px; }
+  .program-row{ display:flex; gap:6px; flex-wrap:wrap; margin:10px 0; }
+  .program-row.small{ gap:4px; }
+  .prog-chip{ background:#e8f5e9; border:2px solid #2E7D32; border-radius:10px; padding:8px 12px; font-weight:800; font-size:.85rem; transition:all .2s; }
+  .prog-chip.loop{ background:#fff3e0; border-color:#FF8F00; }
+  .prog-chip.active{ background:linear-gradient(135deg,#4E342E,#5D4037); color:#fff; transform:scale(1.12); }
+  .prog-chip.loop.active{ background:#FF8F00; }
+  .compare-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .compare-row > div{ flex:1 1 140px; }
+  .compare-label{ font-size:.8rem; font-weight:800; margin-bottom:4px; }
+  .mc-grid{ display:flex; gap:4px; margin:14px 0; background:#bfe6c5; border-radius:12px; padding:10px; justify-content:center; flex-wrap:wrap; }
+  .mc-cell{ width:48px; height:48px; background:#8fd49a; border:2px solid #5fae6c; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; transition:all .25s; }
+  .mc-cell.active{ background:#FFD700; border-color:#FF8F00; transform:scale(1.1); }
+  .play-btn{ display:block; width:100%; min-height:50px; border-radius:999px; border:none; background:linear-gradient(135deg,#4E342E,#5D4037); color:#fff; font-weight:900; font-size:1rem; cursor:pointer; margin-top:8px; }
+  .cond-label{ text-align:center; font-weight:900; min-height:24px; margin-top:6px; color:#E65100; }
+  .link-box{ background:#e8f5e9; border:3px dashed #2E7D32; border-radius:16px; padding:16px; text-align:center; margin:14px 0; }
+  .link-box a{ display:inline-block; margin-top:8px; background:linear-gradient(135deg,#4E342E,#5D4037); color:#fff; padding:10px 22px; border-radius:999px; font-weight:800; text-decoration:none; }
+  .timer-box{ background:#1a1a2e; border:3px solid #FFD700; border-radius:16px; padding:24px; text-align:center; margin:14px 0; }
+  .timer-display{ font-family:'Press Start 2P',cursive; font-size:2.2rem; color:#FFD700; margin:10px 0; }
+  .timer-box button{ min-height:50px; padding:0 20px; border-radius:999px; border:none; font-weight:800; cursor:pointer; margin:4px; }
+  .quiz-q{ background:#fff; color:#222; border-radius:16px; padding:16px; margin:14px 0; }
+  .quiz-opts{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .quiz-opt{ min-height:56px; border-radius:12px; border:3px solid #ddd; background:#f7f7f7; font-weight:800; cursor:pointer; font-size:.9rem; }
+  .quiz-opt.correct{ background:#2ecc40; border-color:#1a7a28; color:#fff; }
+  .quiz-opt.wrong{ background:#ff4136; border-color:#a30000; color:#fff; animation:shake .4s; }
+  @keyframes shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  textarea.doc-field{ width:100%; min-height:60px; border-radius:10px; border:2px solid #ccc; padding:10px; font-family:'Nunito'; margin:6px 0; }
+  .section-title.small{ font-size:1rem; margin-top:18px; }
+  .step-row{ display:flex; align-items:center; gap:10px; background:#fff; color:#222; border-radius:12px; padding:10px 14px; margin:8px 0; }
+  body::before{content:'▪ ◼ ▪ ◼ ▪ ◼ ▪ ◼ ▪ ◼ ▪ ◼ ▪ ◼ ▪ ◼';position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;font-size:1.8rem;color:rgba(93,64,55,.15);word-wrap:break-word;line-height:2rem;overflow:hidden}
+  #app-header::before{content:'🧱 ⛏️ 💎 🪨';font-size:2.5rem;position:absolute;bottom:-5px;right:10px;opacity:.2;letter-spacing:8px}
+  .lang-toggle-btn{position:fixed;top:10px;right:10px;z-index:9999;background:linear-gradient(135deg,#0077B6,#00B4D8);color:#fff;border:none;border-radius:20px;padding:8px 14px;font-family:inherit;font-weight:900;font-size:.95rem;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.4);letter-spacing:.5px}
+  .lang-toggle-btn:hover{transform:scale(1.05)}
+</style>
+</head>
+<body>
+
+<header id="app-header" class="robot-header">
+  <h1>🤖 ROBOTIQUE — Agent Steve</h1>
+  <div class="subtitle">Code, construis, invente !</div>
+  <a class="back-home" href="index.html">🏠 Accueil</a>
+</header>
+
+<div id="toast-container"></div>
+
+<nav class="lesson-nav">
+  <button class="lesson-tab active" data-lesson="1">L1<br>code.org</button>
+  <button class="lesson-tab" data-lesson="2">L2<br>Construction</button>
+  <button class="lesson-tab" data-lesson="3">L3<br>Défi</button>
+  <button class="lesson-tab" data-lesson="4">L4<br>Scratch</button>
+</nav>
+
+<main id="main-content">
+
+<!-- LEÇON 1 -->
+<section class="lesson-panel active" id="panel-1">
+  <div class="dialogue-bubble">Mon Agent Minecraft fait EXACTEMENT ce que je lui dis. Si je ne lui dis rien, il reste planté là comme une statue. Apprends-lui à parler Aziz ! code.org/minecraft est prêt !</div>
+
+  <div class="concept-demo">
+    <h4>1️⃣ La Séquence — Steve fait ce qu'on lui dit, dans l'ordre</h4>
+    <p class="demo-text">Tu dis <b>AVANCE - AVANCE - AVANCE - AVANCE</b> → Steve avance 4 fois, une case après l'autre. Regarde :</p>
+    <div class="program-row" id="prog-seq"></div>
+    <div class="mc-grid" id="grid-seq"></div>
+    <button class="play-btn" onclick="playDemo('seq')">▶️ Faire avancer Steve</button>
+  </div>
+
+  <div class="concept-demo">
+    <h4>2️⃣ La Répétition — dire pareil, mais en plus court</h4>
+    <p class="demo-text">Écrire <b>AVANCE</b> 4 fois de suite, c'est long. Au lieu de ça, on dit <b>RÉPÈTE 4 fois : AVANCE</b>. Steve fait EXACTEMENT la même chose, mais c'est plus rapide à écrire !</p>
+    <div class="compare-row">
+      <div>
+        <div class="compare-label">😓 Long (4 ordres)</div>
+        <div class="program-row small" id="prog-rep-long"></div>
+      </div>
+      <div>
+        <div class="compare-label">😎 Court (1 seul ordre)</div>
+        <div class="program-row small" id="prog-rep-short"></div>
+      </div>
+    </div>
+    <div class="mc-grid" id="grid-rep"></div>
+    <button class="play-btn" onclick="playDemo('rep')">▶️ Faire avancer Steve (version courte)</button>
+  </div>
+
+  <div class="concept-demo">
+    <h4>3️⃣ La Condition — Steve réfléchit avant d'agir</h4>
+    <p class="demo-text">Il y a un mur de pierre 🧱 sur le chemin. On dit à Steve : <b>SI il y a un bloc devant toi → CREUSE. SINON → AVANCE.</b> Steve regarde devant lui à CHAQUE case et décide tout seul quoi faire !</p>
+    <div class="mc-grid" id="grid-cond"></div>
+    <div class="cond-label" id="cond-label"></div>
+    <button class="play-btn" onclick="playDemo('cond')">▶️ Steve avance et réfléchit</button>
+  </div>
+
+  <div class="link-box">
+    Va sur code.org/minecraft avec un parent et termine les niveaux !
+    <br><a href="https://code.org/minecraft" target="_blank">▶ Ouvrir code.org/minecraft</a>
+  </div>
+
+  <button class="btn-fait" data-id="robot-n1">Niveau 1 terminé <span>✓</span></button>
+  <button class="btn-fait" data-id="robot-n2">Niveau 2 terminé <span>✓</span></button>
+  <button class="btn-fait" data-id="robot-n3">Niveau 3 terminé <span>✓</span></button>
+  <button class="btn-fait" data-id="robot-n4">Niveau 4 BONUS terminé <span>✓</span></button>
+
+  <h3 class="section-title small">🃏 Quiz concepts</h3>
+  <div id="quiz-1"></div>
+  <button class="btn-fait" data-id="lecon-robotique-1" style="margin-top:18px;">Leçon 1 terminée <span>✓</span></button>
+</section>
+
+<!-- LEÇON 2 -->
+<section class="lesson-panel" id="panel-2">
+  <div class="dialogue-bubble">Un vrai ingénieur dessine AVANT de construire. Même les ninjas planifient leurs batailles. Montre-moi ton plan d'abord.</div>
+
+  <div class="concept-card">📐 Dessine ton plan sur une feuille à carreaux avant de commencer (4 couleurs de crayon, une gomme).</div>
+  <button class="btn-fait" data-id="robot-plan2">J'ai dessiné mon plan <span>✓</span></button>
+
+  <div class="timer-box">
+    <div>🧱 CONSTRUIS AVEC TES VRAIS LEGO !</div>
+    <div class="timer-display" id="timer-disp">15:00</div>
+    <button onclick="startTimer(15*60)" style="background:#2ecc40;color:#fff;">▶ Démarrer 15 min</button>
+    <button onclick="stopTimer()" style="background:#ff4136;color:#fff;">⏹ Stop</button>
+  </div>
+  <button class="btn-fait" data-id="robot-construction2">J'ai fini ma construction ! <span>✓</span></button>
+
+  <h3 class="section-title small">📝 Documentation</h3>
+  <textarea class="doc-field" placeholder="Nom de ma construction..."></textarea>
+  <textarea class="doc-field" placeholder="Nombre de pièces utilisées..."></textarea>
+  <textarea class="doc-field" placeholder="Niveau de difficulté..."></textarea>
+  <button class="btn-fait" data-id="lecon-robotique-2" style="margin-top:18px;">Leçon 2 terminée <span>✓</span></button>
+</section>
+
+<!-- LEÇON 3 -->
+<section class="lesson-panel" id="panel-3">
+  <div class="dialogue-bubble">Les vrais guerriers ont des CONTRAINTES ! Pas de temps illimité. Pas de ressources illimitées. C'est ça la vraie ingénierie. T'es prêt pour le défi ?</div>
+
+  <div class="link-box">
+    <div id="defi-tirage">🎰 Clique pour tirer ton défi !</div>
+    <a href="#" onclick="tirerDefi();return false;" style="background:#2E7D32;">🎲 Tirer un défi</a>
+  </div>
+
+  <div class="timer-box">
+    <div>⏱ Défi chronométré</div>
+    <div class="timer-display" id="timer-disp3">25:00</div>
+    <button onclick="startTimer(25*60,'timer-disp3')" style="background:#2ecc40;color:#fff;">▶ Démarrer 25 min</button>
+    <button onclick="stopTimer()" style="background:#ff4136;color:#fff;">⏹ Stop</button>
+  </div>
+
+  <h3 class="section-title small">🎤 Présentation</h3>
+  <textarea class="doc-field" placeholder="Qu'as-tu construit ?"></textarea>
+  <textarea class="doc-field" placeholder="Quelle a été la partie la plus difficile ?"></textarea>
+  <textarea class="doc-field" placeholder="Si tu recommençais, que changerais-tu ?"></textarea>
+  <textarea class="doc-field" placeholder="Es-tu fier de ta construction ? Pourquoi ?"></textarea>
+  <button class="btn-fait" data-id="lecon-robotique-3" style="margin-top:18px;">Leçon 3 terminée <span>✓</span></button>
+</section>
+
+<!-- LEÇON 4 -->
+<section class="lesson-panel" id="panel-4">
+  <div class="dialogue-bubble">Pixar a commencé avec un logiciel simple. Scratch c'est TON Pixar. Et ton héros de flipbook peut VRAIMENT bouger dessus !</div>
+
+  <div class="link-box">
+    <a href="https://scratch.mit.edu" target="_blank">▶ Ouvrir Scratch</a>
+  </div>
+
+  <div id="scratch-steps"></div>
+  <button class="btn-fait" data-id="lecon-robotique-4" style="margin-top:18px;">Leçon 4 terminée <span>✓</span></button>
+</section>
+
+</main>
+
+<script src="app.js"></script>
+<script>
+document.querySelectorAll('.lesson-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.lesson-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.lesson-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-'+tab.dataset.lesson).classList.add('active');
+  });
+});
+
+/* ===== DÉMOS VISUELLES : Séquence / Répétition / Condition ===== */
+function renderGrid(gridId, length, tokenIndex, walls){
+  walls = walls || [];
+  const c = document.getElementById(gridId);
+  let html = '';
+  for (let i=0;i<length;i++){
+    if (i===tokenIndex) html += `<div class="mc-cell active">🧍</div>`;
+    else if (walls.includes(i)) html += `<div class="mc-cell">🧱</div>`;
+    else html += `<div class="mc-cell">🟩</div>`;
+  }
+  c.innerHTML = html;
+}
+
+// Séquence : 4 blocs AVANCE
+document.getElementById('prog-seq').innerHTML = ['AVANCE','AVANCE','AVANCE','AVANCE'].map((t,i)=>`<div class="prog-chip" id="seq-chip-${i}">${t}</div>`).join('');
+renderGrid('grid-seq', 5, 0);
+
+// Répétition : version longue (visuelle) + version courte (exécutée)
+document.getElementById('prog-rep-long').innerHTML = ['AVANCE','AVANCE','AVANCE','AVANCE'].map(t=>`<div class="prog-chip">${t}</div>`).join('');
+document.getElementById('prog-rep-short').innerHTML = `<div class="prog-chip loop" id="rep-chip">RÉPÈTE 4× : AVANCE</div>`;
+renderGrid('grid-rep', 5, 0);
+
+// Condition : mur à la case 2
+renderGrid('grid-cond', 5, 0, [2]);
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+async function playDemo(type){
+  if (type==='seq'){
+    renderGrid('grid-seq', 5, 0);
+    for (let i=0;i<4;i++){
+      document.querySelectorAll('#prog-seq .prog-chip').forEach(c=>c.classList.remove('active'));
+      document.getElementById('seq-chip-'+i).classList.add('active');
+      await sleep(450);
+      renderGrid('grid-seq', 5, i+1);
+      await sleep(250);
+    }
+    document.querySelectorAll('#prog-seq .prog-chip').forEach(c=>c.classList.remove('active'));
+    showToast("Steve a avancé 4 fois, dans l'ordre ! 🧍",'success');
+  }
+  if (type==='rep'){
+    renderGrid('grid-rep', 5, 0);
+    const chip = document.getElementById('rep-chip');
+    for (let i=0;i<4;i++){
+      chip.classList.add('active');
+      chip.textContent = `RÉPÈTE ${i+1}/4 : AVANCE`;
+      await sleep(450);
+      renderGrid('grid-rep', 5, i+1);
+      chip.classList.remove('active');
+      await sleep(250);
+    }
+    chip.textContent = 'RÉPÈTE 4× : AVANCE';
+    showToast('Même résultat, avec un seul bloc ! 😎','success');
+  }
+  if (type==='cond'){
+    const walls = [2];
+    let pos = 0;
+    const label = document.getElementById('cond-label');
+    renderGrid('grid-cond', 5, pos, walls);
+    while (pos < 4){
+      const ahead = pos+1;
+      const blocked = walls.includes(ahead);
+      label.textContent = blocked ? `Case ${ahead} : il y a un bloc 🧱 → CREUSE !` : `Case ${ahead} : c'est libre 🟩 → AVANCE !`;
+      await sleep(700);
+      if (blocked){
+        walls.splice(walls.indexOf(ahead),1);
+        renderGrid('grid-cond', 5, pos, walls);
+        await sleep(500);
+      }
+      pos++;
+      renderGrid('grid-cond', 5, pos, walls);
+      await sleep(400);
+    }
+    label.textContent = 'Steve est arrivé ! Il a creusé quand il fallait, sinon il a avancé. 🏆';
+    showToast('Steve a réfléchi tout seul ! ❓➡️🛠️','success');
+  }
+}
+
+let timerInterval=null;
+function startTimer(seconds, dispId){
+  dispId = dispId || 'timer-disp';
+  clearInterval(timerInterval);
+  let remaining = seconds;
+  const disp = document.getElementById(dispId);
+  function render(){
+    const m = Math.floor(remaining/60), s = remaining%60;
+    disp.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  }
+  render();
+  timerInterval = setInterval(()=>{
+    remaining--;
+    render();
+    if (remaining<=0){ clearInterval(timerInterval); showToast('⏰ Temps écoulé !','info'); }
+  },1000);
+}
+function stopTimer(){ clearInterval(timerInterval); }
+
+const DEFIS = [
+  'Pont le plus long qui tient debout',
+  'Tour la plus haute',
+  'Véhicule à 4 roues qui roule',
+  'Animal reconnaissable',
+  'La lettre A en grand Lego',
+  'Robot avec bras qui bougent',
+  'Maison de Naruto au village de Konoha',
+  'Batmobile',
+  'Spiderman accroché à un immeuble',
+  'Mine Minecraft avec entrée',
+];
+function tirerDefi(){
+  const d = DEFIS[Math.floor(Math.random()*DEFIS.length)];
+  document.getElementById('defi-tirage').innerHTML = `🎯 Ton défi : <b>${d}</b>`;
+  showToast('Défi tiré ! Bonne chance Aziz 💪','success');
+}
+
+const SCRATCH_STEPS = [
+  ['scratch-e1','Étape 1 : Ouvrir Scratch'],
+  ['scratch-e2','Étape 2 : Choisir un sprite (ton héros)'],
+  ['scratch-e3','Étape 3 : Le faire bouger avec un bloc "avance"'],
+  ['scratch-e4','Étape 4 : Ajouter une répétition'],
+  ['scratch-e5','Étape 5 : Ajouter un son'],
+  ['scratch-e6','Étape 6 : Sauvegarder le projet'],
+];
+document.getElementById('scratch-steps').innerHTML = SCRATCH_STEPS.map(s=>`
+  <div class="step-row"><button class="btn-fait" data-id="${s[0]}" style="margin:0;flex:1;">${s[1]} <span>✓</span></button></div>
+`).join('');
+
+function buildQuiz(n, items){
+  const c = document.getElementById('quiz-'+n);
+  let answered=0, score=0;
+  c.innerHTML = items.map((item,i)=>`
+    <div class="quiz-q">
+      <div style="font-weight:800;">${item.q}</div>
+      <div class="quiz-opts">
+        ${item.opts.map(o=>`<button class="quiz-opt" data-correct="${o===item.a}" onclick="answerQuiz(this)">${o}</button>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function answerQuiz(btn){
+  const q = btn.closest('.quiz-q');
+  if (q.dataset.done) return;
+  q.dataset.done='1';
+  const correct = btn.dataset.correct === 'true';
+  q.querySelectorAll('.quiz-opt').forEach(o=>o.disabled=true);
+  if (correct){ btn.classList.add('correct'); showToast('Super Aziz ! 🤖','success'); }
+  else { btn.classList.add('wrong'); q.querySelectorAll('.quiz-opt').forEach(o=>{if(o.dataset.correct==='true')o.classList.add('correct');}); showToast('Presque ! Regarde la bonne réponse 💪','info'); }
+}
+buildQuiz(1, [
+  {q:'Suivre des ordres dans l\'ordre = ?', opts:['Séquence','Répétition','Condition','Boucle'], a:'Séquence'},
+  {q:'"Répète 10 fois : avance" = ?', opts:['Condition','Répétition','Séquence','Sprite'], a:'Répétition'},
+  {q:'"SI il y a un bloc, alors creuse" = ?', opts:['Séquence','Répétition','Condition','Variable'], a:'Condition'},
+  {q:'L\'Agent Minecraft fait quoi sans ordre ?', opts:['Il danse','Il reste planté','Il creuse seul','Il vole'], a:'Il reste planté'},
+  {q:'code.org/minecraft sert à ?', opts:['Dessiner','Programmer','Chanter','Cuisiner'], a:'Programmer'},
+  {q:'Une boucle sert à ?', opts:['Répéter une action','Arrêter le jeu','Changer de couleur','Sauter'], a:'Répéter une action'},
+]);
+</script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-worker.js');</script>
+<script>
+(function(){
+var DICT = {
+  fr:{
+    'btn_home':'🏠 Accueil',
+    'page_title':'🧱 Robotique — Steve dans la Mine',
+    'h1_text':'🧱 ROBOTIQUE — STEVE DANS LA MINE',
+    'subtitle':'Code des robots avec Steve dans la mine !'
+  },
+  es:{
+    'btn_home':'🏠 Inicio',
+    'page_title':'🧱 Robótica — Steve en la Mina',
+    'h1_text':'🧱 ROBÓTICA — STEVE EN LA MINA',
+    'subtitle':'¡Programa robots con Steve en la mina!'
+  }
+};
+var lang = localStorage.getItem('aziz-lang') || 'fr';
+function applyLang(l){
+  lang = l; localStorage.setItem('aziz-lang', l);
+  var d = DICT[l];
+  document.title = d.page_title;
+  var h1 = document.querySelector('#app-header h1');
+  if(h1) h1.textContent = d.h1_text;
+  var sub = document.querySelector('#app-header .subtitle');
+  if(sub) sub.textContent = d.subtitle;
+  var home = document.querySelector('.back-home');
+  if(home) home.textContent = d.btn_home;
+  var btn = document.getElementById('lang-btn');
+  if(btn) btn.textContent = l==='fr'?'🇫🇷 FR':'🇪🇸 ES';
+}
+document.addEventListener('DOMContentLoaded', function(){
+  var btn = document.createElement('button');
+  btn.id='lang-btn'; btn.className='lang-toggle-btn';
+  btn.onclick=function(){applyLang(lang==='fr'?'es':'fr');};
+  document.body.appendChild(btn);
+  applyLang(lang);
+});
+})();
+</script>
+</body>
+</html>
